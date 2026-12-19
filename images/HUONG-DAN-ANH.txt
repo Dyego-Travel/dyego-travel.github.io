@@ -1,0 +1,16 @@
+Đặt ảnh vào thư mục này với đúng tên dưới đây (định dạng .jpg), website sẽ tự hiển thị:
+
+logo.png       Logo công ty (nền trong suốt, cao khoảng 100-200px)
+banner.jpg     Banner thương hiệu (đã có, hiện ngay dưới phần chào mừng)
+hero.jpg       Ảnh lớn phần chào mừng đầu trang (ngang, khoảng 1920x1080)
+resort-1.jpg   Resort Mũi Né, Phan Thiết
+resort-2.jpg   Resort Phú Quốc
+resort-3.jpg   Resort Nha Trang
+resort-4.jpg   Resort Đà Nẵng - Hội An
+resort-5.jpg   Resort Đà Lạt
+resort-6.jpg   Resort Hạ Long
+(ảnh resort tỉ lệ 4:3, khoảng 1200x900, dung lượng dưới 400KB mỗi ảnh)
+
+Chưa có ảnh thì website hiện nền xanh biển thay thế.
+Tên và mô tả từng resort sửa trực tiếp trong index.html (tìm "RESORT 5 SAO").
+Số điện thoại, Zalo, email, địa chỉ sửa ở đầu phần <script> trong index.html (tìm "THÔNG TIN LIÊN HỆ").
