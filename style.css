@@ -261,5 +261,5 @@ header.solid .menu a[aria-current]{color:var(--sea)}
 .r4{background-image:url(images/hero/hotel-6.jpg)}
 .r5{background-image:url(images/hero/hotel-2.jpg)}
 .r6{background-image:url(images/hero/hotel-1.jpg)}
-.deal .img{background:linear-gradient(rgba(255,255,255,.55),rgba(238,247,252,.65)),url(images/hero/hotel-5.jpg) center/cover}
+.deal .img{background:linear-gradient(rgba(255,255,255,.55),rgba(238,247,252,.65)),url(images/hero/hotel-5.jpg);background-size:cover;background-position:center;background-repeat:no-repeat}
 .deal .noimg::after{background-image:url(images/logo.png);opacity:.45}
