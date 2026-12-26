@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chi tiết nơi lưu trú | Dyego Travel</title>
+<meta name="description" content="Hình ảnh, hạng phòng và giá phòng, đặt nhanh qua Zalo cùng Dyego Travel.">
+<meta property="og:title" content="Villa nguyên căn cho nhóm và gia đình | Dyego Travel">
+<meta property="og:description" content="Đặt phòng khách sạn, resort, villa toàn quốc, vé máy bay và tour trọn gói. Tư vấn miễn phí.">
+<meta property="og:image" content="images/banner.jpg">
+<meta name="theme-color" content="#0a5c96">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261226g">
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="./" class="logo" id="logo">
+      <img src="images/logo-trang.png" alt="Dyego Travel" class="lw" id="logoImg"><img src="images/logo.png" alt="" class="lc">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="16" cy="7" r="3"/></svg></span>
+      <span class="txt">Dyego Travel</span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="resort.html">Resort</a></li>
+      <li><a href="hotel.html">Hotel</a></li>
+      <li><a href="villa.html">Villa</a></li>
+      <li><a href="./#dich-vu">Dịch vụ</a></li>
+      <li><a href="./#vi-sao">Vì sao chọn chúng tôi</a></li>
+      <li><a href="./#lien-he">Liên hệ</a></li>
+      <li><a href="./#form">Tư vấn</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section class="page-hero ct-hero">
+  <div class="hero-slides" id="ctSlides" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 id="ctName">Đang tải...</h1>
+    <p id="ctLine"></p>
+    <a href="#" class="btn btn-light" data-link="zalo" target="_blank" rel="noopener">Nhận giá tốt qua Zalo
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<section class="ct" id="chi-tiet">
+  <div class="wrap">
+    <a class="ct-back" id="ctBack" href="resort.html">← Quay lại danh sách</a>
+    <div class="ct-grid">
+      <div>
+        <div class="ct-info" id="ctInfo"></div>
+        <h2 class="ct-h">Hạng phòng và giá</h2>
+        <div class="ct-rooms" id="ctRooms"></div>
+        <p class="ct-note">Giá mỗi đêm, có thể thay đổi theo ngày và tình trạng phòng. Nhắn Dyego Travel để nhận giá chính xác cho ngày bạn đi.</p>
+      </div>
+      <aside class="ct-side">
+        <div class="ct-box">
+          <span class="ct-from" id="ctFrom"></span>
+          <a href="#" class="btn btn-main" id="ctBook">Đặt phòng ngay</a>
+          <a href="#" class="btn zalo" data-link="zalo" target="_blank" rel="noopener">Nhắn Zalo</a>
+          <a href="#" class="btn btn-light" data-link="tel">Gọi <span data-c="phone"></span></a>
+        </div>
+      </aside>
+    </div>
+    <h2 class="ct-h" id="ctGalH">Hình ảnh</h2>
+    <div class="ct-gal" id="ctGal"></div>
+    <p class="ct-more" id="ctMore" hidden><a href="#" target="_blank" rel="noopener" id="ctMoreA">Xem toàn bộ album ảnh</a></p>
+  </div>
+</section>
+</main>
+
+<div class="lb" id="lb" hidden><button class="lb-x" id="lbX" aria-label="Đóng">×</button><button class="lb-p" id="lbP" aria-label="Ảnh trước">‹</button><img id="lbI" alt=""><button class="lb-n" id="lbN" aria-label="Ảnh sau">›</button></div>
+
+
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="./" class="logo"><img src="images/logo.png" alt="Dyego Travel" style="height:72px"><span class="mark" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="16" cy="7" r="3"/></svg></span></a>
+      <nav><a href="resort.html">Resort</a><a href="hotel.html">Hotel</a><a href="villa.html">Villa</a><a href="./#dich-vu">Dịch vụ</a><a href="./#vi-sao">Vì sao chọn chúng tôi</a><a href="./#lien-he">Liên hệ</a><a href="./#form">Tư vấn</a></nav>
+    </div>
+    <div class="copy">© <span id="year"></span> Dyego Travel · Phan Thiết - Mũi Né, Lâm Đồng</div>
+  </div>
+</footer>
+
+<div class="float">
+  <a href="#" class="f-zalo" data-link="zalo" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a>
+  <a href="#" class="f-call" data-link="tel" aria-label="Gọi điện"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></a>
+</div>
+
+<script src="site.js?v=20261226g"></script>
+<script src="chitiet.js?v=1"></script>
+</body>
+</html>
