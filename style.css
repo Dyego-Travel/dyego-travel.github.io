@@ -267,3 +267,5 @@ header.solid .menu a[aria-current]{color:var(--sea)}
 .hero{min-height:clamp(460px,62svh,640px);padding:120px 0 90px}
 .page-hero{min-height:clamp(360px,46svh,480px);padding:120px 0 70px}
 @media(max-width:760px){.hero{min-height:clamp(440px,70svh,600px)}.page-hero{min-height:340px}}
+#lien-he{background:linear-gradient(180deg,rgba(240,248,252,.9),rgba(240,248,252,.84)),url(images/hero/hotel-6.jpg) center/cover no-repeat}
+#lien-he .info{background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(248,252,254,.92)),url(images/hero/hotel-5.jpg) center/cover}
