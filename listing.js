@@ -12,6 +12,7 @@ let area = "Tất cả";
 function card(d) {
   const c = el("article", "deal rv");
   const img = el("div", "img");
+  if (!d.anh) img.classList.add("noimg");
   if (d.anh) img.style.backgroundImage = `url("${encodeURI(d.anh)}"), linear-gradient(135deg,#29b6d8,#0a5c96)`;
   if (d.sao) img.append(el("span", "stars", "★".repeat(Math.min(5, d.sao))));
   if (d.off) img.append(el("span", "off", "-" + d.off + "%"));
@@ -20,15 +21,17 @@ function card(d) {
   const b = el("div", "body");
   if (d.khuVuc) { const p = el("span", "place"); p.innerHTML = PIN; p.append(d.khuVuc); b.append(p); }
   b.append(el("h3", "", d.ten));
+  if (d.diaChi) b.append(el("p", "addr", d.diaChi));
   if (d.uuDai && d.uuDai.length) { const ul = el("ul", "perks"); d.uuDai.forEach(x => ul.append(el("li", "", x))); b.append(ul); }
   if (d.ghiChu) b.append(el("p", "note", d.ghiChu));
   const pr = el("div", "price");
   if (d.off) pr.append(el("s", "", vnd(d.giaGoc)));
   if (d.giaUuDai) { pr.append(el("b", "", vnd(d.giaUuDai))); pr.append(el("small", "", d.donVi || "")); }
+  else pr.append(el("span", "ask", "Liên hệ để nhận giá tốt nhất"));
   b.append(pr);
   if (end) b.append(el("div", "until", "Áp dụng đến " + end.toLocaleDateString("vi-VN")));
   const acts = el("div", "acts");
-  const hold = el("a", "btn btn-main", "Giữ giá");
+  const hold = el("a", "btn btn-main", d.giaUuDai ? "Giữ giá" : "Nhận báo giá");
   hold.href = "./?loai=" + (location.pathname.match(/(hotel|villa|resort)\.html/) || [,"resort"])[1] + "&resort=" + encodeURIComponent(d.ten + (d.khuVuc ? " (" + d.khuVuc + ")" : "")) + "#lien-he";
   const z = el("a", "btn zalo", "Zalo"); z.href = links.zalo; z.target = "_blank"; z.rel = "noopener";
   acts.append(hold, z); b.append(acts);
@@ -39,8 +42,8 @@ function card(d) {
 function render() {
   const sort = document.getElementById("sort").value;
   const list = live.filter(d => area === "Tất cả" || d.khuVuc === area).sort((a, b) =>
-    sort === "price" ? a.giaUuDai - b.giaUuDai :
-    sort === "end" ? (endOf(a.hanDen) || 9e15) - (endOf(b.hanDen) || 9e15) : b.off - a.off);
+    sort === "price" ? (a.giaUuDai || 9e15) - (b.giaUuDai || 9e15) :
+    sort === "end" ? (endOf(a.hanDen) || 9e15) - (endOf(b.hanDen) || 9e15) : b.off - a.off || !!b.anh - !!a.anh);
   const box = document.getElementById("deals");
   box.replaceChildren(...list.map(card));
   reveal(box);
@@ -58,6 +61,7 @@ if (!live.length) {
     chips.append(b);
   });
   if (areas.length < 3) chips.hidden = true;
+  if (!live.some(d => d.giaUuDai)) document.getElementById("sort").hidden = true;
   document.getElementById("sort").addEventListener("change", render);
   render();
 }

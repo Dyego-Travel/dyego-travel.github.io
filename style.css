@@ -217,3 +217,8 @@ footer nav a:hover{color:#fff}
 @media (max-width:640px){.deals{grid-template-columns:1fr}.tools{flex-direction:column;align-items:stretch}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chip{flex:none}}
 .menu a[aria-current]{color:var(--aqua)}
 a.svc{display:block}
+.deal .addr{color:var(--mute);font-size:.9rem;margin:.35rem 0 .2rem}
+.price .ask{color:var(--ocean);font-weight:700}
+.deal .noimg::after{content:"";position:absolute;inset:0;background:url(images/logo-trang.png) center/auto 38% no-repeat;opacity:.35}
+.until{margin-bottom:1rem}.price{margin-bottom:1rem}
+.price+.until{margin-top:-.6rem}
