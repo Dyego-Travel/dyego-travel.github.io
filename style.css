@@ -263,3 +263,7 @@ header.solid .menu a[aria-current]{color:var(--sea)}
 .r6{background-image:url(images/hero/hotel-1.jpg)}
 .deal .img{background:linear-gradient(rgba(255,255,255,.55),rgba(238,247,252,.65)),url(images/hero/hotel-5.jpg);background-size:cover;background-position:center;background-repeat:no-repeat}
 .deal .noimg::after{background-image:url(images/logo.png);opacity:.45}
+/* Ảnh đầu trang thấp lại, giữ nguyên chiều ngang */
+.hero{min-height:clamp(460px,62svh,640px);padding:120px 0 90px}
+.page-hero{min-height:clamp(360px,46svh,480px);padding:120px 0 70px}
+@media(max-width:760px){.hero{min-height:clamp(440px,70svh,600px)}.page-hero{min-height:340px}}
