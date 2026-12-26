@@ -332,3 +332,20 @@ header>*:not(.bgs){position:relative;z-index:1}
 .ct-album{width:100%;height:min(70vh,640px);border:1px solid #dcebf2;border-radius:14px;background:#fff;margin:.4rem 0 .6rem}
 .ct-h small{font-size:.95rem;font-weight:600;color:#6b8797;margin-left:.4rem}
 .ct-end{height:1px}
+/* Điện thoại: vừa khít chiều ngang, 2 thẻ một hàng */
+html,body{overflow-x:hidden}
+@media (max-width:640px){
+  .tools>*{min-width:0;max-width:100%}
+  .chips{width:100%}
+  .deals{grid-template-columns:1fr 1fr;gap:12px}
+  .deal .body{padding:10px 10px 12px}
+  .deal .place{font-size:.72rem}
+  .deal h3{font-size:.92rem;line-height:1.25;margin:.15rem 0 .3rem}
+  .deal .addr,.deal .perks,.deal .note,.deal .until,.deal .more-link{display:none}
+  .deal .price{flex-wrap:wrap;gap:2px 4px;margin:.2rem 0 .5rem}
+  .deal .price b{font-size:1rem}
+  .deal .price small{font-size:.7rem}
+  .deal .acts{display:grid;grid-template-columns:1fr;gap:6px}
+  .deal .acts .btn{padding:8px 6px;font-size:.8rem;width:100%;text-align:center}
+  .deal .img .stars{font-size:.6rem;padding:2px 6px;top:6px;left:6px}
+}
