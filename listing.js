@@ -1,4 +1,18 @@
 /* Hiển thị danh sách giảm giá cho các trang Resort, Hotel, Villa. Không cần sửa file này. */
+/* Nút lọc theo vùng: mỗi vùng gồm các khu vực (khuVuc) bên dưới. */
+const REGIONS = [
+  ["Phan Thiết - Mũi Né", ["Phan Thiết", "Mũi Né", "Hàm Tiến", "Tiến Thành", "Kê Gà"]],
+  ["Nha Trang - Cam Ranh", ["Nha Trang", "Cam Ranh", "Ninh Vân", "Vân Phong"]],
+  ["Đà Lạt", ["Đà Lạt"]],
+  ["Hồ Tràm - Vũng Tàu", ["Hồ Tràm", "Vũng Tàu", "Long Hải"]],
+  ["Ninh Thuận", ["Ninh Thuận", "Ninh Chữ", "Cà Ná", "Vĩnh Hy"]],
+  ["Phú Yên", ["Phú Yên"]],
+  ["Quy Nhơn", ["Quy Nhơn"]],
+  ["Đà Nẵng", ["Đà Nẵng"]],
+  ["Phú Quốc", ["Phú Quốc"]],
+];
+const region = k => (REGIONS.find(r => r[1].includes(k)) || ["Nơi khác"])[0];
+REGIONS.push(["Nơi khác", []]);
 const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 const vnd = n => Number(n).toLocaleString("vi-VN") + "đ";
 const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -41,7 +55,7 @@ function card(d) {
 
 function render() {
   const sort = document.getElementById("sort").value;
-  const list = live.filter(d => area === "Tất cả" || d.khuVuc === area).sort((a, b) =>
+  const list = live.filter(d => area === "Tất cả" || region(d.khuVuc) === area).sort((a, b) =>
     sort === "price" ? (a.giaUuDai || 9e15) - (b.giaUuDai || 9e15) :
     sort === "star" ? (b.sao || 0) - (a.sao || 0) || !!b.anh - !!a.anh :
     sort === "end" ? (endOf(a.hanDen) || 9e15) - (endOf(b.hanDen) || 9e15) : b.off - a.off || !!b.anh - !!a.anh);
@@ -54,7 +68,7 @@ if (!live.length) {
   document.getElementById("tools").hidden = true;
   document.getElementById("empty").hidden = false;
 } else {
-  const areas = ["Tất cả", ...new Set(live.map(d => d.khuVuc).filter(Boolean))];
+  const areas = ["Tất cả", ...REGIONS.map(r => r[0]).filter(r => live.some(d => region(d.khuVuc) === r))];
   const chips = document.getElementById("chips");
   areas.forEach(a => {
     const b = el("button", "chip" + (a === area ? " on" : ""), a); b.type = "button";
