@@ -35,5 +35,18 @@ const DEALS = [
   {"ten": "Villa Le Corail Nha Trang", "khuVuc": "Nha Trang", "diaChi": "Tổ 14, Bãi Tiên, Đường Đệ, phường Bắc Nha Trang, tỉnh Khánh Hòa, Việt Nam, mã bưu chính 65", "giaUuDai": 7102000, "donVi": "đêm"},
   {"ten": "The Manor Villas Đà Lạt", "khuVuc": "Đà Lạt", "sao": 3, "giaUuDai": 560000, "donVi": "đêm"},
   {"ten": "Canabay Bungalow Resort", "khuVuc": "Ninh Thuận", "giaUuDai": 550000, "donVi": "đêm"},
-  {"ten": "Villa Del Sol", "khuVuc": "Tiến Thành", "diaChi": "37 Lạc Long Quân, Tiến Thành, Lâm Đồng", "giaUuDai": 1250000, "donVi": "đêm"}
+  {"ten": "Villa Del Sol", "khuVuc": "Tiến Thành", "diaChi": "37 Lạc Long Quân, Tiến Thành, Lâm Đồng", "giaUuDai": 1250000, "donVi": "đêm"},
+  {"ten": "Villa Nova 1.3-02.16", "khuVuc": "Phan Thiết", "anh": "https://drive.google.com/thumbnail?id=1dfTDR01EIOB_LkDVhFHU90uhOd6GaTtY&sz=w1000", "giaUuDai": 4500000, "donVi": "đêm", "ghiChu": "Thứ 6, thứ 7: 5.500.000đ/đêm."},
+  {"ten": "Villa Nova 1.4-02.59", "khuVuc": "Phan Thiết", "anh": "https://drive.google.com/thumbnail?id=137R2eIwR_6p9QRxnvG1gd5HIINpzc8VF&sz=w1000", "giaUuDai": 3500000, "donVi": "đêm", "ghiChu": "Thứ 6, thứ 7: 4.500.000đ/đêm."},
+  {"ten": "Villa Nova 1.4-01.05", "khuVuc": "Phan Thiết", "anh": "https://drive.google.com/thumbnail?id=1Ll_EWbTNBKcx7MvoSN_8gMoSjiUUTBtS&sz=w1000", "giaUuDai": 3500000, "donVi": "đêm", "ghiChu": "Thứ 6, thứ 7: 4.500.000đ/đêm."},
+  {"ten": "Villa Nova 1.4-06.19", "khuVuc": "Phan Thiết", "anh": "https://drive.google.com/thumbnail?id=1l2I6J6qHQmEorg5V4TpLKWIXVBqRfAS9&sz=w1000", "giaUuDai": 3500000, "donVi": "đêm", "ghiChu": "Thứ 6, thứ 7: 4.500.000đ/đêm."},
+  {"ten": "Villa Nova 5.4-01.03", "khuVuc": "Phan Thiết", "anh": "https://drive.google.com/thumbnail?id=1XDDJDOl2LxCBqjbEo5F4kIR3Ef9hOE00&sz=w1000", "giaUuDai": 4000000, "donVi": "đêm", "ghiChu": "Thứ 6, thứ 7: 5.000.000đ/đêm."},
+  {"ten": "Villa Nova 5.4-2.15", "khuVuc": "Phan Thiết", "anh": "https://drive.google.com/thumbnail?id=1Yd5gAUkyq8kASLlqT_O89o04KtpLBYTb&sz=w1000", "giaUuDai": 4500000, "donVi": "đêm", "ghiChu": "Thứ 6, thứ 7: 5.500.000đ/đêm."},
+  {"ten": "Villa Nova 5.4-2.44", "khuVuc": "Phan Thiết", "anh": "https://drive.google.com/thumbnail?id=1nMHmVejFPGv3WEjnXNC2Sy9BWND0uaz2&sz=w1000", "giaUuDai": 4500000, "donVi": "đêm", "ghiChu": "Thứ 6, thứ 7: 5.500.000đ/đêm."},
+  {"ten": "Villa Nova 5.4-02.45", "khuVuc": "Phan Thiết", "anh": "https://drive.google.com/thumbnail?id=1swkK36SvSeTVTs0zhKIyrHxt01zFT32Y&sz=w1000", "giaUuDai": 4500000, "donVi": "đêm", "ghiChu": "Thứ 6, thứ 7: 5.500.000đ/đêm."},
+  {"ten": "Villa Nova 5.5-02.72", "khuVuc": "Phan Thiết", "anh": "https://drive.google.com/thumbnail?id=1UvbOolc9IYuYqEAV9HTYB17bkHhCgfdA&sz=w1000", "giaUuDai": 4500000, "donVi": "đêm", "ghiChu": "Thứ 6, thứ 7: 5.500.000đ/đêm."},
+  {"ten": "Villa Nova 5.5-02.90", "khuVuc": "Phan Thiết", "anh": "https://drive.google.com/thumbnail?id=1i0_xtcIdCIE-1KVN57i3hn0voPbWAceX&sz=w1000", "giaUuDai": 4500000, "donVi": "đêm", "ghiChu": "Thứ 6, thứ 7: 5.500.000đ/đêm."},
+  {"ten": "Villa Nova 5.5-03.83", "khuVuc": "Phan Thiết", "anh": "https://drive.google.com/thumbnail?id=1niOPsovKuzr7hZNY7_Jyd2tJKa5DgFc0&sz=w1000", "giaUuDai": 4500000, "donVi": "đêm", "ghiChu": "Thứ 6, thứ 7: 5.500.000đ/đêm."},
+  {"ten": "Villa Nova 5.6-04.15", "khuVuc": "Phan Thiết", "anh": "https://drive.google.com/thumbnail?id=1Y6Nt-lzFAFFtoxQ6BDP_4o98eVB7l-Su&sz=w1000", "giaUuDai": 6000000, "donVi": "đêm", "ghiChu": "Thứ 6, thứ 7: 7.000.000đ/đêm."},
+  {"ten": "Villa Nova 5.6-04.36", "khuVuc": "Phan Thiết", "anh": "https://drive.google.com/thumbnail?id=1HowcuoWmLApxEhMWiaxJa4m8kSLJIAJS&sz=w1000", "giaUuDai": 6000000, "donVi": "đêm", "ghiChu": "Thứ 6, thứ 7: 7.000.000đ/đêm."}
 ];
