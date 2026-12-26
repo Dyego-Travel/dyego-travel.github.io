@@ -40,7 +40,7 @@
 <main>
 <!-- CHÀO MỪNG -->
 <section class="hero" id="trang-chu">
-  <div class="hero-mosaic" aria-hidden="true"><i style="background-image:url(images/hero/01.jpg)"></i><i style="background-image:url(images/hero/02.jpg)"></i><i style="background-image:url(images/hero/03.jpg)"></i><i style="background-image:url(images/hero/04.jpg)"></i><i style="background-image:url(images/hero/05.jpg)"></i><i style="background-image:url(images/hero/06.jpg)"></i><i style="background-image:url(images/hero/07.jpg)"></i><i style="background-image:url(images/hero/08.jpg)"></i><i style="background-image:url(images/hero/09.jpg)"></i><i style="background-image:url(images/hero/10.jpg)"></i><i style="background-image:url(images/hero/11.jpg)"></i><i style="background-image:url(images/hero/12.jpg)"></i><i style="background-image:url(images/hero/13.jpg)"></i><i style="background-image:url(images/hero/14.jpg)"></i><i style="background-image:url(images/hero/15.jpg)"></i><i style="background-image:url(images/hero/16.jpg)"></i><i style="background-image:url(images/hero/17.jpg)"></i><i style="background-image:url(images/hero/18.jpg)"></i><i style="background-image:url(images/hero/19.jpg)"></i><i style="background-image:url(images/hero/20.jpg)"></i></div>
+  <div class="hero-slides" aria-hidden="true"><i class="on" style="background-image:url(images/hero/1.jpg)"></i><i style="background-image:url(images/hero/2.jpg)"></i><i style="background-image:url(images/hero/3.jpg)"></i><i style="background-image:url(images/hero/4.jpg)"></i><i style="background-image:url(images/hero/5.jpg)"></i><i style="background-image:url(images/hero/6.jpg)"></i><i style="background-image:url(images/hero/7.jpg)"></i><i style="background-image:url(images/hero/8.jpg)"></i></div>
   <div class="wrap">
     <h1>Kỳ nghỉ trọn vẹn bắt đầu từ Dyego Travel</h1>
     <p>Đặt phòng khách sạn, resort, villa trên toàn quốc, vé máy bay và tour trọn gói với giá tốt và tư vấn tận tâm.</p>
@@ -261,6 +261,13 @@ form.addEventListener("submit", e => {
   ok.textContent = "Cảm ơn bạn! Dyego Travel sẽ liên hệ lại sớm. Cần gấp, hãy gọi " + CONTACT.phone + " hoặc nhắn Zalo.";
   ok.className = "ok show";
 });
+</script>
+<script>
+(() => {
+  const s = document.querySelectorAll(".hero-slides i"); let n = 0;
+  if (s.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  setInterval(() => { s[n].classList.remove("on"); n = (n + 1) % s.length; s[n].classList.add("on"); }, 3000);
+})();
 </script>
 </body>
 </html>
