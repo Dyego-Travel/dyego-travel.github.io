@@ -172,7 +172,7 @@ footer nav a:hover{color:#fff}
 .hero-resort{background:url(images/resort.jpg) center/cover no-repeat,linear-gradient(160deg,#0b7fc0 0%,#0a5c96 45%,#0d3d5e 100%)}
 .hero-hotel{background:url(images/hotel.jpg) center/cover no-repeat,linear-gradient(160deg,#1a8fd0 0%,#0a5c96 45%,#0d3d5e 100%)}
 .hero-villa{background:url(images/villa.jpg) center/cover no-repeat,linear-gradient(160deg,#18a7b8 0%,#0a5c96 45%,#0d3d5e 100%)}
-.page-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,40,70,.55),rgba(5,40,70,.35) 50%,rgba(5,40,70,.65))}
+.page-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,35,60,.62) 0%,rgba(5,35,60,.3) 55%,rgba(5,35,60,.05) 100%),linear-gradient(180deg,rgba(5,35,60,.35) 0%,rgba(5,35,60,0) 30%)}
 .page-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath fill='%23eef7fc' d='M0 50c180-40 360-40 540-10s360 50 540 20 270-50 360-40v70H0z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .page-hero .wrap{position:relative;z-index:1;padding:130px 0 110px}
@@ -230,6 +230,6 @@ a.svc{display:block}
 .hero-slides{position:absolute;inset:0;pointer-events:none}
 .hero-slides i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease,transform 4.5s ease-out}
 .hero-slides i.on{opacity:1;transform:scale(1)}
-.hero::before{z-index:1}.hero .wrap{z-index:2}.hero::after{z-index:2}
+.hero,.page-hero{overflow:hidden}.hero::before,.page-hero::before{z-index:1}.hero .wrap,.page-hero .wrap{z-index:2}.hero::after,.page-hero::after{z-index:2}
 @media(max-width:760px){.nav{height:76px}.logo img{height:60px}
   .hero::before{background:linear-gradient(180deg,rgba(5,35,60,.45) 0%,rgba(5,35,60,.3) 50%,rgba(5,35,60,.5) 100%)}}

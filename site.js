@@ -41,3 +41,10 @@ menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { menu
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
 function reveal(root = document) { root.querySelectorAll(".rv:not(.in)").forEach(el => io.observe(el)); }
 reveal();
+
+/* Ảnh nền đầu trang tự chuyển mỗi 3 giây */
+(() => {
+  const s = document.querySelectorAll(".hero-slides i"); let n = 0;
+  if (s.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  setInterval(() => { s[n].classList.remove("on"); n = (n + 1) % s.length; s[n].classList.add("on"); }, 3000);
+})();

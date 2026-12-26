@@ -40,7 +40,7 @@
 <main>
 <!-- CHÀO MỪNG -->
 <section class="hero" id="trang-chu">
-  <div class="hero-slides" aria-hidden="true"><i class="on" style="background-image:url(images/hero/1.jpg)"></i><i style="background-image:url(images/hero/2.jpg)"></i><i style="background-image:url(images/hero/3.jpg)"></i><i style="background-image:url(images/hero/4.jpg)"></i><i style="background-image:url(images/hero/5.jpg)"></i><i style="background-image:url(images/hero/6.jpg)"></i><i style="background-image:url(images/hero/7.jpg)"></i><i style="background-image:url(images/hero/8.jpg)"></i></div>
+  <div class="hero-slides" aria-hidden="true"><i class="on" style="background-image:url('https://assets.anantara.com/image/upload/q_auto,f_auto,c_limit,w_1920/media/minor/anantara/images/anantara-mui-ne-resort/gallery/anantara_mui_ne_overview_1920x1037.jpg')"></i><i style="background-image:url('https://azerai.com/wp-content/uploads/2023/04/AZKGB.jpg')"></i><i style="background-image:url('https://m.ahstatic.com/is/image/accorhotels/aja_p_6458-94:11by5?fmt=webp&wid=1107&hei=503&qlt=80')"></i><i style="background-image:url('https://thecliffresort.com.vn/wp-content/uploads/2025/11/overview-1024x576.jpg')"></i><i style="background-image:url('https://www.pandanusresort.com/wp-content/uploads/2025/09/Pandanus-Resort-Mui-Ne-Home-Landing.webp')"></i><i style="background-image:url('https://media.radissonhotels.net/image/radisson-resort-mui-ne/pool-outdoor/16256-152499-f99862943_4K.jpg?impolicy=HomeHero')"></i><i style="background-image:url('https://drive.google.com/thumbnail?id=1SJa7k2ociMkh1aT1VZyJE4gmQ7RlHn33&sz=w1920')"></i><i style="background-image:url('https://theanam.com/wp-content/uploads/2024/10/02TheAnamMuiNe.jpg')"></i><i style="background-image:url('images/hero/hotel-1.jpg')"></i></div>
   <div class="wrap">
     <h1>Kỳ nghỉ trọn vẹn bắt đầu từ Dyego Travel</h1>
     <p>Đặt phòng khách sạn, resort, villa trên toàn quốc, vé máy bay và tour trọn gói với giá tốt và tư vấn tận tâm.</p>
@@ -261,13 +261,6 @@ form.addEventListener("submit", e => {
   ok.textContent = "Cảm ơn bạn! Dyego Travel sẽ liên hệ lại sớm. Cần gấp, hãy gọi " + CONTACT.phone + " hoặc nhắn Zalo.";
   ok.className = "ok show";
 });
-</script>
-<script>
-(() => {
-  const s = document.querySelectorAll(".hero-slides i"); let n = 0;
-  if (s.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  setInterval(() => { s[n].classList.remove("on"); n = (n + 1) % s.length; s[n].classList.add("on"); }, 3000);
-})();
 </script>
 </body>
 </html>
