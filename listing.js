@@ -22,19 +22,48 @@ const live = (typeof DEALS === "undefined" ? [] : DEALS).filter(d => d && d.ten 
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 let area = "Tất cả";
+/* Ảnh trên thẻ tự đổi 5 giây một lần, mọi thẻ đổi cùng lúc. Chỉ tải ảnh cho thẻ đang thấy trên màn hình. */
+const onScreen = new Set();
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { onScreen.add(e.target); preload(e.target); } else onScreen.delete(e.target);
+}), { rootMargin: "200px" });
+let step = 0;
+const picsOf = e => JSON.parse(e.dataset.pics);
+const preload = e => { const p = picsOf(e); new Image().src = p[(step + 1) % p.length]; };
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
+  step++;
+  onScreen.forEach(e => {
+    const p = picsOf(e), [a, b] = e.querySelectorAll(".fade");
+    if (!e.isConnected || !b) return;
+    const show = step % 2 ? a : b, hide = step % 2 ? b : a;
+    show.style.backgroundImage = `url("${p[step % p.length]}")`;
+    show.classList.add("on"); hide.classList.remove("on");
+    preload(e);
+  });
+}, 5000);
+
+const LOAI = (location.pathname.match(/(hotel|villa|resort)\.html/) || [,"resort"])[1];
 
 function card(d) {
   const c = el("article", "deal rv");
   const img = el("div", "img");
   if (!d.anh) img.classList.add("noimg");
   if (d.anh) img.style.backgroundImage = `url("${encodeURI(d.anh)}"), linear-gradient(135deg,#dcecf4,#c9dfea)`;
+  if (d.anh && d.anhs && d.anhs.length) {
+    img.dataset.pics = JSON.stringify([d.anh, ...d.anhs.map(i => "https://drive.google.com/thumbnail?id=" + encodeURIComponent(i) + "&sz=w800")].slice(0, 5));
+    img.append(el("i", "fade"), el("i", "fade"));
+  }
   if (d.sao) img.append(el("span", "stars", "★".repeat(Math.min(5, d.sao))));
   if (d.off) img.append(el("span", "off", "-" + d.off + "%"));
   const end = d.hanDen && endOf(d.hanDen);
   if (end) { const left = Math.ceil((end - today) / 864e5) - 1; if (left <= 7) img.append(el("span", "soon", left <= 0 ? "Hết hạn hôm nay" : "Còn " + left + " ngày")); }
+  const page = d.id ? "chi-tiet.html?l=" + LOAI + "&p=" + encodeURIComponent(d.id) : "";
+  if (page) img.addEventListener("click", () => { location.href = page; });
   const b = el("div", "body");
   if (d.khuVuc) { const p = el("span", "place"); p.innerHTML = PIN; p.append(d.khuVuc); b.append(p); }
-  b.append(el("h3", "", d.ten));
+  const h = el("h3");
+  if (page) { const a = el("a", "", d.ten); a.href = page; h.append(a); } else h.textContent = d.ten;
+  b.append(h);
   if (d.diaChi) b.append(el("p", "addr", d.diaChi));
   if (d.uuDai && d.uuDai.length) { const ul = el("ul", "perks"); d.uuDai.forEach(x => ul.append(el("li", "", x))); b.append(ul); }
   if (d.ghiChu) b.append(el("p", "note", d.ghiChu));
@@ -43,6 +72,7 @@ function card(d) {
   if (d.giaUuDai) { if (!d.off) pr.append(el("small", "", "Từ")); pr.append(el("b", "", vnd(d.giaUuDai))); pr.append(el("small", "", d.donVi || "")); }
   else pr.append(el("span", "ask", "Liên hệ để nhận giá tốt nhất"));
   b.append(pr);
+  if (page) { const m = el("a", "more-link", "Xem hạng phòng và hình ảnh →"); m.href = page; b.append(m); }
   if (end) b.append(el("div", "until", "Áp dụng đến " + end.toLocaleDateString("vi-VN")));
   const acts = el("div", "acts");
   const hold = el("a", "btn btn-main", d.off ? "Giữ giá" : d.giaUuDai ? "Đặt phòng" : "Nhận báo giá");
@@ -61,6 +91,7 @@ function render() {
     sort === "end" ? (endOf(a.hanDen) || 9e15) - (endOf(b.hanDen) || 9e15) : b.off - a.off || !!b.anh - !!a.anh);
   const box = document.getElementById("deals");
   box.replaceChildren(...list.map(card));
+  box.querySelectorAll(".img[data-pics]").forEach(e => seen.observe(e));
   reveal(box);
 }
 
@@ -82,3 +113,4 @@ if (!live.length) {
   document.getElementById("sort").addEventListener("change", render);
   render();
 }
+

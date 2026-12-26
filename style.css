@@ -322,6 +322,11 @@ header>*:not(.bgs){position:relative;z-index:1}
 /* Chữ menu lớn gấp đôi (thu nhỏ dần trên màn hình hẹp) */
 @media(min-width:901px){
   header .wrap.nav{width:min(1440px,100% - 40px)}
-  .menu{gap:min(24px,1.3vw)}
-  .menu a{font-size:min(1.96rem,2.25vw);font-weight:600;letter-spacing:-.01em}
+  .menu{gap:min(30px,1.9vw)}
+  .menu a{font-size:min(1.15rem,1.45vw);font-weight:600}
 }
+/* Ảnh thẻ tự đổi: lớp phủ mờ dần */
+.deal .img .fade{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s ease;pointer-events:none}
+.deal .img .fade.on{opacity:1}
+.deal .img .stars,.deal .img .off,.deal .img .soon{z-index:1}
+.ct-album{width:100%;height:min(70vh,640px);border:1px solid #dcebf2;border-radius:14px;background:#fff;margin:.4rem 0 .6rem}
