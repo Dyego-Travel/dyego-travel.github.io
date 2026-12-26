@@ -233,3 +233,33 @@ a.svc{display:block}
 .hero,.page-hero{overflow:hidden}.hero::before,.page-hero::before{z-index:1}.hero .wrap,.page-hero .wrap{z-index:2}.hero::after,.page-hero::after{z-index:2}
 @media(max-width:760px){.nav{height:76px}.logo img{height:60px}
   .hero::before{background:linear-gradient(180deg,rgba(5,35,60,.45) 0%,rgba(5,35,60,.3) 50%,rgba(5,35,60,.5) 100%)}}
+
+/* Nền nhạt, dịu mắt: thay khối xanh đậm bằng ảnh resort mờ */
+.btn-main{background:linear-gradient(135deg,#35a9dd,#1a8bc8);box-shadow:0 8px 20px rgba(26,139,200,.25)}
+.btn-main:hover{box-shadow:0 12px 26px rgba(26,139,200,.32)}
+.chip.on{background:#1a8bc8;border-color:#1a8bc8}
+.why .ic{background:var(--sky2);color:var(--ocean)}
+.info{background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(240,248,252,.84)),url(images/hero/hotel-5.jpg) center/cover;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+.info h3{color:var(--ocean-dark)}
+.info li .ic{background:var(--sky2);color:var(--ocean)}
+.info li span{color:var(--mute);opacity:1}
+.info .quick .btn-light{border:1px solid var(--line);box-shadow:none}
+.cta{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(238,247,252,.8)),url(images/hero/hotel-6.jpg) center/cover;color:var(--ink);border:1px solid var(--line)}
+.cta h2{color:var(--ocean-dark)}
+.cta p{color:var(--mute);opacity:1}
+footer{background:linear-gradient(180deg,rgba(247,251,253,.93),rgba(238,247,252,.9)),url(images/hero/hotel-1.jpg) center/cover;color:var(--mute);border-top:1px solid var(--line)}
+footer .logo{color:var(--ocean-dark)}
+footer nav a{color:var(--ink);font-weight:600}
+footer nav a:hover{color:var(--sea)}
+.copy{border-top-color:var(--line);opacity:1}
+header.solid .menu a[aria-current]{color:var(--sea)}
+@media(max-width:900px){.menu li:last-child a{margin-top:0;text-align:left;color:var(--ink)!important;border-bottom:0}}
+.hero,.page-hero{background:url(images/hero/hotel-5.jpg) center/cover no-repeat,#5d7d8c}
+.r1{background-image:url('https://assets.anantara.com/image/upload/q_auto,f_auto,c_limit,w_1000/media/minor/anantara/images/anantara-mui-ne-resort/gallery/anantara_mui_ne_overview_1920x1037.jpg'),url(images/hero/hotel-5.jpg)}
+.r2{background-image:url(images/hero/hotel-5.jpg)}
+.r3{background-image:url('https://theanam.com/wp-content/uploads/2024/10/hero_6Z3A6354.jpg'),url(images/hero/hotel-6.jpg)}
+.r4{background-image:url(images/hero/hotel-6.jpg)}
+.r5{background-image:url(images/hero/hotel-2.jpg)}
+.r6{background-image:url(images/hero/hotel-1.jpg)}
+.deal .img{background:linear-gradient(rgba(255,255,255,.55),rgba(238,247,252,.65)),url(images/hero/hotel-5.jpg) center/cover}
+.deal .noimg::after{background-image:url(images/logo.png);opacity:.45}

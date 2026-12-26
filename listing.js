@@ -27,7 +27,7 @@ function card(d) {
   const c = el("article", "deal rv");
   const img = el("div", "img");
   if (!d.anh) img.classList.add("noimg");
-  if (d.anh) img.style.backgroundImage = `url("${encodeURI(d.anh)}"), linear-gradient(135deg,#29b6d8,#0a5c96)`;
+  if (d.anh) img.style.backgroundImage = `url("${encodeURI(d.anh)}"), linear-gradient(135deg,#dcecf4,#c9dfea)`;
   if (d.sao) img.append(el("span", "stars", "★".repeat(Math.min(5, d.sao))));
   if (d.off) img.append(el("span", "off", "-" + d.off + "%"));
   const end = d.hanDen && endOf(d.hanDen);
