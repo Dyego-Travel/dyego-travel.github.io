@@ -28,17 +28,13 @@
    },
    ===================================================================== */
 const DEALS = [
-  {"ten": "Amana Hotel", "khuVuc": "Phan Thiết", "diaChi": "Phan Thiết, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 0, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
-  {"ten": "Mường Thanh", "khuVuc": "Phan Thiết", "diaChi": "Phan Thiết, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 0, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
-  {"ten": "The Palms Phan Thiết", "khuVuc": "Phan Thiết", "diaChi": "Phan Thiết, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 0, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
-  {"ten": "Rubens Phan Thiết", "khuVuc": "Phan Thiết", "diaChi": "Phan Thiết, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 0, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
-  {"ten": "Radisson Phan Thiết", "khuVuc": "Phan Thiết", "diaChi": "Phan Thiết, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 0, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
-  {"ten": "La'Mer Bali", "khuVuc": "Hàm Tiến", "diaChi": "124 Nguyễn Đình Chiểu, Hàm Tiến, Phan Thiết", "anh": "", "giaGoc": 0, "giaUuDai": 0, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
-  {"ten": "LCV Mũi Né", "khuVuc": "Hàm Tiến", "diaChi": "92 Huỳnh Thúc Kháng, Hàm Tiến, Phan Thiết", "anh": "", "giaGoc": 0, "giaUuDai": 0, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
-  {"ten": "Caty Mũi Né", "khuVuc": "Mũi Né", "diaChi": "06 Nguyễn Đình Chiểu, phường Mũi Né, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 0, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
-  {"ten": "De'Tuva Mũi Né", "khuVuc": "Mũi Né", "diaChi": "42 Huỳnh Thúc Kháng, phường Mũi Né, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 0, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
-  {"ten": "Le Viva", "khuVuc": "Mũi Né", "diaChi": "32 Huỳnh Thúc Kháng, phường Mũi Né, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 0, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
-  {"ten": "Palado Hotel Mũi Né", "khuVuc": "Mũi Né", "diaChi": "98B Nguyễn Đình Chiểu, phường Mũi Né, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 0, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
-  {"ten": "Sea Links City", "khuVuc": "Mũi Né", "diaChi": "Km9 Nguyễn Thông, Mũi Né, Phan Thiết", "anh": "", "giaGoc": 0, "giaUuDai": 0, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
-  {"ten": "Peace Home", "khuVuc": "Mũi Né", "diaChi": "B5.06-07 Đường số 6, phường Phú Thủy, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 0, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""}
+  {"ten": "Amana Hotel", "khuVuc": "Phan Thiết", "diaChi": "Phan Thiết, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 740000, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
+  {"ten": "Mường Thanh Mũi Né", "khuVuc": "Mũi Né", "diaChi": "Mũi Né, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 1400000, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": "", "sao": 3},
+  {"ten": "The Palms Phan Thiết", "khuVuc": "Phan Thiết", "diaChi": "Phan Thiết, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 650000, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
+  {"ten": "Rubens Phan Thiết", "khuVuc": "Phan Thiết", "diaChi": "Phan Thiết, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 858000, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
+  {"ten": "La'Mer Bali", "khuVuc": "Hàm Tiến", "diaChi": "124 Nguyễn Đình Chiểu, Hàm Tiến, Phan Thiết", "anh": "", "giaGoc": 0, "giaUuDai": 1000000, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
+  {"ten": "LCV Mũi Né", "khuVuc": "Hàm Tiến", "diaChi": "92 Huỳnh Thúc Kháng, Hàm Tiến, Phan Thiết", "anh": "", "giaGoc": 0, "giaUuDai": 1250000, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
+  {"ten": "De'Tuva Mũi Né", "khuVuc": "Mũi Né", "diaChi": "42 Huỳnh Thúc Kháng, phường Mũi Né, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 1870000, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
+  {"ten": "Palado Hotel Mũi Né", "khuVuc": "Mũi Né", "diaChi": "98B Nguyễn Đình Chiểu, phường Mũi Né, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 900000, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""},
+  {"ten": "Peace Home", "khuVuc": "Mũi Né", "diaChi": "B5.06-07 Đường số 6, phường Phú Thủy, Lâm Đồng", "anh": "", "giaGoc": 0, "giaUuDai": 740000, "donVi": "/đêm", "hanDen": "", "uuDai": [], "ghiChu": ""}
 ];

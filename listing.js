@@ -24,14 +24,14 @@ function card(d) {
   if (d.diaChi) b.append(el("p", "addr", d.diaChi));
   if (d.uuDai && d.uuDai.length) { const ul = el("ul", "perks"); d.uuDai.forEach(x => ul.append(el("li", "", x))); b.append(ul); }
   if (d.ghiChu) b.append(el("p", "note", d.ghiChu));
-  const pr = el("div", "price");
+  const pr = el("div", d.off ? "price" : "price from");
   if (d.off) pr.append(el("s", "", vnd(d.giaGoc)));
-  if (d.giaUuDai) { pr.append(el("b", "", vnd(d.giaUuDai))); pr.append(el("small", "", d.donVi || "")); }
+  if (d.giaUuDai) { if (!d.off) pr.append(el("small", "", "Từ")); pr.append(el("b", "", vnd(d.giaUuDai))); pr.append(el("small", "", d.donVi || "")); }
   else pr.append(el("span", "ask", "Liên hệ để nhận giá tốt nhất"));
   b.append(pr);
   if (end) b.append(el("div", "until", "Áp dụng đến " + end.toLocaleDateString("vi-VN")));
   const acts = el("div", "acts");
-  const hold = el("a", "btn btn-main", d.giaUuDai ? "Giữ giá" : "Nhận báo giá");
+  const hold = el("a", "btn btn-main", d.off ? "Giữ giá" : d.giaUuDai ? "Đặt phòng" : "Nhận báo giá");
   hold.href = "./?loai=" + (location.pathname.match(/(hotel|villa|resort)\.html/) || [,"resort"])[1] + "&resort=" + encodeURIComponent(d.ten + (d.khuVuc ? " (" + d.khuVuc + ")" : "")) + "#lien-he";
   const z = el("a", "btn zalo", "Zalo"); z.href = links.zalo; z.target = "_blank"; z.rel = "noopener";
   acts.append(hold, z); b.append(acts);
@@ -43,6 +43,7 @@ function render() {
   const sort = document.getElementById("sort").value;
   const list = live.filter(d => area === "Tất cả" || d.khuVuc === area).sort((a, b) =>
     sort === "price" ? (a.giaUuDai || 9e15) - (b.giaUuDai || 9e15) :
+    sort === "star" ? (b.sao || 0) - (a.sao || 0) || !!b.anh - !!a.anh :
     sort === "end" ? (endOf(a.hanDen) || 9e15) - (endOf(b.hanDen) || 9e15) : b.off - a.off || !!b.anh - !!a.anh);
   const box = document.getElementById("deals");
   box.replaceChildren(...list.map(card));
@@ -61,7 +62,9 @@ if (!live.length) {
     chips.append(b);
   });
   if (areas.length < 3) chips.hidden = true;
-  if (!live.some(d => d.giaUuDai)) document.getElementById("sort").hidden = true;
+  const sortEl = document.getElementById("sort");
+  if (!live.some(d => d.giaUuDai)) sortEl.hidden = true;
+  else if (!live.some(d => d.off)) { sortEl.querySelector('[value="off"]').remove(); sortEl.querySelector('[value="end"]').remove(); sortEl.insertAdjacentHTML("afterbegin", '<option value="star">Hạng sao cao nhất</option>'); sortEl.value = "star"; }
   document.getElementById("sort").addEventListener("change", render);
   render();
 }

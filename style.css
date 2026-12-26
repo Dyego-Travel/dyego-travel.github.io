@@ -222,3 +222,4 @@ a.svc{display:block}
 .deal .noimg::after{content:"";position:absolute;inset:0;background:url(images/logo-trang.png) center/auto 38% no-repeat;opacity:.35}
 .until{margin-bottom:1rem}.price{margin-bottom:1rem}
 .price+.until{margin-top:-.6rem}
+.price.from b{color:var(--ocean)}
