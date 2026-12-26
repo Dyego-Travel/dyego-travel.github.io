@@ -16,7 +16,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261226h"), load("data/" + loai + "-ct.js?v=20261226h")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261226i"), load("data/" + loai + "-ct.js?v=20261226i")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -66,21 +66,23 @@
     // Thư viện ảnh
     const gal = $("ctGal");
     if (!photos.length) { $("ctGalH").hidden = true; gal.hidden = true; }
-    photos.forEach((p, i) => {
-      const b = el("button", "ct-ph"); b.type = "button"; b.setAttribute("aria-label", "Xem ảnh " + (i + 1));
-      const im = el("img"); im.loading = "lazy"; im.alt = d.ten; im.src = pic(p, 600);
-      im.onerror = () => b.remove();
-      b.append(im); b.addEventListener("click", () => open(i)); gal.append(b);
-    });
-    if (x.thuMuc) {
-      // Toàn bộ album ảnh của nơi này (thư mục Google Drive)
-      const h = el("h2", "ct-h", "Toàn bộ album ảnh");
-      const f = el("iframe", "ct-album"); f.loading = "lazy"; f.title = "Album ảnh " + d.ten;
-      f.src = "https://drive.google.com/embeddedfolderview?id=" + encodeURIComponent(x.thuMuc) + "#grid";
-      $("ctMore").before(h, f);
-      $("ctMore").hidden = false; $("ctMoreA").href = "https://drive.google.com/drive/folders/" + encodeURIComponent(x.thuMuc);
-      $("ctMoreA").textContent = "Mở album trong Google Drive";
-    }
+    // Hiện dần ảnh khi cuộn xuống, mỗi lần 24 ảnh
+    let shown = 0;
+    const more = () => {
+      photos.slice(shown, shown + 24).forEach((p, j) => {
+        const i = shown + j;
+        const b = el("button", "ct-ph"); b.type = "button"; b.setAttribute("aria-label", "Xem ảnh " + (i + 1));
+        const im = el("img"); im.loading = "lazy"; im.alt = d.ten; im.src = pic(p, 600);
+        im.onerror = () => b.remove();
+        b.append(im); b.addEventListener("click", () => open(i)); gal.append(b);
+      });
+      shown = Math.min(shown + 24, photos.length);
+      if (shown >= photos.length) io.disconnect();
+    };
+    const end = el("div", "ct-end"); gal.after(end);
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) more(); }, { rootMargin: "600px" });
+    $("ctGalN").textContent = photos.length > 1 ? photos.length + " ảnh" : "";
+    more(); io.observe(end);
 
     // Xem ảnh lớn
     let cur = 0;

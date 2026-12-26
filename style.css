@@ -330,3 +330,5 @@ header>*:not(.bgs){position:relative;z-index:1}
 .deal .img .fade.on{opacity:1}
 .deal .img .stars,.deal .img .off,.deal .img .soon{z-index:1}
 .ct-album{width:100%;height:min(70vh,640px);border:1px solid #dcebf2;border-radius:14px;background:#fff;margin:.4rem 0 .6rem}
+.ct-h small{font-size:.95rem;font-weight:600;color:#6b8797;margin-left:.4rem}
+.ct-end{height:1px}
