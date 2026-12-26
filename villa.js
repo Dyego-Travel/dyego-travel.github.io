@@ -34,5 +34,6 @@ const DEALS = [
   {"ten": "Mansion Rare Villa", "khuVuc": "Đà Lạt", "diaChi": "An Sơn, Phường 4, Đà Lạt", "anh": "https://drive.google.com/thumbnail?id=1hwzehDdOe10_RZtm_qSqRVy9KrAGB6ex&sz=w1000", "giaGoc": 0, "giaUuDai": 12050000, "donVi": "/đêm", "hanDen": "", "uuDai": ["5 phòng ngủ", "10-12 khách", "Hồ bơi mini", "Xông hơi"], "ghiChu": "Villa chuẩn Bắc Âu giữa rừng thông, có karaoke, bida và sân vườn BBQ rộng."},
   {"ten": "Villa Le Corail Nha Trang", "khuVuc": "Nha Trang", "diaChi": "Tổ 14, Bãi Tiên, Đường Đệ, phường Bắc Nha Trang, tỉnh Khánh Hòa, Việt Nam, mã bưu chính 65", "giaUuDai": 7102000, "donVi": "đêm"},
   {"ten": "The Manor Villas Đà Lạt", "khuVuc": "Đà Lạt", "sao": 3, "giaUuDai": 560000, "donVi": "đêm"},
-  {"ten": "Canabay Bungalow Resort", "khuVuc": "Ninh Thuận", "giaUuDai": 550000, "donVi": "đêm"}
+  {"ten": "Canabay Bungalow Resort", "khuVuc": "Ninh Thuận", "giaUuDai": 550000, "donVi": "đêm"},
+  {"ten": "Villa Del Sol", "khuVuc": "Tiến Thành", "diaChi": "37 Lạc Long Quân, Tiến Thành, Lâm Đồng", "giaUuDai": 1250000, "donVi": "đêm"}
 ];
