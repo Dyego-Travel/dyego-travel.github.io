@@ -1,0 +1,63 @@
+/* Hiển thị danh sách giảm giá cho các trang Resort, Hotel, Villa. Không cần sửa file này. */
+const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const vnd = n => Number(n).toLocaleString("vi-VN") + "đ";
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const endOf = d => { const t = new Date(d + "T23:59:59"); return isNaN(t) ? null : t; };
+const live = (typeof DEALS === "undefined" ? [] : DEALS).filter(d => d && d.ten && (!d.hanDen || !endOf(d.hanDen) || endOf(d.hanDen) >= today))
+  .map(d => ({ ...d, off: d.giaGoc > d.giaUuDai ? Math.round((1 - d.giaUuDai / d.giaGoc) * 100) : 0 }));
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let area = "Tất cả";
+
+function card(d) {
+  const c = el("article", "deal rv");
+  const img = el("div", "img");
+  if (d.anh) img.style.backgroundImage = `url("${encodeURI(d.anh)}"), linear-gradient(135deg,#29b6d8,#0a5c96)`;
+  if (d.sao) img.append(el("span", "stars", "★".repeat(Math.min(5, d.sao))));
+  if (d.off) img.append(el("span", "off", "-" + d.off + "%"));
+  const end = d.hanDen && endOf(d.hanDen);
+  if (end) { const left = Math.ceil((end - today) / 864e5) - 1; if (left <= 7) img.append(el("span", "soon", left <= 0 ? "Hết hạn hôm nay" : "Còn " + left + " ngày")); }
+  const b = el("div", "body");
+  if (d.khuVuc) { const p = el("span", "place"); p.innerHTML = PIN; p.append(d.khuVuc); b.append(p); }
+  b.append(el("h3", "", d.ten));
+  if (d.uuDai && d.uuDai.length) { const ul = el("ul", "perks"); d.uuDai.forEach(x => ul.append(el("li", "", x))); b.append(ul); }
+  if (d.ghiChu) b.append(el("p", "note", d.ghiChu));
+  const pr = el("div", "price");
+  if (d.off) pr.append(el("s", "", vnd(d.giaGoc)));
+  if (d.giaUuDai) { pr.append(el("b", "", vnd(d.giaUuDai))); pr.append(el("small", "", d.donVi || "")); }
+  b.append(pr);
+  if (end) b.append(el("div", "until", "Áp dụng đến " + end.toLocaleDateString("vi-VN")));
+  const acts = el("div", "acts");
+  const hold = el("a", "btn btn-main", "Giữ giá");
+  hold.href = "./?loai=" + (location.pathname.match(/(hotel|villa|resort)\.html/) || [,"resort"])[1] + "&resort=" + encodeURIComponent(d.ten + (d.khuVuc ? " (" + d.khuVuc + ")" : "")) + "#lien-he";
+  const z = el("a", "btn zalo", "Zalo"); z.href = links.zalo; z.target = "_blank"; z.rel = "noopener";
+  acts.append(hold, z); b.append(acts);
+  c.append(img, b);
+  return c;
+}
+
+function render() {
+  const sort = document.getElementById("sort").value;
+  const list = live.filter(d => area === "Tất cả" || d.khuVuc === area).sort((a, b) =>
+    sort === "price" ? a.giaUuDai - b.giaUuDai :
+    sort === "end" ? (endOf(a.hanDen) || 9e15) - (endOf(b.hanDen) || 9e15) : b.off - a.off);
+  const box = document.getElementById("deals");
+  box.replaceChildren(...list.map(card));
+  reveal(box);
+}
+
+if (!live.length) {
+  document.getElementById("tools").hidden = true;
+  document.getElementById("empty").hidden = false;
+} else {
+  const areas = ["Tất cả", ...new Set(live.map(d => d.khuVuc).filter(Boolean))];
+  const chips = document.getElementById("chips");
+  areas.forEach(a => {
+    const b = el("button", "chip" + (a === area ? " on" : ""), a); b.type = "button";
+    b.addEventListener("click", () => { area = a; chips.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b)); render(); });
+    chips.append(b);
+  });
+  if (areas.length < 3) chips.hidden = true;
+  document.getElementById("sort").addEventListener("change", render);
+  render();
+}

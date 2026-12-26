@@ -166,9 +166,12 @@ footer nav a:hover{color:#fff}
   .head{margin-bottom:36px}
 }
 
-/* ===== Trang Resort ưu đãi ===== */
+/* ===== Trang Resort / Hotel / Villa ===== */
 .page-hero{position:relative;min-height:68svh;display:flex;align-items:center;color:#fff;
-  background:url(images/uu-dai.jpg) center/cover no-repeat,linear-gradient(160deg,#0b7fc0 0%,#0a5c96 45%,#0d3d5e 100%)}
+  background:linear-gradient(160deg,#0b7fc0 0%,#0a5c96 45%,#0d3d5e 100%)}
+.hero-resort{background:url(images/resort.jpg) center/cover no-repeat,linear-gradient(160deg,#0b7fc0 0%,#0a5c96 45%,#0d3d5e 100%)}
+.hero-hotel{background:url(images/hotel.jpg) center/cover no-repeat,linear-gradient(160deg,#1a8fd0 0%,#0a5c96 45%,#0d3d5e 100%)}
+.hero-villa{background:url(images/villa.jpg) center/cover no-repeat,linear-gradient(160deg,#18a7b8 0%,#0a5c96 45%,#0d3d5e 100%)}
 .page-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,40,70,.55),rgba(5,40,70,.35) 50%,rgba(5,40,70,.65))}
 .page-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath fill='%23eef7fc' d='M0 50c180-40 360-40 540-10s360 50 540 20 270-50 360-40v70H0z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
@@ -212,3 +215,5 @@ footer nav a:hover{color:#fff}
 .cta p{font-weight:700;opacity:.92;margin:.8rem 0 1.6rem}
 @media (max-width:900px){.deals{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.deals{grid-template-columns:1fr}.tools{flex-direction:column;align-items:stretch}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chip{flex:none}}
+.menu a[aria-current]{color:var(--aqua)}
+a.svc{display:block}
