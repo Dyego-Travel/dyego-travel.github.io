@@ -17,7 +17,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261227c"), load("data/" + loai + "-ct.js?v=20261227c")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261227e"), load("data/" + loai + "-ct.js?v=20261227e")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -51,7 +51,7 @@
         const r = el("div", "ct-room");
         r.append(el("span", "rn", name));
         const p = el("span", "rp");
-        if (price) { p.append(el("small", "", "Từ ")); p.append(el("b", "", vnd(price))); p.append(el("small", "", d.donVi || "/đêm")); }
+        if (price) { p.append(el("small", "", d.thamKhao ? "Tham khảo từ " : "Từ ")); p.append(el("b", "", vnd(price))); p.append(el("small", "", d.donVi || "/đêm")); }
         else p.append(el("b", "ask", "Liên hệ"));
         r.append(p); box.append(r);
       });
@@ -61,7 +61,7 @@
       const p = el("span", "rp"); p.append(el("b", "ask", "Liên hệ")); r.append(p); box.append(r);
     }
     const from = d.giaUuDai || Math.min(...rooms.map(r => r[1]).filter(Boolean));
-    $("ctFrom").textContent = isFinite(from) && from ? "Từ " + vnd(from) + (d.donVi || "/đêm") : "Liên hệ để nhận giá tốt nhất";
+    $("ctFrom").textContent = isFinite(from) && from ? (d.thamKhao ? "Giá tham khảo từ " : "Từ ") + vnd(from) + (d.donVi || "/đêm") : "Liên hệ để nhận giá tốt nhất";
     $("ctBook").href = "./?loai=" + loai + "&resort=" + encodeURIComponent(d.ten + (d.khuVuc ? " (" + d.khuVuc + ")" : "")) + "#lien-he";
 
     // Thư viện ảnh, chia theo album (tên thư mục ảnh: hạng phòng, sảnh, hồ bơi, nhà hàng...)
