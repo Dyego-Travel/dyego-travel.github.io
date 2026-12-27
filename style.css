@@ -449,3 +449,4 @@ body:has(.dp-sel:not([hidden])){padding-bottom:76px}
 .alt.has-bgs>.bgs,.deals-sec.has-bgs>.bgs{--veil:linear-gradient(180deg,rgba(236,246,251,.9),rgba(236,246,251,.86))}
 .has-bgs>.bgs i{filter:blur(2px) saturate(1.05);transform:scale(1.03)}
 #featured .card .img{background-size:cover;background-position:center}#featured .fprice{margin:8px 0 4px;color:#0d2b40}#featured .fprice b{font-size:1.15rem;color:#0b5e86}#featured .fprice small{color:#4a6272;font-size:.85rem}
+.dp-nights{list-style:none;margin:6px 0 0;padding:0;flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 14px;font-size:.84rem}.dp-nights li{display:flex;justify-content:space-between;gap:8px}.dp-sum{flex-wrap:wrap}.dp-est{flex-basis:100%;color:#9a3412;font-size:.8rem}

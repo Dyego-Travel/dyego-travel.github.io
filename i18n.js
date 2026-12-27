@@ -224,6 +224,7 @@
     "Villa riêng tư bên vịnh Ninh Vân, Khánh Hòa.": "Private villas on Ninh Van Bay, Khanh Hoa.",
     "Villa hồ bơi riêng bên bãi biển hoang sơ Phú Yên.": "Private pool villas by an unspoilt beach in Phu Yen.",
     "Resort ven biển Quy Nhơn, yên tĩnh và riêng tư.": "A quiet, private seaside resort in Quy Nhon.",
+    "Giá từ 3/1/2027 tạm tính theo bảng giá tháng 12/2026, Dyego xác nhận lại qua Zalo.": "Prices from 3 Jan 2027 are estimated from the December 2026 price list. Dyego will confirm on Zalo.",
     // Tên album ảnh thường gặp
     "Nhà hàng": "Restaurant", "Hình Nhà Hàng": "Restaurant", "Phòng hội nghị": "Meeting room", "Hội nghị": "Meetings", "Hội Nghị": "Meetings",
     "Ngoại cảnh": "Exterior", "Tiệc ngoài trời": "Outdoor dining", "Sảnh": "Lobby", "Sảnh Tiệc": "Banquet hall",
@@ -246,7 +247,7 @@
     [/^Thứ 6, thứ 7: (.+)\/đêm\.$/, "Friday and Saturday: $1/night."],
     [/^\/đêm$/, "/night"],
     [/^(\d+) đêm$/, "$1 night(s)"], [/^(\d+) người lớn$/, "$1 adult(s)"], [/^(\d+) trẻ em$/, "$1 child(ren)"], [/^(\d+) phòng$/, "$1 room(s)"],
-    [/^(\d+) nơi lưu trú$/, "$1 places"], [/^Còn (\d+) nơi khác\. Bấm Tìm phòng để xem tất cả\.$/, "$1 more places. Press Find rooms to see them all."], [/^(Resort|Hotel|Villa)( · (\d) sao)?( · (.+))?$/, null, null, m => m[1] + (m[3] ? " · " + m[3] + "-star" : "") + (m[5] ? " · " + m[5] : "")], [/^Giá đêm (.+)$/, "Night of $1"],
+    [/^(\d+) nơi lưu trú$/, "$1 places"], [/^Còn (\d+) nơi khác\. Bấm Tìm phòng để xem tất cả\.$/, "$1 more places. Press Find rooms to see them all."], [/^(Resort|Hotel|Villa)( · (\d) sao)?( · (.+))?$/, null, null, m => m[1] + (m[3] ? " · " + m[3] + "-star" : "") + (m[5] ? " · " + m[5] : "")], [/^Giá đêm (.+)$/, "Night of $1"], [/^Đêm (\d\d\/\d\d): (.+)$/, "Night of $1: $2"], [/^Tạm tính (\d[\d.]*đ)$/, "Estimate $1"], [/^(CN|T[2-7]) (\d\d\/\d\d)$/, null, null, m => ({ CN: "Sun", T2: "Mon", T3: "Tue", T4: "Wed", T5: "Thu", T6: "Fri", T7: "Sat" })[m[1]] + " " + m[2]],
     [/^Tạm tính (\d+) đêm × (\d+) phòng$/, "Estimate: $1 night(s) × $2 room(s)"],
     [/^Cuối tuần này · (.+)$/, null, null, m => "This weekend · " + m[1].replace(/^T(\d)/, (x, k) => ["", "", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][k]).replace(/^CN/, "Sun")],
     [/^Tết Nguyên đán · mùng 1 (.+)$/, "Lunar New Year · day 1, $1"],

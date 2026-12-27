@@ -17,7 +17,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261227x"), load("data/" + loai + "-ct.js?v=20261227x")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261227y"), load("data/" + loai + "-ct.js?v=20261227y")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -57,6 +57,11 @@
         if (o.ul) o.ul.querySelectorAll("li").forEach((li, i) => li.classList.toggle("now", !!sy && sy.nights.some(n => n.i === i)));
         if (sy) {
           o.sum.append(el("span", "", "Tạm tính " + DP.st.n + " đêm × " + DP.st.r + " phòng"), el("b", "", vnd(sy.total)));
+          // Giá từng đêm
+          const ul = el("ul", "dp-nights");
+          sy.nights.forEach(n => { const li = el("li"); li.append(el("span", "", DP.THU[n.t.getDay()] + " " + DP.dm(n.t)), el("b", "", vnd(n.p))); ul.append(li); });
+          o.sum.append(ul);
+          if (sy.est && gm.ghi) o.sum.append(el("small", "dp-est", gm.ghi));
           o.total = sy.total;
         } else o.total = 0;
       });
@@ -168,7 +173,7 @@
       render(all);
     };
     // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
-    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227x")
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227y")
       .then(r => r.ok ? r.json() : [])
       .then(g => startGallery(Array.isArray(g) ? g : []))
       .catch(() => startGallery([]));

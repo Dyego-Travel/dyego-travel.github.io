@@ -28,7 +28,9 @@
     m.slice(0, 8).forEach(d => {
       const a = el("a", "dp-hit"); a.href = "chi-tiet.html?l=" + d.loai + "&p=" + encodeURIComponent(d.id) + DP.qs();
       const t = el("span", "t"); t.append(el("b", "", d.ten), el("small", "", [TEN[d.loai], d.sao ? d.sao + " sao" : "", d.khuVuc].filter(Boolean).join(" · ")));
-      a.append(t, el("span", "p", d.giaUuDai ? "Từ " + vnd(d.giaUuDai) : "Liên hệ"));
+      const g = typeof GM !== "undefined" && GM[d.loai + "/" + d.id];
+      const sy = g && DP.st.d ? g.phong.map(r => DP.stay(g, r[1])).sort((x, y) => x.total - y.total)[0] : null;
+      a.append(t, el("span", "p", sy ? (DP.st.n > 1 || DP.st.r > 1 ? "Tạm tính " + vnd(sy.total) : "Đêm " + DP.dm(sy.nights[0].t) + ": " + vnd(sy.total)) : d.giaUuDai ? "Từ " + vnd(d.giaUuDai) : "Liên hệ"));
       res.append(a);
     });
     if (m.length > 8) res.append(el("p", "dp-more", "Còn " + (m.length - 8) + " nơi khác. Bấm Tìm phòng để xem tất cả."));
@@ -42,7 +44,7 @@
     location.href = page + ".html?q=" + encodeURIComponent(s.value.trim()) + DP.qs() + "#danh-sach";
   });
   DP.on(show);
-  Promise.all(["resort", "hotel", "villa"].map(k => fetch(k + ".js?v=20261227x").then(r => r.text()).then(t => (new Function(t + ";return DEALS;"))().map(d => ({ ...d, loai: k }))).catch(() => [])))
+  Promise.all(["resort", "hotel", "villa"].map(k => fetch(k + ".js?v=20261227y").then(r => r.text()).then(t => (new Function(t + ";return DEALS;"))().map(d => ({ ...d, loai: k }))).catch(() => [])))
     .then(l => { all = l.flat().filter(d => d && d.id); show(); featured(); });
   // Những nơi đẹp nhất Dyego đang bán, bấm vào là mở trang riêng
   const FEAT = [

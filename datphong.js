@@ -42,8 +42,13 @@ const DP = (() => {
   const stay = (g, prices) => {
     const t0 = parse(st.d); if (!g || !t0 || !prices) return null;
     const nights = [];
-    for (let k = 0; k < st.n; k++) { const t = addDays(t0, k), i = season(g, t); nights.push({ t, i, p: pick(g, prices[i], i, st.n) }); }
-    return { nights, total: nights.reduce((s, x) => s + x.p, 0) * st.r };
+    let est = false;
+    for (let k = 0; k < st.n; k++) {
+      const t = addDays(t0, k), i = season(g, t), day = g.ngay && g.ngay[iso(t)];
+      if (g.ngay && !day) est = true;
+      nights.push({ t, i, p: day || pick(g, prices[i], i, st.n) });
+    }
+    return { nights, est, total: nights.reduce((s, x) => s + x.p, 0) * st.r };
   };
 
   // Thanh tìm kiếm
@@ -86,5 +91,5 @@ const DP = (() => {
     const g = st.a + " người lớn" + (st.c ? ", " + st.c + " trẻ em" : "") + ", " + st.r + " phòng";
     return t ? "Nhận phòng " + dm(t) + "/" + t.getFullYear() + ", " + st.n + " đêm, " + g : g;
   };
-  return { st, set, on: f => subs.push(f), qs, stay, season, bar, summary, parse, dm, THU };
+  return { st, set, on: f => subs.push(f), qs, stay, season, bar, summary, parse, dm, THU, iso };
 })();

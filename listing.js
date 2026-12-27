@@ -74,6 +74,7 @@ function card(d) {
     pr.append(el("small", "", DP.st.n > 1 || DP.st.r > 1 ? "Tạm tính " + DP.st.n + " đêm × " + DP.st.r + " phòng" : "Giá đêm " + DP.dm(sy.nights[0].t)));
     pr.append(el("b", "", vnd(sy.total)));
     b.append(pr);
+    if (sy.est && gm.ghi) b.append(el("p", "dp-note", gm.ghi));
   } else {
   if (d.off) pr.append(el("s", "", vnd(d.giaGoc)));
   if (d.giaUuDai) { if (!d.off) pr.append(el("small", "", d.thamKhao ? "Giá tham khảo từ" : "Từ")); pr.append(el("b", "", vnd(d.giaUuDai))); pr.append(el("small", "", d.donVi || "")); }
