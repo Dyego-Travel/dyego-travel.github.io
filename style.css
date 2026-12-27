@@ -385,3 +385,4 @@ header.solid .lang-sw button.on{background:#0b7fb5;color:#fff}
 .ct-dl dt{grid-column:1}.ct-dl dd{grid-column:2}.ct-room .rn{flex:1}
 @media(max-width:700px){.ct-dl{grid-template-columns:1fr;gap:4px}.ct-dl dd{margin-bottom:10px}.ct-dl dt,.ct-dl dd{grid-column:1}}
 .ct-room .rd{display:block;font-weight:400;font-size:.86rem;color:#4a6272;margin-top:3px}
+@media(max-width:700px){.ct-room:has(.rd),.ct-room:has(.ct-mua){flex-direction:column;align-items:stretch;gap:6px}.ct-room:has(.rd) .rp,.ct-room:has(.ct-mua) .rp{text-align:left}.ct-mua{margin-top:4px}}

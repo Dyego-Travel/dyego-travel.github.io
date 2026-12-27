@@ -17,7 +17,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261227i"), load("data/" + loai + "-ct.js?v=20261227i")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261227k"), load("data/" + loai + "-ct.js?v=20261227k")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -53,7 +53,7 @@
         if (x.mota && x.mota[name]) rn.append(el("small", "rd", x.mota[name]));
         // Giá theo mùa (khi có bảng giá đối tác theo mùa)
         let ul = null;
-        if (mua && x.mua) { ul = el("ul", "ct-mua"); mua.forEach((v, i) => { const li = el("li"); li.append(el("span", "", x.mua[i]), el("b", "", vnd(v))); ul.append(li); }); }
+        if (mua && x.mua) { ul = el("ul", "ct-mua"); mua.forEach((v, i) => { const li = el("li"); li.append(el("span", "", x.mua[i]), el("b", "", [].concat(v).map(vnd).join(" · "))); ul.append(li); }); }
         r.append(rn);
         const p = el("span", "rp");
         if (price) { p.append(el("small", "", d.thamKhao ? "Tham khảo từ " : "Từ ")); p.append(el("b", "", vnd(price))); p.append(el("small", "", d.donVi || "/đêm")); }
@@ -129,7 +129,7 @@
       render(all);
     };
     // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
-    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227i")
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227k")
       .then(r => r.ok ? r.json() : [])
       .then(g => startGallery(Array.isArray(g) ? g : []))
       .catch(() => startGallery([]));
