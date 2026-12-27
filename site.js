@@ -55,10 +55,10 @@ reveal();
 (() => {
   const pics = [5, 6, 1, 2, 3, 4].map(n => `images/hero/hotel-${n}.jpg`);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const add = (host, start) => {
+  const add = (host, start, max = 6) => {
     if (!host) return;
     const box = document.createElement("div"); box.className = "bgs"; box.setAttribute("aria-hidden", "true");
-    const order = pics.slice(start).concat(pics.slice(0, start));
+    const order = pics.slice(start).concat(pics.slice(0, start)).slice(0, max);
     const layers = order.map((p, i) => { const e = document.createElement("i"); e.style.backgroundImage = `url('${p}')`; if (!i) e.className = "on"; return e; });
     box.append(...layers); host.prepend(box);
     if (calm) return;
@@ -67,4 +67,8 @@ reveal();
   };
   add(document.querySelector("header"), 0);
   add(document.getElementById("lien-he"), 2);
+  // Thêm ảnh resort của trang (ảnh lớn đầu trang) để mỗi phần có nền khác nhau
+  document.querySelectorAll(".hero-slides i").forEach(i => { const m = /url\(['"]?([^'")]+)/.exec(i.getAttribute("style") || ""); if (m && !pics.includes(m[1])) pics.push(m[1]); });
+  let k = 3;
+  document.querySelectorAll("#dich-vu, #resort, #vi-sao, .deals-sec, section.ct").forEach(sec => { sec.classList.add("has-bgs"); add(sec, (k += 3) % pics.length, 4); });
 })();

@@ -441,7 +441,10 @@ body:has(.dp-sel:not([hidden])){padding-bottom:76px}
 .dp-more{font-size:.85rem;color:#4a6272;margin:6px 12px}
 @media(max-width:760px){.home-find{margin-top:-30px}.dp-go{width:100%}}
 
-/* Nền ảnh mờ (banner Dyego) phía sau những vùng nền trắng */
-body::before{content:"";position:fixed;inset:-20px;z-index:-1;background:url(images/banner.jpg) center/cover no-repeat;opacity:.1;filter:blur(4px) saturate(1.1);pointer-events:none}
-.alt,.deals-sec{background:rgba(232,244,250,.82)}
-#lien-he{background:rgba(240,248,252,.85)}
+
+/* Nền ảnh resort mờ, tự đổi, phía sau các phần thông tin */
+.has-bgs{position:relative}
+.has-bgs>*:not(.bgs){position:relative;z-index:1}
+.has-bgs>.bgs{--veil:linear-gradient(180deg,rgba(255,255,255,.87),rgba(246,251,254,.83))}
+.alt.has-bgs>.bgs,.deals-sec.has-bgs>.bgs{--veil:linear-gradient(180deg,rgba(236,246,251,.9),rgba(236,246,251,.86))}
+.has-bgs>.bgs i{filter:blur(2px) saturate(1.05);transform:scale(1.03)}
