@@ -214,6 +214,7 @@
     "Chưa chọn phòng": "No room selected", "Chạm 1 hạng phòng để chọn": "Tap a room type to select it",
     "Gửi yêu cầu": "Send request", "Nhắn Zalo giữ phòng": "Hold on Zalo",
     "Đã chép nội dung giữ phòng. Dán vào khung chat Zalo để gửi.": "Booking details copied. Paste them into the Zalo chat to send.",
+    "Mã số thuế:": "Tax code:", "Mã số thuế": "Tax code", "CÔNG TY TNHH THƯƠNG MẠI VÀ DU LỊCH DYEGO TRAVEL": "Dyego Travel Trade and Tourism Company Limited",
     // Tên album ảnh thường gặp
     "Nhà hàng": "Restaurant", "Hình Nhà Hàng": "Restaurant", "Phòng hội nghị": "Meeting room", "Hội nghị": "Meetings", "Hội Nghị": "Meetings",
     "Ngoại cảnh": "Exterior", "Tiệc ngoài trời": "Outdoor dining", "Sảnh": "Lobby", "Sảnh Tiệc": "Banquet hall",

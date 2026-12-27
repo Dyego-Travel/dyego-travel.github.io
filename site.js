@@ -3,7 +3,9 @@ const CONTACT = {
   phone:    "0368.624.868",                 // Hotline hiển thị
   zalo:     "0368624868",                   // Số Zalo (viết liền)
   email:    "dyegotravel@gmail.com",
-  address:  "",                             // Địa chỉ văn phòng (để trống thì ẩn)
+  company:  "CÔNG TY TNHH THƯƠNG MẠI VÀ DU LỊCH DYEGO TRAVEL",
+  mst:      "3401270150",                   // Mã số thuế
+  address:  "Số 296 Nguyễn Thông, Phường Phú Thủy, Tỉnh Lâm Đồng", // Địa chỉ văn phòng (để trống thì ẩn)
   hours:    "",                             // Giờ làm việc (để trống thì ẩn)
   facebook: "https://www.facebook.com/profile.php?id=61576778100566"
 };

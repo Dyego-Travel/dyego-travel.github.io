@@ -426,3 +426,4 @@ body:has(.dp-sel:not([hidden])){padding-bottom:76px}
 @media(max-width:600px){.dp-sel .btn-light{display:none}.dp-count{margin-left:0;width:100%}.dp-box{padding:14px}}
 @media(max-width:600px){body:has(.dp-sel:not([hidden])) .float .f-zalo{display:none}.dp-sum{font-size:.85rem}}
 @media(max-width:600px){.dp-bar{gap:8px}.dp-f input,.dp-f select{padding:8px 10px;font-size:.9rem}.dp-q{padding:6px 11px;font-size:.8rem}.dp-quick{margin-top:10px;gap:6px}.dp-out{font-size:.82rem}}
+.info .co{margin:-4px 0 14px;font-size:.9rem;color:#3a5262;line-height:1.5}.info .co b{color:#0d2b40}.copy .co-f{margin:0 0 6px;font-size:.85rem;line-height:1.6}.copy .co-f a{color:inherit;text-decoration:underline}
