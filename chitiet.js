@@ -63,39 +63,63 @@
     $("ctFrom").textContent = isFinite(from) && from ? "Từ " + vnd(from) + (d.donVi || "/đêm") : "Liên hệ để nhận giá tốt nhất";
     $("ctBook").href = "./?loai=" + loai + "&resort=" + encodeURIComponent(d.ten + (d.khuVuc ? " (" + d.khuVuc + ")" : "")) + "#lien-he";
 
-    // Thư viện ảnh
-    const gal = $("ctGal");
-    const startGallery = () => {
-    if (!photos.length) { $("ctGalH").hidden = true; gal.hidden = true; return; }
-    // Hiện dần ảnh khi cuộn xuống, mỗi lần 24 ảnh
-    let shown = 0;
-    const more = () => {
-      photos.slice(shown, shown + 24).forEach((p, j) => {
-        const i = shown + j;
-        const b = el("button", "ct-ph"); b.type = "button"; b.setAttribute("aria-label", "Xem ảnh " + (i + 1));
-        const im = el("img"); im.loading = "lazy"; im.alt = d.ten; im.src = pic(p, 600);
-        im.onerror = () => b.remove();
-        b.append(im); b.addEventListener("click", () => open(i)); gal.append(b);
-      });
-      shown = Math.min(shown + 24, photos.length);
-      if (shown >= photos.length) io.disconnect();
+    // Thư viện ảnh, chia theo album (tên thư mục ảnh: hạng phòng, sảnh, hồ bơi, nhà hàng...)
+    const gal = $("ctGal"), tabs = $("ctTabs");
+    let view = [], io = null;
+    const render = list => {
+      view = list; gal.replaceChildren(); if (io) io.disconnect();
+      let shown = 0;
+      const more = () => {
+        view.slice(shown, shown + 24).forEach((p, j) => {
+          const i = shown + j;
+          const b = el("button", "ct-ph"); b.type = "button"; b.setAttribute("aria-label", "Xem ảnh " + (i + 1));
+          const im = el("img"); im.loading = "lazy"; im.alt = d.ten; im.src = pic(p, 600);
+          im.onerror = () => b.remove();
+          b.append(im); b.addEventListener("click", () => open(i)); gal.append(b);
+        });
+        shown = Math.min(shown + 24, view.length);
+        if (shown >= view.length) io.disconnect();
+      };
+      io = new IntersectionObserver(es => { if (es[0].isIntersecting) more(); }, { rootMargin: "600px" });
+      $("ctGalN").textContent = view.length > 1 ? view.length + " ảnh" : "";
+      more(); io.observe(end);
     };
     const end = el("div", "ct-end"); gal.after(end);
-    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) more(); }, { rootMargin: "600px" });
-    $("ctGalN").textContent = photos.length > 1 ? photos.length + " ảnh" : "";
-    more(); io.observe(end);
+    const startGallery = groups => {
+      const seen = new Set(), all = [], albums = [];
+      const add = (arr, id) => { if (!seen.has(id)) { seen.add(id); arr.push(id); all.push(id); } };
+      const first = []; photos.forEach(id => add(first, id));
+      let other = first;
+      groups.forEach(([name, ...ids]) => {
+        if (!name) { ids.forEach(id => add(other, id)); return; }
+        const a = []; ids.forEach(id => add(a, id)); if (a.length) albums.push([name, a]);
+      });
+      if (!all.length) { $("ctGalH").hidden = true; gal.hidden = true; return; }
+      if (albums.length) {
+        const list = [["Tất cả", all]].concat(albums);
+        if (other.length && albums.length) list.push(["Hình ảnh khác", other]);
+        list.forEach(([name, ids], k) => {
+          const t = el("button", "ct-tab" + (k ? "" : " on"), name); t.type = "button";
+          t.append(el("small", "", " " + ids.length));
+          t.addEventListener("click", () => {
+            tabs.querySelectorAll(".on").forEach(x => x.classList.remove("on")); t.classList.add("on");
+            render(ids); $("ctGalH").scrollIntoView({ block: "start", behavior: "smooth" });
+          });
+          tabs.append(t);
+        });
+      } else tabs.hidden = true;
+      render(all);
     };
     // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
-    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227a")
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227b")
       .then(r => r.ok ? r.json() : [])
-      .then(a => a.forEach(id => { if (!photos.includes(id)) photos.push(id); }))
-      .catch(() => {})
-      .finally(startGallery);
+      .then(g => startGallery(Array.isArray(g) ? g : []))
+      .catch(() => startGallery([]));
 
     // Xem ảnh lớn
     let cur = 0;
     const lb = $("lb"), lbI = $("lbI");
-    const show = i => { cur = (i + photos.length) % photos.length; lbI.src = pic(photos[cur], 1600); };
+    const show = i => { cur = (i + view.length) % view.length; lbI.src = pic(view[cur], 1600); };
     const open = i => { show(i); lb.hidden = false; document.body.style.overflow = "hidden"; };
     const close = () => { lb.hidden = true; document.body.style.overflow = ""; };
     $("lbX").addEventListener("click", close);
