@@ -364,7 +364,7 @@
     "Nhiều công viên giải trí ngay cạnh": "Several theme parks next door",
     "Sân golf PGA chuẩn quốc tế": "International PGA golf course",
     "Quảng trường biển và bãi tắm riêng của khu": "Seaside square and the complex's private beach",
-    "Toàn cảnh": "Overview",
+    "Toàn cảnh": "Overview", "Phòng nghỉ": "Rooms", "Phòng tắm": "Bathroom",
     "Hội nghị - tiệc": "Meetings & events",
     // Tên album ảnh thường gặp
     "Nhà hàng": "Restaurant", "Hình Nhà Hàng": "Restaurant", "Phòng hội nghị": "Meeting room", "Hội nghị": "Meetings", "Hội Nghị": "Meetings",

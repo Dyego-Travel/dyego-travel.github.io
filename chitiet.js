@@ -3,7 +3,9 @@
 (() => {
   const q = new URLSearchParams(location.search);
   const loai = ["resort", "hotel", "villa"].includes(q.get("l")) ? q.get("l") : "resort";
-  const slug = q.get("p") || "";
+  // Đường dẫn cũ của nơi đã gộp vào mục khác
+  const GOP = { "premier-vung-tau": "premier-pearl-hotel-vung-tau" };
+  const slug = GOP[q.get("p")] || q.get("p") || "";
   const TEN = { resort: "Resort", hotel: "Hotel", villa: "Villa" };
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -17,7 +19,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261228a"), load("data/" + loai + "-ct.js?v=20261228a")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261228b"), load("data/" + loai + "-ct.js?v=20261228b")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -158,15 +160,18 @@
     };
     const end = el("div", "ct-end"); gal.after(end);
     const startGallery = groups => {
-      const seen = new Set(), all = [], albums = [];
+      const seen = new Set(), all = [], albums = [], lead = [];
       const key = id => id.startsWith("bk:") ? id.split(":")[1] : (id.match(/bstatic\.com\/.*\/(\d+)\.jpg/) || [])[1] || id;
       const add = (arr, id) => { const k = key(id); if (!seen.has(k)) { seen.add(k); arr.push(id); all.push(id); } };
-      const first = []; photos.forEach(id => add(first, id));
+      // Ảnh bìa đứng đầu mục "Tất cả"; ảnh nào đã thuộc một album thì vẫn nằm trong album đó
+      const named = new Set(groups.filter(g => g[0]).flatMap(g => g.slice(1).map(key)));
+      const first = []; photos.forEach(id => { if (named.has(key(id))) { if (!lead.some(x => key(x) === key(id))) lead.push(id); } else add(first, id); });
       let other = first;
       groups.forEach(([name, ...ids]) => {
         if (!name) { ids.forEach(id => add(other, id)); return; }
         const a = []; ids.forEach(id => add(a, id)); if (a.length) albums.push([name, a]);
       });
+      if (lead.length) { const k = new Set(lead.map(key)), rest = all.filter(id => !k.has(key(id))); all.splice(0, all.length, ...lead, ...rest); }
       if (!all.length) { $("ctGalH").hidden = true; gal.hidden = true; return; }
       if (albums.length) {
         const list = [["Tất cả", all]].concat(albums);
@@ -184,7 +189,7 @@
       render(all);
     };
     // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
-    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261228a")
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261228b")
       .then(r => r.ok ? r.json() : [])
       .then(g => startGallery(Array.isArray(g) ? g : []))
       .catch(() => startGallery([]));
