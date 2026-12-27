@@ -297,6 +297,11 @@
     "Phú Quốc": "Phu Quoc",
     "Nha Trang": "Nha Trang",
     "Mũi Né": "Mui Ne",
+    "Nội dung yêu cầu đã được chép. Khi Zalo mở ra, chạm giữ vào ô chat, chọn Dán rồi bấm Gửi.": "Your request has been copied. When Zalo opens, press and hold the chat box, choose Paste, then press Send.",
+    "Nội dung yêu cầu đã được chép. Khi Zalo mở ra, chạm giữ vào ô chat, chọn Dán rồi bấm Gửi. Yêu cầu chỉ đến Dyego Travel sau khi bạn bấm Gửi trong Zalo.": "Your request has been copied. When Zalo opens, press and hold the chat box, choose Paste, then press Send. Dyego Travel only receives it after you press Send in Zalo.",
+    "Máy chưa cho chép tự động. Bạn bấm Chép lại nội dung, hoặc tự chọn và chép đoạn bên dưới, rồi dán vào Zalo và bấm Gửi.": "Your device did not allow automatic copying. Press Copy again, or select and copy the text below, then paste it into Zalo and press Send.",
+    "Đã chép": "Copied",
+    "Chưa chép được": "Could not copy",
     // Tên album ảnh thường gặp
     "Nhà hàng": "Restaurant", "Hình Nhà Hàng": "Restaurant", "Phòng hội nghị": "Meeting room", "Hội nghị": "Meetings", "Hội Nghị": "Meetings",
     "Ngoại cảnh": "Exterior", "Tiệc ngoài trời": "Outdoor dining", "Sảnh": "Lobby", "Sảnh Tiệc": "Banquet hall",
