@@ -18,6 +18,11 @@ document.querySelectorAll("[data-c]").forEach(el => {
 });
 const tel = "tel:" + CONTACT.phone.replace(/[^\d+]/g, "");
 const links = { tel, zalo: "https://zalo.me/" + CONTACT.zalo.replace(/\D/g, ""), facebook: CONTACT.facebook };
+// Gmail: điện thoại mở ứng dụng email (mailto), máy tính mở trang soạn thư Gmail
+const mailSub = "Yêu cầu tư vấn từ website Dyego Travel";
+links.gmail = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+  ? "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(mailSub)
+  : "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(CONTACT.email) + "&su=" + encodeURIComponent(mailSub);
 document.querySelectorAll("[data-link]").forEach(a => { a.href = links[a.dataset.link]; });
 document.getElementById("year").textContent = new Date().getFullYear();
 

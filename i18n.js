@@ -242,6 +242,7 @@
     "Hồ Tràm": "Ho Tram",
     "Đà Lạt": "Da Lat",
     "Khu vui chơi chủ đề rạp xiếc ngay biển, có vòng quay lớn, mở đến 21:00, hợp đi buổi tối.": "Circus-themed seaside park with a big Ferris wheel, open until 9 pm, great for evenings.",
+    "Gửi email qua Gmail": "Email us via Gmail",
     // Tên album ảnh thường gặp
     "Nhà hàng": "Restaurant", "Hình Nhà Hàng": "Restaurant", "Phòng hội nghị": "Meeting room", "Hội nghị": "Meetings", "Hội Nghị": "Meetings",
     "Ngoại cảnh": "Exterior", "Tiệc ngoài trời": "Outdoor dining", "Sảnh": "Lobby", "Sảnh Tiệc": "Banquet hall",
