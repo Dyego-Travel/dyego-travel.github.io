@@ -17,7 +17,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261227e"), load("data/" + loai + "-ct.js?v=20261227e")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261227g"), load("data/" + loai + "-ct.js?v=20261227g")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);

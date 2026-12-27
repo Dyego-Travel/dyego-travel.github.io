@@ -360,3 +360,12 @@ html,body{overflow-x:hidden}
 .ct-tab.on{background:#0b7fb5;border-color:#0b7fb5;color:#fff}
 .ct-tab.on small{color:#d8eef8}
 @media(max-width:640px){.ct-galbar{flex-direction:column;align-items:stretch}.ct-tabs{flex:none;flex-wrap:nowrap;overflow-x:auto}}
+
+/* Nút chuyển ngôn ngữ */
+.lang-sw{display:flex;gap:2px;margin-left:14px;padding:3px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);flex:none}
+.lang-sw button{border:0;background:transparent;color:#fff;font:700 .78rem/1 inherit;padding:6px 9px;border-radius:999px;cursor:pointer;letter-spacing:.02em}
+.lang-sw button.on{background:#fff;color:#0b5e86}
+header.solid .lang-sw{background:#eef6fa;border-color:#d3e6ef}
+header.solid .lang-sw button{color:#0b5e86}
+header.solid .lang-sw button.on{background:#0b7fb5;color:#fff}
+@media(max-width:900px){.lang-sw{margin-left:auto;margin-right:8px}}
