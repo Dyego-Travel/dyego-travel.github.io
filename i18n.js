@@ -243,6 +243,7 @@
     "Đà Lạt": "Da Lat",
     "Khu vui chơi chủ đề rạp xiếc ngay biển, có vòng quay lớn, mở đến 21:00, hợp đi buổi tối.": "Circus-themed seaside park with a big Ferris wheel, open until 9 pm, great for evenings.",
     "Gửi email qua Gmail": "Email us via Gmail",
+    "Tìm phòng": "Search", "Xem giá": "See prices", "Xóa bộ lọc": "Clear filters",
     // Tên album ảnh thường gặp
     "Nhà hàng": "Restaurant", "Hình Nhà Hàng": "Restaurant", "Phòng hội nghị": "Meeting room", "Hội nghị": "Meetings", "Hội Nghị": "Meetings",
     "Ngoại cảnh": "Exterior", "Tiệc ngoài trời": "Outdoor dining", "Sảnh": "Lobby", "Sảnh Tiệc": "Banquet hall",
@@ -263,7 +264,7 @@
     [/^Cảm ơn bạn! Dyego Travel sẽ liên hệ lại sớm\. Cần gấp, hãy gọi (.+) hoặc nhắn Zalo\.$/, "Thank you! Dyego Travel will contact you soon. If it is urgent, call $1 or message us on Zalo."],
     [/^(\d+) phòng ngủ$/, "$1 bedrooms"], [/^([\d-]+) khách$/, "$1 guests"],
     [/^Thứ 6, thứ 7: (.+)\/đêm\.$/, "Friday and Saturday: $1/night."],
-    [/^\/đêm$/, "/night"], [/^Resort yêu cầu ở tối thiểu (\d+) đêm cho ngày này\.$/, "The resort requires a minimum stay of $1 nights for this date."], [/^Tối thiểu (\d+) đêm$/, "Minimum $1 nights"],
+    [/^\/đêm$/, "/night"], [/^Tìm thấy (\d+) nơi lưu trú(?: cho “(.+)”)?(, giá theo ngày bạn chọn\.|\.)$/, null, null, m => "Found " + m[1] + " places" + (m[2] ? " for “" + m[2] + "”" : "") + (m[3].length > 1 ? ", priced for your dates." : ".")], [/^Không tìm thấy nơi nào(?: cho “(.+)”)?\. Thử từ khóa khác hoặc nhắn Zalo để Dyego tìm giúp\.$/, null, null, m => "No places found" + (m[1] ? " for “" + m[1] + "”" : "") + ". Try another keyword or message us on Zalo."], [/^Resort yêu cầu ở tối thiểu (\d+) đêm cho ngày này\.$/, "The resort requires a minimum stay of $1 nights for this date."], [/^Tối thiểu (\d+) đêm$/, "Minimum $1 nights"],
     [/^(\d+) đêm$/, "$1 night(s)"], [/^(\d+) người lớn$/, "$1 adult(s)"], [/^(\d+) trẻ em$/, "$1 child(ren)"], [/^(\d+) phòng$/, "$1 room(s)"],
     [/^(\d+) nơi lưu trú$/, "$1 places"], [/^Còn (\d+) nơi khác\. Bấm Tìm phòng để xem tất cả\.$/, "$1 more places. Press Find rooms to see them all."], [/^(Resort|Hotel|Villa)( · (\d) sao)?( · (.+))?$/, null, null, m => m[1] + (m[3] ? " · " + m[3] + "-star" : "") + (m[5] ? " · " + m[5] : "")], [/^Giá đêm (.+)$/, "Night of $1"], [/^Đêm (\d\d\/\d\d): (.+)$/, "Night of $1: $2"], [/^Tạm tính (\d[\d.]*đ)$/, "Estimate $1"], [/^(CN|T[2-7]) (\d\d\/\d\d)$/, null, null, m => ({ CN: "Sun", T2: "Mon", T3: "Tue", T4: "Wed", T5: "Thu", T6: "Fri", T7: "Sat" })[m[1]] + " " + m[2]],
     [/^Tạm tính (\d+) đêm × (\d+) phòng$/, "Estimate: $1 night(s) × $2 room(s)"],

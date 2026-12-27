@@ -58,7 +58,7 @@ const DP = (() => {
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const opts = (sel, lo, hi, unit, v) => { for (let k = lo; k <= hi; k++) { const o = el("option", "", k + (unit ? " " + unit : "")); o.value = k; sel.append(o); } sel.value = v; };
   const field = (label, input) => { const f = el("label", "dp-f"); f.append(el("span", "", label), input); return f; };
-  const bar = (box, { compact } = {}) => {
+  const bar = (box, { compact, go } = {}) => {
     const w = el("div", "dp-bar" + (compact ? " compact" : ""));
     const dIn = el("input"); dIn.type = "date"; dIn.min = iso(today()); dIn.value = st.d;
     const nS = el("select"); opts(nS, 1, 14, "đêm", st.n);
@@ -66,6 +66,14 @@ const DP = (() => {
     const cS = el("select"); opts(cS, 0, 10, "trẻ em", st.c);
     const rS = el("select"); opts(rS, 1, 10, "phòng", st.r);
     w.append(field("Ngày nhận phòng", dIn), field("Số đêm", nS), field("Người lớn", aS), field("Trẻ em", cS), field("Số phòng", rS));
+    if (go) {
+      const gb = el("button", "btn btn-main dp-go");
+      gb.type = "button";
+      gb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+      gb.append(document.createTextNode(go.label || "Tìm phòng"));
+      gb.addEventListener("click", go.fn);
+      const f = el("label", "dp-f dp-gof"); f.append(el("span", "", "\u00a0"), gb); w.append(f);
+    }
     const out = el("div", "dp-out");
     const quick = el("div", "dp-quick");
     const sat = (() => { const t = today(); const k = (6 - t.getDay() + 7) % 7; return addDays(t, k); })();

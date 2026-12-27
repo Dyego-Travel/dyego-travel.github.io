@@ -17,7 +17,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261227u"), load("data/" + loai + "-ct.js?v=20261227u")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261227t"), load("data/" + loai + "-ct.js?v=20261227t")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -80,7 +80,7 @@
       setTimeout(() => { t.hidden = true; }, 6000);
       window.open(links.zalo, "_blank", "noopener");
     });
-    if (typeof DP !== "undefined") { DP.bar($("ctDp"), { compact: true }); DP.on(paint); }
+    if (typeof DP !== "undefined") { DP.bar($("ctDp"), { compact: true, go: { label: "Xem giá", fn: () => { const r = document.querySelector(".ct-room"); if (r) r.scrollIntoView({ behavior: "smooth", block: "center" }); } } }); DP.on(paint); }
     if (!gm) $("ctDp").append(el("p", "dp-note", "Nơi này chưa có bảng giá theo ngày trên web. Chọn ngày và số khách, Dyego sẽ báo giá đúng ngày qua Zalo."));
     const box = $("ctRooms");
     if (rooms.length) {
@@ -174,7 +174,7 @@
       render(all);
     };
     // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
-    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227u")
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227t")
       .then(r => r.ok ? r.json() : [])
       .then(g => startGallery(Array.isArray(g) ? g : []))
       .catch(() => startGallery([]));
