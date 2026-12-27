@@ -440,3 +440,8 @@ body:has(.dp-sel:not([hidden])){padding-bottom:76px}
 .dp-hit .p{color:#0b5e86;font-weight:700;white-space:nowrap;font-size:.92rem}
 .dp-more{font-size:.85rem;color:#4a6272;margin:6px 12px}
 @media(max-width:760px){.home-find{margin-top:-30px}.dp-go{width:100%}}
+
+/* Nền ảnh mờ (banner Dyego) phía sau những vùng nền trắng */
+body::before{content:"";position:fixed;inset:-20px;z-index:-1;background:url(images/banner.jpg) center/cover no-repeat;opacity:.1;filter:blur(4px) saturate(1.1);pointer-events:none}
+.alt,.deals-sec{background:rgba(232,244,250,.82)}
+#lien-he{background:rgba(240,248,252,.85)}
