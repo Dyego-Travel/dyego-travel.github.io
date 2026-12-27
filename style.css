@@ -369,3 +369,19 @@ header.solid .lang-sw{background:#eef6fa;border-color:#d3e6ef}
 header.solid .lang-sw button{color:#0b5e86}
 header.solid .lang-sw button.on{background:#0b7fb5;color:#fff}
 @media(max-width:900px){.lang-sw{margin-left:auto;margin-right:8px}}
+
+/* Giá theo mùa và điều kiện lưu trú */
+.ct-room:has(.ct-mua){flex-wrap:wrap}.ct-mua{flex-basis:100%;list-style:none;margin:2px 0 0;padding:0;font-size:.86rem;color:#4a6272;font-weight:400}
+.ct-mua li{display:flex;justify-content:space-between;gap:12px;padding:2px 0;border-top:1px dashed #e1edf3}
+.ct-mua b{color:#0b5e86;white-space:nowrap}
+.ct-dk{margin-top:36px}
+.ct-time{display:flex;gap:14px;margin:10px 0 18px;flex-wrap:wrap}
+.ct-time div{background:#eef6fa;border:1px solid #d3e6ef;border-radius:14px;padding:12px 20px;min-width:150px}
+.ct-time small{display:block;color:#4a6272;font-size:.82rem}
+.ct-time b{font-size:1.4rem;color:#0b5e86}
+.ct-dl{display:grid;grid-template-columns:220px 1fr;gap:10px 20px;margin:0}
+.ct-dl dt{font-weight:700;color:#0d2b40}
+.ct-dl dd{margin:0;color:#3a5262;line-height:1.55}
+.ct-dl dt{grid-column:1}.ct-dl dd{grid-column:2}.ct-room .rn{flex:1}
+@media(max-width:700px){.ct-dl{grid-template-columns:1fr;gap:4px}.ct-dl dd{margin-bottom:10px}.ct-dl dt,.ct-dl dd{grid-column:1}}
+.ct-room .rd{display:block;font-weight:400;font-size:.86rem;color:#4a6272;margin-top:3px}

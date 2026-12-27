@@ -17,7 +17,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261227g"), load("data/" + loai + "-ct.js?v=20261227g")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261227i"), load("data/" + loai + "-ct.js?v=20261227i")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -47,18 +47,34 @@
     const rooms = x.phong || [];
     const box = $("ctRooms");
     if (rooms.length) {
-      rooms.forEach(([name, price]) => {
+      rooms.forEach(([name, price, mua]) => {
         const r = el("div", "ct-room");
-        r.append(el("span", "rn", name));
+        const rn = el("span", "rn", name);
+        if (x.mota && x.mota[name]) rn.append(el("small", "rd", x.mota[name]));
+        // Giá theo mùa (khi có bảng giá đối tác theo mùa)
+        let ul = null;
+        if (mua && x.mua) { ul = el("ul", "ct-mua"); mua.forEach((v, i) => { const li = el("li"); li.append(el("span", "", x.mua[i]), el("b", "", vnd(v))); ul.append(li); }); }
+        r.append(rn);
         const p = el("span", "rp");
         if (price) { p.append(el("small", "", d.thamKhao ? "Tham khảo từ " : "Từ ")); p.append(el("b", "", vnd(price))); p.append(el("small", "", d.donVi || "/đêm")); }
         else p.append(el("b", "ask", "Liên hệ"));
-        r.append(p); box.append(r);
+        r.append(p); if (ul) r.append(ul); box.append(r);
       });
     } else {
       const r = el("div", "ct-room");
       r.append(el("span", "rn", "Giá từng hạng phòng"));
       const p = el("span", "rp"); p.append(el("b", "ask", "Liên hệ")); r.append(p); box.append(r);
+    }
+    // Giờ nhận, trả phòng và điều kiện của nơi lưu trú
+    if (x.dk) {
+      const w = $("ctDk"); w.hidden = false;
+      const t = el("div", "ct-time");
+      [["Nhận phòng", x.dk.nhan], ["Trả phòng", x.dk.tra]].forEach(([a, b]) => { if (b) { const c = el("div"); c.append(el("small", "", a), el("b", "", b)); t.append(c); } });
+      w.append(t);
+      const dl = el("dl", "ct-dl");
+      x.dk.ds.forEach(([a, b]) => { dl.append(el("dt", "", a), el("dd", "", b)); });
+      if (x.phu && x.phu.length) { dl.append(el("dt", "", "Phụ thu trẻ em và giường phụ")); x.phu.forEach(([a, b]) => dl.append(el("dd", "", a + ": " + (b ? vnd(b) + "/người/đêm" : "miễn phí")))); }
+      w.append(dl);
     }
     const from = d.giaUuDai || Math.min(...rooms.map(r => r[1]).filter(Boolean));
     $("ctFrom").textContent = isFinite(from) && from ? (d.thamKhao ? "Giá tham khảo từ " : "Từ ") + vnd(from) + (d.donVi || "/đêm") : "Liên hệ để nhận giá tốt nhất";
@@ -113,7 +129,7 @@
       render(all);
     };
     // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
-    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227b")
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227i")
       .then(r => r.ok ? r.json() : [])
       .then(g => startGallery(Array.isArray(g) ? g : []))
       .catch(() => startGallery([]));
