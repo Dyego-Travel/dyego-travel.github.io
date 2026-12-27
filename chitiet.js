@@ -17,7 +17,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261227n"), load("data/" + loai + "-ct.js?v=20261227n")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261227m"), load("data/" + loai + "-ct.js?v=20261227m")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -116,6 +116,7 @@
       const w = $("ctTi"); w.hidden = false;
       if (loai === "villa") w.querySelector("h2").textContent = "Tiện ích và dịch vụ trong villa";
       const ul = el("ul", "ct-tl"); (x.ti.co || []).forEach(t => ul.append(el("li", "", t))); w.append(ul);
+      if (x.ti.quanh && x.ti.quanh.length) { w.append(el("h3", "ct-h3", "Xung quanh")); const u3 = el("ul", "ct-tl"); x.ti.quanh.forEach(t => u3.append(el("li", "", t))); w.append(u3); }
       if (x.ti.luu && x.ti.luu.length) { w.append(el("h3", "ct-h3", "Lưu ý khi thuê")); const u2 = el("ul", "ct-tl no"); x.ti.luu.forEach(t => u2.append(el("li", "", t))); w.append(u2); }
       if (x.ti.dc) w.append(el("p", "ct-dc", "Địa chỉ: " + x.ti.dc));
     }
@@ -183,7 +184,7 @@
       render(all);
     };
     // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
-    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227n")
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227m")
       .then(r => r.ok ? r.json() : [])
       .then(g => startGallery(Array.isArray(g) ? g : []))
       .catch(() => startGallery([]));

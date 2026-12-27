@@ -356,6 +356,14 @@
     "Nguyên căn 5 phòng ngủ": "Whole villa, 5 bedrooms",
     "Nguyên căn 4 phòng ngủ": "Whole villa, 4 bedrooms",
     "Nguyên căn 6 phòng ngủ": "Whole villa, 6 bedrooms",
+    "Xung quanh": "Nearby",
+    "Villa nguyên căn trong khu NovaWorld Phan Thiết, riêng tư, gần gũi thiên nhiên": "Private whole villa in NovaWorld Phan Thiet, close to nature",
+    "Nội thất sang trọng, không gian sinh hoạt chung rộng cho cả gia đình": "Elegant interiors and a spacious shared living area for the whole family",
+    "Wifi tốc độ cao": "High-speed wifi",
+    "Sân BBQ": "BBQ yard",
+    "Nhiều công viên giải trí ngay cạnh": "Several theme parks next door",
+    "Sân golf PGA chuẩn quốc tế": "International PGA golf course",
+    "Quảng trường biển và bãi tắm riêng của khu": "Seaside square and the complex's private beach",
     // Tên album ảnh thường gặp
     "Nhà hàng": "Restaurant", "Hình Nhà Hàng": "Restaurant", "Phòng hội nghị": "Meeting room", "Hội nghị": "Meetings", "Hội Nghị": "Meetings",
     "Ngoại cảnh": "Exterior", "Tiệc ngoài trời": "Outdoor dining", "Sảnh": "Lobby", "Sảnh Tiệc": "Banquet hall",
@@ -385,7 +393,7 @@
       rest = rest.replace(/Có (\d+) hạng phòng, từ (.+?) đến (.+?)\./, "$1 room types, from $2 to $3.").replace(/Hạng phòng: (.+?)\./, "Room type: $1.")
         .replace(/Tiện ích: ([^.]+)\./, (a, b) => "Facilities: " + b.split(/, (?!tiệc)/).map(x => fac[x] || x).join(", ") + ".")
         .replace(/(\d+) phòng ngủ, (\d+) phòng tắm, (\d+) giường, view ([^.]+)\./, (a, p, w, g, v) => p + " bedrooms, " + w + " bathrooms, " + g + " beds, " + (v === "nội khu, sân vườn" ? "garden view" : v === "hồ bơi" ? "pool view" : "inner view") + ".")
-        .replace(/Tiêu chuẩn (\d+) người lớn và (\d+) trẻ em\./, "Standard $1 adults and $2 children.");
+        .replace(/Tiêu chuẩn (\d+) người lớn và (\d+) trẻ em\./, "Standard $1 adults and $2 children.").replace("Nằm trong khu NovaWorld Phan Thiết, có wifi và sân BBQ, gần công viên giải trí, sân golf PGA và bãi tắm riêng của khu.", "In NovaWorld Phan Thiet, with wifi and a BBQ yard, near theme parks, a PGA golf course and the complex's private beach.");
       if (/Nổi bật:/.test(rest)) rest = rest.replace(/Nổi bật: (.+)\.$/, (a, b) => "Highlights: " + b.split("; ").map(x => EN[x[0].toUpperCase() + x.slice(1)] || x).join("; ") + ".");
       return out + rest;
     }], [/^Tìm thấy (\d+) nơi lưu trú(?: cho “(.+)”)?(, giá theo ngày bạn chọn\.|\.)$/, null, null, m => "Found " + m[1] + " places" + (m[2] ? " for “" + m[2] + "”" : "") + (m[3].length > 1 ? ", priced for your dates." : ".")], [/^Không tìm thấy nơi nào(?: cho “(.+)”)?\. Thử từ khóa khác hoặc nhắn Zalo để Dyego tìm giúp\.$/, null, null, m => "No places found" + (m[1] ? " for “" + m[1] + "”" : "") + ". Try another keyword or message us on Zalo."], [/^Resort yêu cầu ở tối thiểu (\d+) đêm cho ngày này\.$/, "The resort requires a minimum stay of $1 nights for this date."], [/^Tối thiểu (\d+) đêm$/, "Minimum $1 nights"],
