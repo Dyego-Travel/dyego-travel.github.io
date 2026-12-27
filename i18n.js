@@ -215,6 +215,8 @@
     "Gửi yêu cầu": "Send request", "Nhắn Zalo giữ phòng": "Hold on Zalo",
     "Đã chép nội dung giữ phòng. Dán vào khung chat Zalo để gửi.": "Booking details copied. Paste them into the Zalo chat to send.",
     "Mã số thuế:": "Tax code:", "Mã số thuế": "Tax code", "CÔNG TY TNHH THƯƠNG MẠI VÀ DU LỊCH DYEGO TRAVEL": "Dyego Travel Trade and Tourism Company Limited",
+    "Tìm theo tên hoặc khu vực, ví dụ Mũi Né": "Search by name or area, e.g. Mui Ne", "Tìm phòng": "Find rooms",
+    "Chưa có nơi nào khớp. Nhắn Zalo để Dyego tìm giúp.": "No matches yet. Message us on Zalo and Dyego will find one for you.",
     // Tên album ảnh thường gặp
     "Nhà hàng": "Restaurant", "Hình Nhà Hàng": "Restaurant", "Phòng hội nghị": "Meeting room", "Hội nghị": "Meetings", "Hội Nghị": "Meetings",
     "Ngoại cảnh": "Exterior", "Tiệc ngoài trời": "Outdoor dining", "Sảnh": "Lobby", "Sảnh Tiệc": "Banquet hall",
@@ -237,7 +239,7 @@
     [/^Thứ 6, thứ 7: (.+)\/đêm\.$/, "Friday and Saturday: $1/night."],
     [/^\/đêm$/, "/night"],
     [/^(\d+) đêm$/, "$1 night(s)"], [/^(\d+) người lớn$/, "$1 adult(s)"], [/^(\d+) trẻ em$/, "$1 child(ren)"], [/^(\d+) phòng$/, "$1 room(s)"],
-    [/^(\d+) nơi lưu trú$/, "$1 places"], [/^Giá đêm (.+)$/, "Night of $1"],
+    [/^(\d+) nơi lưu trú$/, "$1 places"], [/^Còn (\d+) nơi khác\. Bấm Tìm phòng để xem tất cả\.$/, "$1 more places. Press Find rooms to see them all."], [/^(Resort|Hotel|Villa)( · (\d) sao)?( · (.+))?$/, null, null, m => m[1] + (m[3] ? " · " + m[3] + "-star" : "") + (m[5] ? " · " + m[5] : "")], [/^Giá đêm (.+)$/, "Night of $1"],
     [/^Tạm tính (\d+) đêm × (\d+) phòng$/, "Estimate: $1 night(s) × $2 room(s)"],
     [/^Cuối tuần này · (.+)$/, null, null, m => "This weekend · " + m[1].replace(/^T(\d)/, (x, k) => ["", "", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][k]).replace(/^CN/, "Sun")],
     [/^Tết Nguyên đán · mùng 1 (.+)$/, "Lunar New Year · day 1, $1"],

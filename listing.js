@@ -93,7 +93,7 @@ function card(d) {
 }
 
 /* Lọc theo tên, khoảng giá, hạng sao */
-let find = "", band = "all", star = 0;
+let find = new URLSearchParams(location.search).get("q") || "", band = "all", star = 0;
 const fold = t => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
 const BANDS = [["all", "Mọi mức giá", 0, 9e15], ["1", "Dưới 1 triệu", 0, 1e6], ["3", "1 – 3 triệu", 1e6, 3e6], ["6", "3 – 6 triệu", 3e6, 6e6], ["9", "Trên 6 triệu", 6e6, 9e15]];
 const priceOf = d => d.giaUuDai || 0;
@@ -144,6 +144,7 @@ if (!live.length) {
   if (typeof DP !== "undefined") { DP.bar(sb); DP.on(render); }
   const fl = el("div", "dp-filter");
   const s1 = el("input", "dp-search"); s1.type = "search"; s1.placeholder = "Tìm theo tên hoặc khu vực"; s1.setAttribute("aria-label", "Tìm theo tên hoặc khu vực");
+  s1.value = find;
   s1.addEventListener("input", () => { find = s1.value.trim(); render(); });
   const grp = (items, get, setv) => { const g = el("div", "dp-chips"); items.forEach(([v, label]) => { const b = el("button", "chip sm" + (get() === v ? " on" : ""), label); b.type = "button"; b.addEventListener("click", () => { setv(v); g.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b)); render(); }); g.append(b); }); return g; };
   fl.append(s1);
