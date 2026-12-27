@@ -65,11 +65,11 @@ section{padding:96px 0}
 .alt{background:var(--sky)}
 
 /* Services */
-.services{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .svc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 22px;text-align:center;transition:transform .25s,box-shadow .25s}
 .svc:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
-.svc .ic{width:66px;height:66px;margin:0 auto 18px;border-radius:20px;display:grid;place-items:center;background:var(--sky2);color:var(--ocean)}
-.svc .ic svg{width:32px;height:32px}
+.svc .ic{width:74px;height:74px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#e6f4fd,#cfe9fa);color:var(--ocean);box-shadow:inset 0 0 0 1px rgba(10,92,150,.08),0 8px 18px rgba(10,92,150,.10);transition:background .25s,color .25s}.svc:hover .ic{background:linear-gradient(145deg,#1a8fd6,#0a5c96);color:#fff}
+.svc .ic svg{width:38px;height:38px}
 .svc p{color:var(--mute);font-size:.95rem;margin-top:.5rem}
 
 /* Resorts */
@@ -158,7 +158,6 @@ footer nav a:hover{color:#fff}
 @media (max-width:640px){
   section{padding:70px 0}
   .services{grid-template-columns:1fr 1fr}
-  .services .svc:last-child{grid-column:1/-1}
   .resorts,.why{grid-template-columns:1fr}
   .form{grid-template-columns:1fr;padding:24px}
   .info{padding:28px}
