@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yêu cầu vé máy bay và tour trọn gói | Dyego Travel</title>
+<meta name="description" content="Gửi yêu cầu vé máy bay và tour trọn gói, Dyego Travel báo giá nhanh qua Zalo.">
+<meta property="og:title" content="Yêu cầu vé máy bay và tour trọn gói | Dyego Travel">
+<meta property="og:description" content="Đặt phòng khách sạn, resort, villa toàn quốc, vé máy bay và tour trọn gói. Tư vấn miễn phí.">
+<meta property="og:image" content="images/banner.jpg">
+<meta name="theme-color" content="#0a5c96">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261227s">
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="./" class="logo" id="logo">
+      <img src="images/logo-trang.png" alt="Dyego Travel" class="lw" id="logoImg"><img src="images/logo.png" alt="" class="lc">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="16" cy="7" r="3"/></svg></span>
+      <span class="txt">Dyego Travel</span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="resort.html">Resort</a></li>
+      <li><a href="hotel.html">Hotel</a></li>
+      <li><a href="villa.html">Villa</a></li>
+      <li><a href="ve-vui-choi.html">Vé vui chơi</a></li>
+      <li><a href="./#dich-vu">Dịch vụ</a></li>
+      <li><a href="./#vi-sao">Vì sao chọn chúng tôi</a></li>
+      <li><a href="./#lien-he">Liên hệ</a></li>
+      <li><a href="./#form">Tư vấn</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section class="page-hero hero-villa">
+  <div class="wrap">
+    <h1>Vé máy bay và tour trọn gói</h1>
+    <p>Điền yêu cầu một lần, Dyego Travel báo giá và giữ chỗ cho bạn qua Zalo.</p>
+  </div>
+</section>
+<section class="deals-sec" id="yeu-cau">
+  <div class="wrap">
+    <div class="yc-tabs" role="tablist">
+      <button type="button" class="chip on" data-dv="ve-may-bay">Vé máy bay</button>
+      <button type="button" class="chip" data-dv="tour">Tour trọn gói</button>
+    </div>
+    <form class="yc-form" id="ycForm" novalidate>
+      <fieldset data-for="ve-may-bay">
+        <legend>Chuyến bay</legend>
+        <div class="yc-row yc-radio">
+          <label><input type="radio" name="kieu" value="Khứ hồi" checked> Khứ hồi</label>
+          <label><input type="radio" name="kieu" value="Một chiều"> Một chiều</label>
+        </div>
+        <div class="yc-grid">
+          <label>Điểm đi *<input name="di" list="sanbay" required placeholder="VD: TP. Hồ Chí Minh (SGN)"></label>
+          <label>Điểm đến *<input name="den" list="sanbay" required placeholder="VD: Hà Nội (HAN)"></label>
+          <label>Ngày đi *<input type="date" name="ngaydi" required></label>
+          <label class="yc-ve">Ngày về *<input type="date" name="ngayve" required></label>
+          <label>Người lớn (từ 12 tuổi)<select name="nl"></select></label>
+          <label>Trẻ em (2 đến 11 tuổi)<select name="te"></select></label>
+          <label>Em bé (dưới 2 tuổi)<select name="eb"></select></label>
+          <label>Hạng ghế<select name="hang"><option>Phổ thông</option><option>Phổ thông đặc biệt</option><option>Thương gia</option></select></label>
+          <label>Hãng bay mong muốn<select name="hangbay"><option>Không quan trọng</option><option>Vietnam Airlines</option><option>Vietjet Air</option><option>Bamboo Airways</option><option>Vietravel Airlines</option><option>Pacific Airlines</option><option>Hãng quốc tế</option></select></label>
+          <label>Hành lý ký gửi<select name="hanhly"><option>Chưa cần</option><option>20kg mỗi khách</option><option>23kg mỗi khách</option><option>30kg mỗi khách</option><option>Tư vấn giúp tôi</option></select></label>
+          <label>Giờ bay mong muốn<select name="gio"><option>Không quan trọng</option><option>Sáng sớm (trước 9:00)</option><option>Trong ngày (9:00 đến 17:00)</option><option>Tối (sau 17:00)</option></select></label>
+        </div>
+      </fieldset>
+      <fieldset data-for="tour" hidden>
+        <legend>Tour</legend>
+        <div class="yc-grid">
+          <label>Điểm đến *<input name="tden" list="diemden" required placeholder="VD: Phú Quốc, Đà Lạt, Thái Lan"></label>
+          <label>Khởi hành từ<input name="tdi" placeholder="VD: TP. Hồ Chí Minh"></label>
+          <label>Ngày khởi hành *<input type="date" name="tngay" required></label>
+          <label>Số ngày<select name="tsongay"></select></label>
+          <label>Người lớn<select name="tnl"></select></label>
+          <label>Trẻ em<select name="tte"></select></label>
+          <label>Loại tour<select name="tloai"><option>Tour ghép đoàn</option><option>Tour riêng gia đình, nhóm bạn</option><option>Tour công ty, team building</option></select></label>
+          <label>Khách sạn<select name="tks"><option>3 sao</option><option>4 sao</option><option>5 sao</option><option>Resort</option><option>Tư vấn giúp tôi</option></select></label>
+          <label>Phương tiện<select name="tpt"><option>Máy bay</option><option>Xe du lịch</option><option>Tàu hỏa</option><option>Tư vấn giúp tôi</option></select></label>
+          <label>Ngân sách mỗi người<select name="tns"><option>Tư vấn giúp tôi</option><option>Dưới 3 triệu</option><option>3 đến 5 triệu</option><option>5 đến 10 triệu</option><option>10 đến 20 triệu</option><option>Trên 20 triệu</option></select></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Thông tin liên hệ</legend>
+        <div class="yc-grid">
+          <label>Họ và tên *<input name="ten" required autocomplete="name"></label>
+          <label>Số điện thoại hoặc Zalo *<input name="sdt" type="tel" required autocomplete="tel" inputmode="tel"></label>
+          <label>Email<input name="email" type="email" autocomplete="email"></label>
+        </div>
+        <label class="yc-note">Ghi chú, yêu cầu đặc biệt<textarea name="ghichu" rows="4" placeholder="VD: cần xe đón sân bay, đi cùng người lớn tuổi, ăn chay, cần hóa đơn công ty, ghế ngồi cạnh nhau..."></textarea></label>
+      </fieldset>
+      <p class="yc-err" id="ycErr" hidden></p>
+      <div class="yc-act">
+        <button type="submit" class="btn btn-main">Gửi yêu cầu qua Zalo</button>
+        <span>Nội dung sẽ được chép sẵn, bạn chỉ cần dán vào khung chat Zalo và bấm gửi.</span>
+      </div>
+    </form>
+    <datalist id="sanbay"><option>TP. Hồ Chí Minh (SGN)</option><option>Hà Nội (HAN)</option><option>Đà Nẵng (DAD)</option><option>Nha Trang - Cam Ranh (CXR)</option><option>Phú Quốc (PQC)</option><option>Đà Lạt (DLI)</option><option>Quy Nhơn (UIH)</option><option>Huế (HUI)</option><option>Hải Phòng (HPH)</option><option>Vinh (VII)</option><option>Côn Đảo (VCS)</option><option>Buôn Ma Thuột (BMV)</option><option>Pleiku (PXU)</option><option>Tuy Hòa (TBB)</option><option>Cần Thơ (VCA)</option><option>Thanh Hóa (THD)</option><option>Đồng Hới (VDH)</option><option>Chu Lai (VCL)</option><option>Bangkok (BKK)</option><option>Singapore (SIN)</option><option>Seoul (ICN)</option><option>Tokyo (NRT)</option><option>Đài Bắc (TPE)</option></datalist>
+    <datalist id="diemden"><option>Phan Thiết - Mũi Né</option><option>Đà Lạt</option><option>Nha Trang</option><option>Phú Quốc</option><option>Đà Nẵng - Hội An</option><option>Hà Nội - Hạ Long - Sa Pa</option><option>Quy Nhơn - Phú Yên</option><option>Côn Đảo</option><option>Miền Tây</option><option>Thái Lan</option><option>Singapore - Malaysia</option><option>Hàn Quốc</option><option>Nhật Bản</option><option>Trung Quốc</option></datalist>
+  </div>
+</section>
+<div class="yc-done" id="ycDone" hidden>
+  <div class="yc-card" role="dialog" aria-modal="true" aria-labelledby="ycDoneH">
+    <h2 id="ycDoneH">Còn 1 bước: dán và gửi trên Zalo</h2>
+    <p id="ycCopied">Nội dung yêu cầu đã được chép. Khi Zalo mở ra, chạm giữ vào ô chat, chọn Dán rồi bấm Gửi.</p>
+    <pre id="ycMsg"></pre>
+    <div class="yc-btns">
+      <a href="#" class="btn btn-main" id="ycZalo" target="_blank" rel="noopener">Mở Zalo Dyego Travel</a>
+      <button type="button" class="btn btn-light" id="ycCopy">Chép lại nội dung</button>
+      <a href="#" class="btn btn-light" id="ycMail" target="_blank" rel="noopener">Gửi bằng email</a>
+    </div>
+    <button type="button" class="yc-x" id="ycClose" aria-label="Đóng">×</button>
+  </div>
+</div>
+</main>
+
+
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="./" class="logo"><img src="images/logo.png" alt="Dyego Travel" style="height:72px"><span class="mark" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="16" cy="7" r="3"/></svg></span></a>
+      <nav><a href="resort.html">Resort</a><a href="hotel.html">Hotel</a><a href="villa.html">Villa</a><a href="ve-vui-choi.html">Vé vui chơi</a><a href="./#dich-vu">Dịch vụ</a><a href="./#vi-sao">Vì sao chọn chúng tôi</a><a href="./#lien-he">Liên hệ</a><a href="./#form">Tư vấn</a></nav>
+    </div>
+    <div class="copy"><p class="co-f"><b data-c="company"></b> · <span>Mã số thuế</span> <span data-c="mst"></span> · <span data-c="address"></span> · <a href="#" data-link="facebook" target="_blank" rel="noopener">Facebook</a></p>© <span id="year"></span> Dyego Travel · Phan Thiết - Mũi Né, Lâm Đồng</div>
+  </div>
+</footer>
+
+<div class="float">
+  <a href="#" class="f-mail" data-link="gmail" target="_blank" rel="noopener" aria-label="Gửi email qua Gmail"><svg viewBox="0 0 48 36" aria-hidden="true"><path fill="#4285F4" d="M3 36h7V19L0 11.5V33a3 3 0 003 3z"/><path fill="#34A853" d="M38 36h7a3 3 0 003-3V11.5L38 19z"/><path fill="#FBBC04" d="M38 6v13l10-7.5V7.5c0-3.7-4.2-5.8-7.2-3.6z"/><path fill="#EA4335" d="M10 19V6l14 10.5L38 6v13L24 29.5z"/><path fill="#C5221F" d="M0 7.5v4L10 19V6L7.2 3.9C4.2 1.7 0 3.8 0 7.5z"/></svg></a>
+  <a href="#" class="f-zalo" data-link="zalo" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a>
+  <a href="#" class="f-call" data-link="tel" aria-label="Gọi điện"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></a>
+</div>
+
+<script src="site.js?v=20261227s"></script>
+<script src="yeucau.js?v=20261227s"></script>
+<script src="i18n.js?v=20261227s"></script>
+</body>
+</html>
