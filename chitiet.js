@@ -65,7 +65,8 @@
 
     // Thư viện ảnh
     const gal = $("ctGal");
-    if (!photos.length) { $("ctGalH").hidden = true; gal.hidden = true; }
+    const startGallery = () => {
+    if (!photos.length) { $("ctGalH").hidden = true; gal.hidden = true; return; }
     // Hiện dần ảnh khi cuộn xuống, mỗi lần 24 ảnh
     let shown = 0;
     const more = () => {
@@ -83,6 +84,13 @@
     const io = new IntersectionObserver(es => { if (es[0].isIntersecting) more(); }, { rootMargin: "600px" });
     $("ctGalN").textContent = photos.length > 1 ? photos.length + " ảnh" : "";
     more(); io.observe(end);
+    };
+    // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227a")
+      .then(r => r.ok ? r.json() : [])
+      .then(a => a.forEach(id => { if (!photos.includes(id)) photos.push(id); }))
+      .catch(() => {})
+      .finally(startGallery);
 
     // Xem ảnh lớn
     let cur = 0;
