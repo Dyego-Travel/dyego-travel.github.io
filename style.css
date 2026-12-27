@@ -448,3 +448,4 @@ body:has(.dp-sel:not([hidden])){padding-bottom:76px}
 .has-bgs>.bgs{--veil:linear-gradient(180deg,rgba(255,255,255,.87),rgba(246,251,254,.83))}
 .alt.has-bgs>.bgs,.deals-sec.has-bgs>.bgs{--veil:linear-gradient(180deg,rgba(236,246,251,.9),rgba(236,246,251,.86))}
 .has-bgs>.bgs i{filter:blur(2px) saturate(1.05);transform:scale(1.03)}
+#featured .card .img{background-size:cover;background-position:center}#featured .fprice{margin:8px 0 4px;color:#0d2b40}#featured .fprice b{font-size:1.15rem;color:#0b5e86}#featured .fprice small{color:#4a6272;font-size:.85rem}

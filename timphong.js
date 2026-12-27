@@ -42,6 +42,35 @@
     location.href = page + ".html?q=" + encodeURIComponent(s.value.trim()) + DP.qs() + "#danh-sach";
   });
   DP.on(show);
-  Promise.all(["resort", "hotel", "villa"].map(k => fetch(k + ".js?v=20261227w").then(r => r.text()).then(t => (new Function(t + ";return DEALS;"))().map(d => ({ ...d, loai: k }))).catch(() => [])))
-    .then(l => { all = l.flat().filter(d => d && d.id); show(); });
+  Promise.all(["resort", "hotel", "villa"].map(k => fetch(k + ".js?v=20261227x").then(r => r.text()).then(t => (new Function(t + ";return DEALS;"))().map(d => ({ ...d, loai: k }))).catch(() => [])))
+    .then(l => { all = l.flat().filter(d => d && d.id); show(); featured(); });
+  // Những nơi đẹp nhất Dyego đang bán, bấm vào là mở trang riêng
+  const FEAT = [
+    ["anantara-mui-ne", "Villa hồ bơi riêng, spa và bãi biển yên tĩnh ở Hàm Tiến."],
+    ["the-anam-mui-ne", "Resort sát biển Mũi Né, giá đã gồm ăn sáng cho 2 người."],
+    ["azerai-ke-ga-bay", ""],
+    ["movenpick-resort-phan-thiet", ""],
+    ["centara-mui-ne", ""],
+    ["alma-resort-cam-ranh", "Resort sát biển Bãi Dài, Cam Ranh, nhiều hồ bơi cho cả gia đình."],
+    ["lalya-ninh-van-bay", "Villa riêng tư bên vịnh Ninh Vân, Khánh Hòa."],
+    ["zannier-bai-san-ho", "Villa hồ bơi riêng bên bãi biển hoang sơ Phú Yên."],
+    ["avani-quy-nhon-resort", "Resort ven biển Quy Nhơn, yên tĩnh và riêng tư."]
+  ];
+  const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+  function featured() {
+    const box = document.getElementById("featured"); if (!box) return;
+    FEAT.forEach(([id, line]) => {
+      const d = all.find(x => x.loai === "resort" && x.id === id); if (!d) return;
+      const a = el("a", "card"); a.href = "chi-tiet.html?l=resort&p=" + encodeURIComponent(id);
+      const im = el("div", "img"); if (d.anh) im.style.backgroundImage = `url("${encodeURI(d.anh)}"), linear-gradient(135deg,#29b6d8,#0a5c96)`;
+      if (d.sao) im.append(el("span", "stars", "★".repeat(Math.min(5, d.sao))));
+      const b = el("div", "body");
+      const pl = el("span", "place"); pl.innerHTML = PIN; pl.append(d.khuVuc || ""); b.append(pl);
+      b.append(el("h3", "", d.ten));
+      const txt = line || d.ghiChu || (d.uuDai || []).join(", "); if (txt) b.append(el("p", "", txt));
+      if (d.giaUuDai) { const pr = el("p", "fprice"); pr.append(el("small", "", d.thamKhao ? "Giá tham khảo từ " : "Từ "), el("b", "", vnd(d.giaUuDai)), el("small", "", d.donVi || "/đêm")); b.append(pr); }
+      const m = el("span", "more", "Xem phòng và giá "); m.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'); b.append(m);
+      a.append(im, b); box.append(a);
+    });
+  }
 })();
