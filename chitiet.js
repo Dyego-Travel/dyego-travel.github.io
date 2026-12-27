@@ -9,14 +9,15 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const vnd = n => Number(n).toLocaleString("vi-VN") + "đ";
   const thumb = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}`;
-  const pic = (a, w) => /^https?:/.test(a) ? a : thumb(a, w);
+  const bk = (a, w) => { const [, id, k] = a.split(":"); return "https://cf.bstatic.com/xdata/images/hotel/" + (w <= 600 ? "max500" : "max1280x900") + "/" + id + ".jpg?k=" + k + "&o="; };
+  const pic = (a, w) => /^https?:/.test(a) ? a : a.startsWith("bk:") ? bk(a, w) : thumb(a, w);
   const load = src => new Promise(ok => { const s = document.createElement("script"); s.src = src; s.onload = s.onerror = ok; document.body.append(s); });
 
   document.querySelectorAll('.menu a[href="' + loai + '.html"]').forEach(a => a.setAttribute("aria-current", "page"));
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261226j"), load("data/" + loai + "-ct.js?v=20261226j")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261227c"), load("data/" + loai + "-ct.js?v=20261227c")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);

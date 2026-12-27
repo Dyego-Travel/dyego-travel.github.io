@@ -50,7 +50,7 @@ function card(d) {
   if (!d.anh) img.classList.add("noimg");
   if (d.anh) img.style.backgroundImage = `url("${encodeURI(d.anh)}"), linear-gradient(135deg,#dcecf4,#c9dfea)`;
   if (d.anh && d.anhs && d.anhs.length) {
-    img.dataset.pics = JSON.stringify([d.anh, ...d.anhs.map(i => "https://drive.google.com/thumbnail?id=" + encodeURIComponent(i) + "&sz=w800")].slice(0, 5));
+    img.dataset.pics = JSON.stringify([d.anh, ...d.anhs.map(i => i.startsWith("bk:") ? "https://cf.bstatic.com/xdata/images/hotel/max1024x768/" + i.split(":")[1] + ".jpg?k=" + i.split(":")[2] + "&o=" : "https://drive.google.com/thumbnail?id=" + encodeURIComponent(i) + "&sz=w800")].slice(0, 5));
     img.append(el("i", "fade"), el("i", "fade"));
   }
   if (d.sao) img.append(el("span", "stars", "★".repeat(Math.min(5, d.sao))));
