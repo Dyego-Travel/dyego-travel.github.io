@@ -533,3 +533,11 @@ html.embed .page-hero h1{font-size:clamp(1.8rem,4vw,2.6rem)}
 .yc-box .yc-x{z-index:2;top:12px;right:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.2);line-height:1}
 body.yc-lock{overflow:hidden}
 @media(max-width:760px){.yc-ov{padding:0}.yc-box{height:100%;border-radius:0}}
+/* Tiện ích và dịch vụ trong villa */
+.ct-tl{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px}
+.ct-tl li{position:relative;padding-left:28px;color:var(--ink);line-height:1.5}
+.ct-tl li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:#e3f3fb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a8bc8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 8'/%3E%3C/svg%3E") center/12px no-repeat}
+.ct-tl.no li::before{background:#fdecec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c2410c' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/11px no-repeat}
+.ct-h3{font-size:1.05rem;color:var(--ocean-dark);margin:20px 0 0}
+.ct-dc{margin:16px 0 0;color:var(--mute)}
+@media(max-width:700px){.ct-tl{grid-template-columns:1fr}}
