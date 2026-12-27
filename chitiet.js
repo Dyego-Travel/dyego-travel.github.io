@@ -17,7 +17,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261227k"), load("data/" + loai + "-ct.js?v=20261227k")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261227m"), load("data/" + loai + "-ct.js?v=20261227m")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -68,6 +68,7 @@
     // Giờ nhận, trả phòng và điều kiện của nơi lưu trú
     if (x.dk) {
       const w = $("ctDk"); w.hidden = false;
+      if (!x.dk.nhan && !x.dk.tra) w.querySelector("h2").textContent = "Điều kiện";
       const t = el("div", "ct-time");
       [["Nhận phòng", x.dk.nhan], ["Trả phòng", x.dk.tra]].forEach(([a, b]) => { if (b) { const c = el("div"); c.append(el("small", "", a), el("b", "", b)); t.append(c); } });
       w.append(t);
@@ -129,7 +130,7 @@
       render(all);
     };
     // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
-    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227k")
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227m")
       .then(r => r.ok ? r.json() : [])
       .then(g => startGallery(Array.isArray(g) ? g : []))
       .catch(() => startGallery([]));

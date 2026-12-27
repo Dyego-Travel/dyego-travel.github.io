@@ -199,6 +199,8 @@
     "Giá lễ Tết áp dụng 30/12/2026 đến 2/1/2027, 7 đến 13/2/2027, 16 đến 17/4/2027, 30/4 đến 2/5/2027 và 2 đến 3/9/2027, thay cho giá ngày thường. Dịp Tết Dương lịch và Tết Âm lịch đặt tối thiểu 2 đêm.": "Holiday prices apply on 30 Dec 2026 to 2 Jan 2027, 7 to 13 Feb 2027, 16 to 17 Apr 2027, 30 Apr to 2 May 2027 and 2 to 3 Sep 2027, instead of the regular prices. A minimum of 2 nights at New Year and Lunar New Year.",
     "Người nhận phòng từ 18 tuổi. Không mang thú cưng, không hút thuốc trong phòng.": "The guest checking in must be 18 or over. No pets and no smoking in rooms.",
     "Giá lễ Tết": "Holiday prices",
+    "Chủ nhật đến thứ 5": "Sunday to Thursday", "Thứ 6, thứ 7": "Friday, Saturday", "Lễ Tết 31/12/2026 đến 2/1/2027": "New Year holiday, 31 Dec 2026 to 2 Jan 2027",
+    "Thêm người": "Extra guests", "Điều kiện": "Conditions", "Phụ thu 200.000đ/người khi vượt số khách tiêu chuẩn.": "200,000đ per person above the standard number of guests.",
     // Tên album ảnh thường gặp
     "Nhà hàng": "Restaurant", "Hình Nhà Hàng": "Restaurant", "Phòng hội nghị": "Meeting room", "Hội nghị": "Meetings", "Hội Nghị": "Meetings",
     "Ngoại cảnh": "Exterior", "Tiệc ngoài trời": "Outdoor dining", "Sảnh": "Lobby", "Sảnh Tiệc": "Banquet hall",
@@ -219,12 +221,13 @@
     [/^Cảm ơn bạn! Dyego Travel sẽ liên hệ lại sớm\. Cần gấp, hãy gọi (.+) hoặc nhắn Zalo\.$/, "Thank you! Dyego Travel will contact you soon. If it is urgent, call $1 or message us on Zalo."],
     [/^(\d+) phòng ngủ$/, "$1 bedrooms"], [/^([\d-]+) khách$/, "$1 guests"],
     [/^Thứ 6, thứ 7: (.+)\/đêm\.$/, "Friday and Saturday: $1/night."],
-    [/^\/đêm$/, "/night"], [/^(.+): (.+)\/người\/đêm$/, null, "$2/person/night"], [/^(.+): miễn phí$/, null, "free"], [/^Giường phụ cho khách từ 12 tuổi \(kèm ăn sáng\): (.+)\/người\/đêm$/, "Extra bed, guests 12 and over (with breakfast): $1/person/night"], [/^Giường phụ cho trẻ 6 đến dưới 12 tuổi \(kèm ăn sáng\): (.+)\/người\/đêm$/, "Extra bed, children 6 to under 12 (with breakfast): $1/person/night"], [/^(.+) \| Dyego Travel$/, null]
+    [/^\/đêm$/, "/night"], [/^Nguyên căn (\d+) phòng ngủ$/, "Whole villa, $1 bedrooms"],
+    [/^(\d+) phòng ngủ(?:, (\d+) phòng tắm)?, (\d+) giường, view (nội khu, sân vườn|hồ bơi|nội khu)\. Tiêu chuẩn (\d+) người lớn và (\d+) trẻ em\.$/, null, null, (m) => `${m[1]} bedrooms${m[2] ? ", " + m[2] + " bathrooms" : ""}, ${m[3]} beds, ${({"nội khu, sân vườn": "internal and garden view", "hồ bơi": "pool view", "nội khu": "internal view"})[m[4]]}. For ${m[5]} adults and ${m[6]} children.`], [/^(.+): (.+)\/người\/đêm$/, null, "$2/person/night"], [/^(.+): miễn phí$/, null, "free"], [/^Giường phụ cho khách từ 12 tuổi \(kèm ăn sáng\): (.+)\/người\/đêm$/, "Extra bed, guests 12 and over (with breakfast): $1/person/night"], [/^Giường phụ cho trẻ 6 đến dưới 12 tuổi \(kèm ăn sáng\): (.+)\/người\/đêm$/, "Extra bed, children 6 to under 12 (with breakfast): $1/person/night"], [/^(.+) \| Dyego Travel$/, null]
   ];
   const tr = s => {
     const k = s.trim(); if (!k) return s;
     let out = EN[k];
-    if (out === undefined) for (const [re, rep, tail] of RULES) if (re.test(k)) { out = tail ? (EN[k.replace(re, "$1")] || k.replace(re, "$1")) + ": " + k.replace(re, tail) : rep === null ? (EN[k.replace(re, "$1")] || k.replace(re, "$1")) + " | Dyego Travel" : k.replace(re, rep); break; }
+    if (out === undefined) for (const [re, rep, tail, fn] of RULES) if (re.test(k)) { out = fn ? fn(k.match(re)) : tail ? (EN[k.replace(re, "$1")] || k.replace(re, "$1")) + ": " + k.replace(re, tail) : rep === null ? (EN[k.replace(re, "$1")] || k.replace(re, "$1")) + " | Dyego Travel" : k.replace(re, rep); break; }
     return out === undefined ? s : s.replace(k, out);
   };
 
