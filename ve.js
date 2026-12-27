@@ -6,18 +6,18 @@ const VE = [
     { ten: "Wonderland Water Park", mota: "Công viên nước với hồ tạo sóng, sông lười và nhiều đường trượt cho cả nhà.", anh: TH("1hOfyYu1PVZckam-HHmCJ8YURbxwqAvuO"), gia: { thap: [315000, 235000], cao: [370000, 280000] } },
     { ten: "Safari Café", mota: "Cà phê giữa vườn thú, cho thú ăn và đi xe kéo tham quan.", anh: TH("17R_cvgBh-kwLM1aKToQCz-khFZGtJWJr"), gia: { thap: [135000, 100000], cao: [160000, 120000] } },
     { ten: "Dino Park", mota: "Công viên khủng long mô phỏng như thật, các bé rất thích.", anh: TH("1JtgMsUJ04quLEoWoS4BlHWBXTu_OFE9k"), gia: { thap: [105000, 80000], cao: [125000, 95000] } },
-    { ten: "Circus Land (Wonderland Park)", mota: "Khu vui chơi chủ đề rạp xiếc, mở đến 21:00, hợp đi buổi tối.", anh: "", gia: { thap: [105000, 80000], cao: [125000, 95000] } },
+    { ten: "Circus Land (Wonderland Park)", mota: "Khu vui chơi chủ đề rạp xiếc ngay biển, có vòng quay lớn, mở đến 21:00, hợp đi buổi tối.", anh: "https://novadreams.com.vn/storage/upload/media/viber-image-2026-01-08-11-15-41-801.jpg", gia: { thap: [105000, 80000], cao: [125000, 95000] } },
     { ten: "Wonder Hill", mota: "Đồi ngắm biển với đường đi bộ vòng xoắn và nhiều góc chụp ảnh.", anh: TH("1dh4cYYqPmUlggUiBL5rvpiVQGOTD6bi8"), gia: { thap: [105000, 80000], cao: [125000, 95000] } },
-    { ten: "Combo 1: 2 công viên khô bất kỳ", mota: "Chọn 2 trong Safari Café, Dino Park, Circus Land, Wonder Hill.", anh: "", gia: { thap: [195000, 145000], cao: [230000, 175000] } },
-    { ten: "Combo 2: Wonderland Water Park và 1 công viên khô", mota: "Công viên nước cộng 1 công viên khô bất kỳ.", anh: "", gia: { thap: [390000, 295000], cao: [460000, 345000] } }
+    { ten: "Combo 1: 2 công viên khô bất kỳ", mota: "Chọn 2 trong Safari Café, Dino Park, Circus Land, Wonder Hill.", combo: [TH("1JtgMsUJ04quLEoWoS4BlHWBXTu_OFE9k"), TH("1dh4cYYqPmUlggUiBL5rvpiVQGOTD6bi8")], tag: "2 công viên", gia: { thap: [195000, 145000], cao: [230000, 175000] } },
+    { ten: "Combo 2: Wonderland Water Park và 1 công viên khô", mota: "Công viên nước cộng 1 công viên khô bất kỳ.", combo: [TH("1hOfyYu1PVZckam-HHmCJ8YURbxwqAvuO"), "https://novadreams.com.vn/storage/upload/media/viber-image-2026-01-08-11-15-41-801.jpg"], tag: "Nước + khô", gia: { thap: [390000, 295000], cao: [460000, 345000] } }
   ] },
   { tinh: "Hồ Tràm", noi: "NovaWorld Hồ Tràm", khu: [
-    { ten: "Tropicana Park", mota: "Công viên ven biển Hồ Tràm với trò chơi ngoài trời và khu ăn uống.", anh: "", gia: { thap: [170000, 130000], cao: [200000, 150000] } },
+    { ten: "Tropicana Park", mota: "Công viên ven biển Hồ Tràm với khu trò chơi nước, trò chơi ngoài trời và khu ăn uống.", anh: "https://novadreams-cms.3forcom.com/storage/upload/media/4-3-2.png", gia: { thap: [170000, 130000], cao: [200000, 150000] } },
     { ten: "Wonder Museum", mota: "Bảo tàng nghệ thuật tương tác, chụp ảnh vui cho cả nhà.", anh: TH("1Rr772LsY_70oF83cIXQDUeKb-V4uH6sv"), gia: { thap: [90000, 70000], cao: [105000, 80000] } },
-    { ten: "Combo 3: Wonder Museum và Tropicana Park", mota: "Vào cả 2 công viên ở Hồ Tràm.", anh: "", gia: { thap: [225000, 170000], cao: [265000, 200000] } }
+    { ten: "Combo 3: Wonder Museum và Tropicana Park", mota: "Vào cả 2 công viên ở Hồ Tràm.", combo: [TH("1Rr772LsY_70oF83cIXQDUeKb-V4uH6sv"), "https://novadreams-cms.3forcom.com/storage/upload/media/4-3-2.png"], tag: "2 công viên", gia: { thap: [225000, 170000], cao: [265000, 200000] } }
   ] },
   { tinh: "Đà Lạt", noi: "NovaWorld Đà Lạt (Cầu Đất)", khu: [
-    { ten: "Royal Garden (Euro Garden cũ)", mota: "Vườn hoa phong cách châu Âu trên cao nguyên Cầu Đất.", anh: "", gia: { thap: [70000, 55000], cao: [85000, 65000] } }
+    { ten: "Royal Garden (Euro Garden cũ)", mota: "Vườn hoa phong cách châu Âu giữa đồi chè Cầu Đất.", anh: "https://novadreams.com.vn/storage/upload/media/viber-image-2026-01-08-15-05-33-315.jpg", gia: { thap: [70000, 55000], cao: [85000, 65000] } }
   ] }
 ];
 // Lễ Tết 2026 tính giá cao điểm
@@ -41,7 +41,13 @@ const LE = [["2026-01-01","2026-01-01"],["2026-02-16","2026-02-21"],["2026-04-26
     const g = el("div", "resorts");
     v.khu.forEach(k => {
       const a = el("div", "card ve-card");
-      const im = el("div", "img"); if (k.anh) im.style.backgroundImage = "url('" + k.anh + "')"; else im.classList.add("ve-noimg"), im.append(el("span", "ve-ph", k.ten));
+      const im = el("div", "img");
+      if (k.combo) {
+        im.classList.add("ve-combo");
+        k.combo.forEach(u => { const h = el("i"); h.style.backgroundImage = "url('" + u + "')"; im.append(h); });
+        im.append(el("b", "ve-plus", "+"), el("span", "ve-tag", "COMBO · " + k.tag));
+      } else if (k.anh) im.style.backgroundImage = "url('" + k.anh + "')";
+      else im.classList.add("ve-noimg"), im.append(el("span", "ve-ph", k.ten));
       const b = el("div", "body");
       b.append(el("div", "place", v.noi), el("h3", "", k.ten), el("p", "", k.mota));
       const t = el("table", "ve-gia");

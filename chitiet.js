@@ -17,7 +17,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261227z"), load("data/" + loai + "-ct.js?v=20261227z")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261227w"), load("data/" + loai + "-ct.js?v=20261227w")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -62,6 +62,7 @@
           sy.nights.forEach(n => { const li = el("li"); li.append(el("span", "", DP.THU[n.t.getDay()] + " " + DP.dm(n.t)), el("b", "", vnd(n.p))); ul.append(li); });
           o.sum.append(ul);
           if (sy.est && gm.ghi) o.sum.append(el("small", "dp-est", gm.ghi));
+          if (sy.need) o.sum.append(el("small", "dp-est", "Resort yêu cầu ở tối thiểu " + sy.need + " đêm cho ngày này."));
           o.total = sy.total;
         } else o.total = 0;
       });
@@ -173,7 +174,7 @@
       render(all);
     };
     // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
-    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227z")
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227w")
       .then(r => r.ok ? r.json() : [])
       .then(g => startGallery(Array.isArray(g) ? g : []))
       .catch(() => startGallery([]));
