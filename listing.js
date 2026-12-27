@@ -67,6 +67,7 @@ function card(d) {
   if (d.diaChi) b.append(el("p", "addr", d.diaChi));
   if (d.uuDai && d.uuDai.length) { const ul = el("ul", "perks"); d.uuDai.forEach(x => ul.append(el("li", "", x))); b.append(ul); }
   if (d.ghiChu) b.append(el("p", "note", d.ghiChu));
+  else if (d.moTa) b.append(el("p", "note mota", d.moTa));
   const gm = typeof GM !== "undefined" && GM[LOAI + "/" + d.id];
   const sy = gm && typeof DP !== "undefined" && DP.st.d ? gm.phong.map(r => DP.stay(gm, r[1])).sort((x, y) => x.total - y.total)[0] : null;
   const pr = el("div", d.off ? "price" : "price from");

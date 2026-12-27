@@ -541,3 +541,6 @@ body.yc-lock{overflow:hidden}
 .ct-h3{font-size:1.05rem;color:var(--ocean-dark);margin:20px 0 0}
 .ct-dc{margin:16px 0 0;color:var(--mute)}
 @media(max-width:700px){.ct-tl{grid-template-columns:1fr}}
+/* Đoạn giới thiệu ngắn */
+.ct-gt{color:var(--ink);line-height:1.65;margin:10px 0 0;max-width:70ch}
+.note.mota{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}

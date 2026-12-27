@@ -17,7 +17,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261227o"), load("data/" + loai + "-ct.js?v=20261227o")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261227n"), load("data/" + loai + "-ct.js?v=20261227n")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -42,6 +42,7 @@
     if (d.diaChi) info.append(el("p", "addr", d.diaChi));
     if (d.uuDai && d.uuDai.length) { const ul = el("ul", "perks"); d.uuDai.forEach(t => ul.append(el("li", "", t))); info.append(ul); }
     if (d.ghiChu) info.append(el("p", "note", d.ghiChu));
+    if (d.moTa) info.append(el("p", "ct-gt", d.moTa));
 
     // Hạng phòng, chọn ngày và chọn phòng
     const rooms = x.phong || [];
@@ -182,7 +183,7 @@
       render(all);
     };
     // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
-    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227o")
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227n")
       .then(r => r.ok ? r.json() : [])
       .then(g => startGallery(Array.isArray(g) ? g : []))
       .catch(() => startGallery([]));
