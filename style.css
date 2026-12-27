@@ -386,3 +386,43 @@ header.solid .lang-sw button.on{background:#0b7fb5;color:#fff}
 @media(max-width:700px){.ct-dl{grid-template-columns:1fr;gap:4px}.ct-dl dd{margin-bottom:10px}.ct-dl dt,.ct-dl dd{grid-column:1}}
 .ct-room .rd{display:block;font-weight:400;font-size:.86rem;color:#4a6272;margin-top:3px}
 @media(max-width:700px){.ct-room:has(.rd),.ct-room:has(.ct-mua){flex-direction:column;align-items:stretch;gap:6px}.ct-room:has(.rd) .rp,.ct-room:has(.ct-mua) .rp{text-align:left}.ct-mua{margin-top:4px}}
+
+/* Tìm phòng theo ngày, bộ lọc và chọn phòng */
+.dp-box{background:#fff;border:1px solid #d3e6ef;border-radius:20px;padding:16px 18px;box-shadow:0 6px 24px rgba(13,43,64,.06);margin:0 0 22px}
+.dp-bar{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:10px}
+.dp-f{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:#4a6272;font-weight:600}
+.dp-f input,.dp-f select{font:500 .95rem/1.2 inherit;color:#0d2b40;border:1px solid #d3e6ef;border-radius:12px;padding:10px 12px;background:#f7fbfd;min-width:0;width:100%}
+.dp-f input:focus,.dp-f select:focus{outline:2px solid #0b7fb5;outline-offset:1px}
+.dp-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dp-q{border:1px solid #d3e6ef;background:#eef6fa;color:#0b5e86;border-radius:999px;padding:7px 14px;font:600 .85rem inherit;cursor:pointer}
+.dp-q:hover{background:#dcedf5}.dp-q.clr{background:#fff;color:#4a6272}
+.dp-out{margin-top:10px;font-size:.88rem;color:#4a6272}
+.dp-filter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed #d3e6ef}
+.dp-search{flex:1 1 240px;font:500 .95rem inherit;border:1px solid #d3e6ef;border-radius:999px;padding:10px 16px;background:#f7fbfd}
+.dp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip.sm{padding:6px 12px;font-size:.82rem}
+.dp-count{margin-left:auto;font-size:.85rem;color:#4a6272;font-weight:600}
+.dp-none{grid-column:1/-1;text-align:center;color:#4a6272;padding:30px 10px}
+.dp-note{font-size:.82rem;color:#4a6272;margin:6px 0 0}
+.ct-dp .dp-bar{grid-template-columns:1.4fr repeat(4,1fr)}
+.ct-room.pick{cursor:pointer;position:relative;padding-left:46px}
+.ct-room.pick .dot{position:absolute;left:16px;top:19px;width:18px;height:18px;border-radius:50%;border:2px solid #9fc3d6;background:#fff}
+.ct-room.pick.on{background:#e8f4fa;box-shadow:inset 3px 0 0 #0b7fb5}
+.ct-room.pick.on .dot{border-color:#0b7fb5;background:radial-gradient(circle,#0b7fb5 0 45%,#fff 50%)}
+.ct-room.pick:focus-visible{outline:2px solid #0b7fb5;outline-offset:-2px}
+.ct-mua li.now span,.ct-mua li.now b{color:#c2410c;font-weight:700}
+.dp-sum{flex-basis:100%;display:flex;justify-content:space-between;gap:12px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px 12px;font-size:.9rem;color:#9a3412}
+.dp-sum b{white-space:nowrap}
+.dp-sel{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);box-shadow:0 -6px 24px rgba(13,43,64,.12);padding:10px 0}
+.dp-sel-in{display:flex;align-items:center;gap:10px}
+.dp-sel-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.dp-sel-t small{font-size:.78rem;color:#4a6272;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-sel-t b{font-size:.98rem;color:#0d2b40;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-sel .btn{white-space:nowrap;padding:11px 18px}
+.dp-toast{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);background:#0d2b40;color:#fff;padding:10px 16px;border-radius:12px;font-size:.88rem;max-width:min(560px,92vw);text-align:center}
+body:has(.dp-sel:not([hidden])) .float{bottom:88px}
+body:has(.dp-sel:not([hidden])){padding-bottom:76px}
+@media(max-width:900px){.dp-bar,.ct-dp .dp-bar{grid-template-columns:1fr 1fr}.dp-bar .dp-f:first-child{grid-column:1/-1}}
+@media(max-width:600px){.dp-sel .btn-light{display:none}.dp-count{margin-left:0;width:100%}.dp-box{padding:14px}}
+@media(max-width:600px){body:has(.dp-sel:not([hidden])) .float .f-zalo{display:none}.dp-sum{font-size:.85rem}}
+@media(max-width:600px){.dp-bar{gap:8px}.dp-f input,.dp-f select{padding:8px 10px;font-size:.9rem}.dp-q{padding:6px 11px;font-size:.8rem}.dp-quick{margin-top:10px;gap:6px}.dp-out{font-size:.82rem}}

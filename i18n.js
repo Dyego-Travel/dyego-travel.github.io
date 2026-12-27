@@ -201,6 +201,19 @@
     "Giá lễ Tết": "Holiday prices",
     "Chủ nhật đến thứ 5": "Sunday to Thursday", "Thứ 6, thứ 7": "Friday, Saturday", "Lễ Tết 31/12/2026 đến 2/1/2027": "New Year holiday, 31 Dec 2026 to 2 Jan 2027",
     "Thêm người": "Extra guests", "Điều kiện": "Conditions", "Phụ thu 200.000đ/người khi vượt số khách tiêu chuẩn.": "200,000đ per person above the standard number of guests.",
+    // Tìm phòng, bộ lọc, chọn phòng
+    "Ngày nhận phòng": "Check-in date", "Số đêm": "Nights", "Người lớn": "Adults", "Trẻ em": "Children", "Số phòng": "Rooms",
+    "Xóa ngày": "Clear date", "Chọn ngày để xem giá theo ngày": "Pick a date to see prices for that day",
+    "Tìm theo tên hoặc khu vực": "Search by name or area", "Mọi mức giá": "Any price", "Dưới 1 triệu": "Under 1 million",
+    "1 – 3 triệu": "1 – 3 million", "3 – 6 triệu": "3 – 6 million", "Trên 6 triệu": "Over 6 million",
+    "Mọi hạng sao": "Any rating", "5 sao": "5-star", "4 sao": "4-star", "3 sao trở xuống": "3-star and below",
+    "Giá cao nhất": "Highest price", "Tên A – Z": "Name A – Z",
+    "Không có nơi nào hợp bộ lọc. Thử bỏ bớt điều kiện, hoặc nhắn Zalo để Dyego tìm giúp.": "Nothing matches these filters. Try removing some, or message us on Zalo and Dyego will find one for you.",
+    "Giá đúng ngày bạn chọn: nhắn Zalo để Dyego báo": "For the price on your dates, message Dyego on Zalo",
+    "Nơi này chưa có bảng giá theo ngày trên web. Chọn ngày và số khách, Dyego sẽ báo giá đúng ngày qua Zalo.": "This place has no day-by-day prices on the web yet. Pick your dates and guests and Dyego will send the exact price on Zalo.",
+    "Chưa chọn phòng": "No room selected", "Chạm 1 hạng phòng để chọn": "Tap a room type to select it",
+    "Gửi yêu cầu": "Send request", "Nhắn Zalo giữ phòng": "Hold on Zalo",
+    "Đã chép nội dung giữ phòng. Dán vào khung chat Zalo để gửi.": "Booking details copied. Paste them into the Zalo chat to send.",
     // Tên album ảnh thường gặp
     "Nhà hàng": "Restaurant", "Hình Nhà Hàng": "Restaurant", "Phòng hội nghị": "Meeting room", "Hội nghị": "Meetings", "Hội Nghị": "Meetings",
     "Ngoại cảnh": "Exterior", "Tiệc ngoài trời": "Outdoor dining", "Sảnh": "Lobby", "Sảnh Tiệc": "Banquet hall",
@@ -221,7 +234,15 @@
     [/^Cảm ơn bạn! Dyego Travel sẽ liên hệ lại sớm\. Cần gấp, hãy gọi (.+) hoặc nhắn Zalo\.$/, "Thank you! Dyego Travel will contact you soon. If it is urgent, call $1 or message us on Zalo."],
     [/^(\d+) phòng ngủ$/, "$1 bedrooms"], [/^([\d-]+) khách$/, "$1 guests"],
     [/^Thứ 6, thứ 7: (.+)\/đêm\.$/, "Friday and Saturday: $1/night."],
-    [/^\/đêm$/, "/night"], [/^Nguyên căn (\d+) phòng ngủ$/, "Whole villa, $1 bedrooms"],
+    [/^\/đêm$/, "/night"],
+    [/^(\d+) đêm$/, "$1 night(s)"], [/^(\d+) người lớn$/, "$1 adult(s)"], [/^(\d+) trẻ em$/, "$1 child(ren)"], [/^(\d+) phòng$/, "$1 room(s)"],
+    [/^(\d+) nơi lưu trú$/, "$1 places"], [/^Giá đêm (.+)$/, "Night of $1"],
+    [/^Tạm tính (\d+) đêm × (\d+) phòng$/, "Estimate: $1 night(s) × $2 room(s)"],
+    [/^Cuối tuần này · (.+)$/, null, null, m => "This weekend · " + m[1].replace(/^T(\d)/, (x, k) => ["", "", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][k]).replace(/^CN/, "Sun")],
+    [/^Tết Nguyên đán · mùng 1 (.+)$/, "Lunar New Year · day 1, $1"],
+    [/^Nhận phòng (\S+) (\S+) · trả phòng (\S+) (\S+) · (\d+) đêm$/, null, null, m => { const w = x => ({ CN: "Sun", T2: "Mon", T3: "Tue", T4: "Wed", T5: "Thu", T6: "Fri", T7: "Sat" })[x] || x; return "Check-in " + w(m[1]) + " " + m[2] + " · check-out " + w(m[3]) + " " + m[4] + " · " + m[5] + " night(s)"; }],
+    [/^(Đã chọn|Chưa chọn phòng) · (.+)$/, null, null, m => (m[1] === "Đã chọn" ? "Selected" : "No room selected") + " · " + m[2].replace(/^Nhận phòng (\S+), (\d+) đêm, /, "Check-in $1, $2 night(s), ").replace(/(\d+) người lớn/, "$1 adult(s)").replace(/(\d+) trẻ em/, "$1 child(ren)").replace(/(\d+) phòng$/, "$1 room(s)")],
+    [/^(.+) · từ (.+)\/đêm$/, "$1 · from $2/night"], [/^Nguyên căn (\d+) phòng ngủ$/, "Whole villa, $1 bedrooms"],
     [/^(\d+) phòng ngủ(?:, (\d+) phòng tắm)?, (\d+) giường, view (nội khu, sân vườn|hồ bơi|nội khu)\. Tiêu chuẩn (\d+) người lớn và (\d+) trẻ em\.$/, null, null, (m) => `${m[1]} bedrooms${m[2] ? ", " + m[2] + " bathrooms" : ""}, ${m[3]} beds, ${({"nội khu, sân vườn": "internal and garden view", "hồ bơi": "pool view", "nội khu": "internal view"})[m[4]]}. For ${m[5]} adults and ${m[6]} children.`], [/^(.+): (.+)\/người\/đêm$/, null, "$2/person/night"], [/^(.+): miễn phí$/, null, "free"], [/^Giường phụ cho khách từ 12 tuổi \(kèm ăn sáng\): (.+)\/người\/đêm$/, "Extra bed, guests 12 and over (with breakfast): $1/person/night"], [/^Giường phụ cho trẻ 6 đến dưới 12 tuổi \(kèm ăn sáng\): (.+)\/người\/đêm$/, "Extra bed, children 6 to under 12 (with breakfast): $1/person/night"], [/^(.+) \| Dyego Travel$/, null]
   ];
   const tr = s => {

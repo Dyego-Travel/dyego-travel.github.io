@@ -57,7 +57,7 @@ function card(d) {
   if (d.off) img.append(el("span", "off", "-" + d.off + "%"));
   const end = d.hanDen && endOf(d.hanDen);
   if (end) { const left = Math.ceil((end - today) / 864e5) - 1; if (left <= 7) img.append(el("span", "soon", left <= 0 ? "Hết hạn hôm nay" : "Còn " + left + " ngày")); }
-  const page = d.id ? "chi-tiet.html?l=" + LOAI + "&p=" + encodeURIComponent(d.id) : "";
+  const page = d.id ? "chi-tiet.html?l=" + LOAI + "&p=" + encodeURIComponent(d.id) + (typeof DP !== "undefined" ? DP.qs() : "") : "";
   if (page) img.addEventListener("click", () => { location.href = page; });
   const b = el("div", "body");
   if (d.khuVuc) { const p = el("span", "place"); p.innerHTML = PIN; p.append(d.khuVuc); b.append(p); }
@@ -67,30 +67,56 @@ function card(d) {
   if (d.diaChi) b.append(el("p", "addr", d.diaChi));
   if (d.uuDai && d.uuDai.length) { const ul = el("ul", "perks"); d.uuDai.forEach(x => ul.append(el("li", "", x))); b.append(ul); }
   if (d.ghiChu) b.append(el("p", "note", d.ghiChu));
+  const gm = typeof GM !== "undefined" && GM[LOAI + "/" + d.id];
+  const sy = gm && typeof DP !== "undefined" && DP.st.d ? gm.phong.map(r => DP.stay(gm, r[1])).sort((x, y) => x.total - y.total)[0] : null;
   const pr = el("div", d.off ? "price" : "price from");
+  if (sy) {
+    pr.append(el("small", "", DP.st.n > 1 || DP.st.r > 1 ? "Tạm tính " + DP.st.n + " đêm × " + DP.st.r + " phòng" : "Giá đêm " + DP.dm(sy.nights[0].t)));
+    pr.append(el("b", "", vnd(sy.total)));
+    b.append(pr);
+  } else {
   if (d.off) pr.append(el("s", "", vnd(d.giaGoc)));
   if (d.giaUuDai) { if (!d.off) pr.append(el("small", "", d.thamKhao ? "Giá tham khảo từ" : "Từ")); pr.append(el("b", "", vnd(d.giaUuDai))); pr.append(el("small", "", d.donVi || "")); }
   else pr.append(el("span", "ask", "Liên hệ để nhận giá tốt nhất"));
   b.append(pr);
+  if (typeof DP !== "undefined" && DP.st.d && d.giaUuDai) b.append(el("p", "dp-note", "Giá đúng ngày bạn chọn: nhắn Zalo để Dyego báo"));
+  }
   if (page) { const m = el("a", "more-link", "Xem hạng phòng và hình ảnh →"); m.href = page; b.append(m); }
   if (end) b.append(el("div", "until", "Áp dụng đến " + end.toLocaleDateString("vi-VN")));
   const acts = el("div", "acts");
   const hold = el("a", "btn btn-main", d.off ? "Giữ giá" : d.giaUuDai ? "Đặt phòng" : "Nhận báo giá");
-  hold.href = "./?loai=" + (location.pathname.match(/(hotel|villa|resort)\.html/) || [,"resort"])[1] + "&resort=" + encodeURIComponent(d.ten + (d.khuVuc ? " (" + d.khuVuc + ")" : "")) + "#lien-he";
+  hold.href = "./?loai=" + (location.pathname.match(/(hotel|villa|resort)\.html/) || [,"resort"])[1] + "&resort=" + encodeURIComponent(d.ten + (d.khuVuc ? " (" + d.khuVuc + ")" : "")) + (typeof DP !== "undefined" ? "&ngay=" + encodeURIComponent(DP.summary()) : "") + "#lien-he";
   const z = el("a", "btn zalo", "Zalo"); z.href = links.zalo; z.target = "_blank"; z.rel = "noopener";
   acts.append(hold, z); b.append(acts);
   c.append(img, b);
   return c;
 }
 
+/* Lọc theo tên, khoảng giá, hạng sao */
+let find = "", band = "all", star = 0;
+const fold = t => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
+const BANDS = [["all", "Mọi mức giá", 0, 9e15], ["1", "Dưới 1 triệu", 0, 1e6], ["3", "1 – 3 triệu", 1e6, 3e6], ["6", "3 – 6 triệu", 3e6, 6e6], ["9", "Trên 6 triệu", 6e6, 9e15]];
+const priceOf = d => d.giaUuDai || 0;
+const keep = d => {
+  if (area !== "Tất cả" && region(d.khuVuc) !== area) return false;
+  if (find && !fold(d.ten + " " + d.khuVuc + " " + (d.diaChi || "")).includes(fold(find))) return false;
+  const bd = BANDS.find(x => x[0] === band);
+  if (band !== "all" && !(priceOf(d) >= bd[2] && priceOf(d) < bd[3])) return false;
+  if (star && (star === 3 ? (d.sao || 0) > 3 : d.sao !== star)) return false;
+  return true;
+};
 function render() {
   const sort = document.getElementById("sort").value;
-  const list = live.filter(d => area === "Tất cả" || region(d.khuVuc) === area).sort((a, b) =>
+  const list = live.filter(keep).sort((a, b) =>
     sort === "price" ? (a.giaUuDai || 9e15) - (b.giaUuDai || 9e15) :
+    sort === "pricedown" ? (b.giaUuDai || 0) - (a.giaUuDai || 0) :
+    sort === "name" ? a.ten.localeCompare(b.ten, "vi") :
     sort === "star" ? (b.sao || 0) - (a.sao || 0) || !!b.anh - !!a.anh :
     sort === "end" ? (endOf(a.hanDen) || 9e15) - (endOf(b.hanDen) || 9e15) : b.off - a.off || !!b.anh - !!a.anh);
   const box = document.getElementById("deals");
   box.replaceChildren(...list.map(card));
+  const cnt = document.getElementById("dpCount"); if (cnt) cnt.textContent = list.length + " nơi lưu trú";
+  if (!list.length) { const e = el("p", "dp-none", "Không có nơi nào hợp bộ lọc. Thử bỏ bớt điều kiện, hoặc nhắn Zalo để Dyego tìm giúp."); box.append(e); }
   box.querySelectorAll(".img[data-pics]").forEach(e => seen.observe(e));
   reveal(box);
 }
@@ -110,7 +136,22 @@ if (!live.length) {
   const sortEl = document.getElementById("sort");
   if (!live.some(d => d.giaUuDai)) sortEl.hidden = true;
   else if (!live.some(d => d.off)) { sortEl.querySelector('[value="off"]').remove(); sortEl.querySelector('[value="end"]').remove(); sortEl.insertAdjacentHTML("afterbegin", '<option value="star">Hạng sao cao nhất</option>'); sortEl.value = "star"; }
+  sortEl.insertAdjacentHTML("beforeend", '<option value="pricedown">Giá cao nhất</option><option value="name">Tên A – Z</option>');
   document.getElementById("sort").addEventListener("change", render);
+  // Thanh tìm phòng và bộ lọc
+  const tools = document.getElementById("tools");
+  const sb = el("div", "dp-box");
+  if (typeof DP !== "undefined") { DP.bar(sb); DP.on(render); }
+  const fl = el("div", "dp-filter");
+  const s1 = el("input", "dp-search"); s1.type = "search"; s1.placeholder = "Tìm theo tên hoặc khu vực"; s1.setAttribute("aria-label", "Tìm theo tên hoặc khu vực");
+  s1.addEventListener("input", () => { find = s1.value.trim(); render(); });
+  const grp = (items, get, setv) => { const g = el("div", "dp-chips"); items.forEach(([v, label]) => { const b = el("button", "chip sm" + (get() === v ? " on" : ""), label); b.type = "button"; b.addEventListener("click", () => { setv(v); g.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b)); render(); }); g.append(b); }); return g; };
+  fl.append(s1);
+  if (live.some(d => d.giaUuDai)) fl.append(grp(BANDS.map(x => [x[0], x[1]]), () => band, v => { band = v; }));
+  if (LOAI !== "villa" && live.some(d => d.sao)) fl.append(grp([[0, "Mọi hạng sao"], [5, "5 sao"], [4, "4 sao"], [3, "3 sao trở xuống"]], () => star, v => { star = v; }));
+  fl.append(el("span", "dp-count", "")); fl.lastChild.id = "dpCount";
+  sb.append(fl);
+  tools.before(sb);
   render();
 }
 

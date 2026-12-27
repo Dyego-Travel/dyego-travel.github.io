@@ -17,7 +17,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261227m"), load("data/" + loai + "-ct.js?v=20261227m")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261227p"), load("data/" + loai + "-ct.js?v=20261227p")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -43,12 +43,45 @@
     if (d.uuDai && d.uuDai.length) { const ul = el("ul", "perks"); d.uuDai.forEach(t => ul.append(el("li", "", t))); info.append(ul); }
     if (d.ghiChu) info.append(el("p", "note", d.ghiChu));
 
-    // Hạng phòng
+    // Hạng phòng, chọn ngày và chọn phòng
     const rooms = x.phong || [];
+    const roomRows = []; let chosen = null;
+    const gm = typeof GM !== "undefined" && GM[loai + "/" + slug];
+    const label = () => d.ten + (d.khuVuc ? " (" + d.khuVuc + ")" : "");
+    const paint = () => {
+      const has = typeof DP !== "undefined" && DP.st.d;
+      roomRows.forEach(o => {
+        const on = chosen === o; o.r.classList.toggle("on", on); o.r.setAttribute("aria-checked", on ? "true" : "false");
+        const sy = has && gm && o.mua ? DP.stay(gm, o.mua) : null;
+        o.sum.hidden = !sy; o.sum.replaceChildren();
+        if (o.ul) o.ul.querySelectorAll("li").forEach((li, i) => li.classList.toggle("now", !!sy && sy.nights.some(n => n.i === i)));
+        if (sy) {
+          o.sum.append(el("span", "", "Tạm tính " + DP.st.n + " đêm × " + DP.st.r + " phòng"), el("b", "", vnd(sy.total)));
+          o.total = sy.total;
+        } else o.total = 0;
+      });
+      const bar = $("dpSel"); bar.hidden = !roomRows.length;
+      $("dpSelK").textContent = chosen ? "Đã chọn · " + DP.summary() : "Chưa chọn phòng · " + DP.summary();
+      $("dpSelR").textContent = chosen ? chosen.name + (chosen.total ? " · " + vnd(chosen.total) : chosen.price ? " · từ " + vnd(chosen.price) + "/đêm" : "") : "Chạm 1 hạng phòng để chọn";
+      $("dpSelForm").href = "./?loai=" + loai + "&resort=" + encodeURIComponent(label()) + (chosen ? "&phong=" + encodeURIComponent(chosen.name) : "") + "&ngay=" + encodeURIComponent(DP.summary()) + "#lien-he";
+      $("ctBook").href = $("dpSelForm").href;
+    };
+    const message = () => "Chào Dyego Travel, tôi muốn giữ phòng: " + label() + (chosen ? ", hạng " + chosen.name : "") + ". " + DP.summary() + "." + (chosen && chosen.total ? " Tạm tính " + vnd(chosen.total) + "." : "");
+    $("dpSelZalo").addEventListener("click", async () => {
+      const m = message(); let ok = false;
+      try { await navigator.clipboard.writeText(m); ok = true; } catch (e) {}
+      const t = $("dpToast"); t.textContent = ok ? "Đã chép nội dung giữ phòng. Dán vào khung chat Zalo để gửi." : m; t.hidden = false;
+      setTimeout(() => { t.hidden = true; }, 6000);
+      window.open(links.zalo, "_blank", "noopener");
+    });
+    if (typeof DP !== "undefined") { DP.bar($("ctDp"), { compact: true }); DP.on(paint); }
+    if (!gm) $("ctDp").append(el("p", "dp-note", "Nơi này chưa có bảng giá theo ngày trên web. Chọn ngày và số khách, Dyego sẽ báo giá đúng ngày qua Zalo."));
     const box = $("ctRooms");
     if (rooms.length) {
       rooms.forEach(([name, price, mua]) => {
-        const r = el("div", "ct-room");
+        const r = el("div", "ct-room pick");
+        r.tabIndex = 0; r.setAttribute("role", "radio"); r.setAttribute("aria-checked", "false"); r.dataset.name = name;
+        const dot = el("span", "dot"); r.append(dot);
         const rn = el("span", "rn", name);
         if (x.mota && x.mota[name]) rn.append(el("small", "rd", x.mota[name]));
         // Giá theo mùa (khi có bảng giá đối tác theo mùa)
@@ -58,13 +91,19 @@
         const p = el("span", "rp");
         if (price) { p.append(el("small", "", d.thamKhao ? "Tham khảo từ " : "Từ ")); p.append(el("b", "", vnd(price))); p.append(el("small", "", d.donVi || "/đêm")); }
         else p.append(el("b", "ask", "Liên hệ"));
-        r.append(p); if (ul) r.append(ul); box.append(r);
+        const sum = el("div", "dp-sum"); sum.hidden = true;
+        r.append(p); if (ul) r.append(ul); r.append(sum); box.append(r);
+        roomRows.push({ r, name, price, mua, p, ul, sum });
+        const choose = () => { chosen = chosen && chosen.name === name ? null : roomRows.find(o => o.name === name); paint(); };
+        r.addEventListener("click", e => { if (!e.target.closest("a")) choose(); });
+        r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } });
       });
     } else {
       const r = el("div", "ct-room");
       r.append(el("span", "rn", "Giá từng hạng phòng"));
       const p = el("span", "rp"); p.append(el("b", "ask", "Liên hệ")); r.append(p); box.append(r);
     }
+    paint();
     // Giờ nhận, trả phòng và điều kiện của nơi lưu trú
     if (x.dk) {
       const w = $("ctDk"); w.hidden = false;
@@ -79,7 +118,6 @@
     }
     const from = d.giaUuDai || Math.min(...rooms.map(r => r[1]).filter(Boolean));
     $("ctFrom").textContent = isFinite(from) && from ? (d.thamKhao ? "Giá tham khảo từ " : "Từ ") + vnd(from) + (d.donVi || "/đêm") : "Liên hệ để nhận giá tốt nhất";
-    $("ctBook").href = "./?loai=" + loai + "&resort=" + encodeURIComponent(d.ten + (d.khuVuc ? " (" + d.khuVuc + ")" : "")) + "#lien-he";
 
     // Thư viện ảnh, chia theo album (tên thư mục ảnh: hạng phòng, sảnh, hồ bơi, nhà hàng...)
     const gal = $("ctGal"), tabs = $("ctTabs");
@@ -130,7 +168,7 @@
       render(all);
     };
     // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
-    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227m")
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261227p")
       .then(r => r.ok ? r.json() : [])
       .then(g => startGallery(Array.isArray(g) ? g : []))
       .catch(() => startGallery([]));
