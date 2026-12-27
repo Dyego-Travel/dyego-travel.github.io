@@ -7,6 +7,7 @@
   const today = iso(new Date());
   f.querySelectorAll('input[type="date"]').forEach(i => i.min = today);
   const vn = s => s ? s.split("-").reverse().join("/") : "";
+  const EMB = document.documentElement.classList.contains("embed");
   let dv = new URLSearchParams(location.search).get("dv") === "tour" ? "tour" : "ve-may-bay";
   const tabs = document.querySelectorAll(".yc-tabs .chip");
   const show = () => {
@@ -14,12 +15,23 @@
     f.querySelectorAll("fieldset[data-for]").forEach(fs => { const on = fs.dataset.for === dv; fs.hidden = !on; fs.disabled = !on; });
     const one = f.elements.kieu.value === "Một chiều";
     f.querySelector(".yc-ve").hidden = one; f.elements.ngayve.disabled = one || dv !== "ve-may-bay";
-    history.replaceState(null, "", "?dv=" + dv);
+    document.querySelectorAll("[data-t]").forEach(x => x.hidden = x.dataset.t !== dv);
+    document.querySelector(".yc-bay").classList.toggle("on", dv !== "tour");
+    document.querySelector(".yc-tour").classList.toggle("on", dv === "tour");
+    history.replaceState(null, "", "?dv=" + dv + (EMB ? "&embed=1" : ""));
   };
   tabs.forEach(t => t.addEventListener("click", () => { dv = t.dataset.dv; $("ycErr").hidden = true; show(); }));
   f.querySelectorAll('input[name="kieu"]').forEach(r => r.addEventListener("change", show));
   f.elements.ngaydi.addEventListener("change", () => { f.elements.ngayve.min = f.elements.ngaydi.value || today; });
   show();
+  // Ảnh máy bay tự chuyển ở đầu trang
+  const sl = document.querySelectorAll(".yc-bay i"); let si = 0;
+  if (sl.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { if (dv === "tour") return; sl[si].classList.remove("on"); si = (si + 1) % sl.length; sl[si].classList.add("on"); }, 4000);
+  // Chạm ảnh điểm đến để điền nhanh
+  document.querySelectorAll(".yc-tile").forEach(b => b.addEventListener("click", () => {
+    const i = f.elements.tden; i.value = b.dataset.den; i.classList.remove("yc-bad");
+    f.scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => f.elements.tngay.focus({ preventScroll: true }), 500);
+  }));
   f.addEventListener("input", e => e.target.classList.remove("yc-bad"));
 
   const msgOf = () => {

@@ -77,3 +77,30 @@ reveal();
   let k = 3;
   document.querySelectorAll("#dich-vu, #resort, #vi-sao, .deals-sec, section.ct").forEach(sec => { sec.classList.add("has-bgs"); add(sec, (k += 3) % pics.length, 4); });
 })();
+
+// Vé máy bay và tour: mở form trong khung nổi ngay trên trang đang xem, không chuyển trang
+(function () {
+  if (/yeu-cau\.html$/.test(location.pathname)) return;
+  let ov = null, fr = null;
+  const close = () => { if (!ov || ov.hidden) return; ov.hidden = true; document.body.classList.remove("yc-lock"); fr.src = "about:blank"; if (history.state && history.state.yc) history.back(); };
+  const open = href => {
+    if (!ov) {
+      ov = document.createElement("div"); ov.className = "yc-ov"; ov.hidden = true;
+      ov.innerHTML = '<div class="yc-box" role="dialog" aria-modal="true" aria-label="Yêu cầu vé máy bay và tour"><button type="button" class="yc-x" aria-label="Đóng">×</button><iframe title="Yêu cầu vé máy bay và tour"></iframe></div>';
+      document.body.append(ov); fr = ov.querySelector("iframe");
+      ov.querySelector(".yc-x").addEventListener("click", close);
+      ov.addEventListener("click", e => { if (e.target === ov) close(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+      addEventListener("popstate", () => { if (ov && !ov.hidden) { ov.hidden = true; document.body.classList.remove("yc-lock"); fr.src = "about:blank"; } });
+    }
+    fr.src = href + (href.includes("?") ? "&" : "?") + "embed=1";
+    ov.hidden = false; document.body.classList.add("yc-lock");
+    history.pushState({ yc: 1 }, "", location.pathname + location.search + "#yeu-cau");
+    ov.querySelector(".yc-x").focus();
+  };
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="yeu-cau.html"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); open(a.getAttribute("href"));
+  });
+})();

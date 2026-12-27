@@ -9,11 +9,12 @@
 <meta property="og:description" content="Đặt phòng khách sạn, resort, villa toàn quốc, vé máy bay và tour trọn gói. Tư vấn miễn phí.">
 <meta property="og:image" content="images/banner.jpg">
 <meta name="theme-color" content="#0a5c96">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261227s">
+<link rel="stylesheet" href="style.css?v=20261227r">
 </head>
 <body>
 
@@ -39,10 +40,13 @@
 </header>
 
 <main>
-<section class="page-hero hero-villa">
+<section class="page-hero yc-hero" id="ycHero">
+  <div class="yc-bg yc-bay on" aria-hidden="true"><i class="on" style="background-image:url(images/bay/vna.jpg)"></i><i style="background-image:url(images/bay/vj.jpg)"></i><i style="background-image:url(https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Bamboo_Airways_Boeing_787-9_Dreamliner_reg._VN-A829.jpg/1280px-Bamboo_Airways_Boeing_787-9_Dreamliner_reg._VN-A829.jpg)"></i><i style="background-image:url(images/bay/vu.jpg)"></i><i style="background-image:url(images/bay/vna2.jpg)"></i></div>
+  <div class="yc-bg yc-tour" aria-hidden="true"><div class="yc-mo"><i style="background-image:url(images/tour/halong.jpg)"></i><i style="background-image:url(images/tour/hoian.jpg)"></i><i style="background-image:url(images/tour/cauvang.jpg)"></i><i style="background-image:url(images/tour/sapa.jpg)"></i><i style="background-image:url(images/tour/phuquoc.jpg)"></i><i style="background-image:url(images/tour/singapore.jpg)"></i></div></div>
   <div class="wrap">
-    <h1>Vé máy bay và tour trọn gói</h1>
-    <p>Điền yêu cầu một lần, Dyego Travel báo giá và giữ chỗ cho bạn qua Zalo.</p>
+    <span class="yc-kick" data-t="ve-may-bay">Vé máy bay trong nước và quốc tế</span><span class="yc-kick" data-t="tour" hidden>Tour trọn gói theo yêu cầu</span>
+    <h1 data-t="ve-may-bay">Bay khắp nơi, đặt vé một lần</h1><h1 data-t="tour" hidden>Thiết kế hành trình riêng cho bạn</h1>
+    <p data-t="ve-may-bay">Dyego Travel đặt vé Vietnam Airlines, Vietjet, Bamboo và các hãng quốc tế, báo giá nhanh qua Zalo.</p><p data-t="tour" hidden>Hạ Long, Hội An, Sa Pa, Phú Quốc đến Thái Lan, Singapore, Hàn Quốc. Điền yêu cầu, Dyego Travel lên lịch trình và báo giá.</p>
   </div>
 </section>
 <section class="deals-sec" id="yeu-cau">
@@ -102,6 +106,19 @@
         <span>Nội dung sẽ được chép sẵn, bạn chỉ cần dán vào khung chat Zalo và bấm gửi.</span>
       </div>
     </form>
+
+    <div class="yc-hang" data-t="ve-may-bay">
+      <h2>Hãng bay đối tác</h2>
+      <div class="yc-hg"><div><h3>Trong nước</h3><ul class="yc-logos"><li><img src="images/hang/vna.svg" alt="Vietnam Airlines" loading="lazy"></li><li><img src="images/hang/vj.svg" alt="Vietjet Air" loading="lazy"></li><li><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Bamboo_Airways_Logo.svg" alt="Bamboo Airways" loading="lazy"></li></ul></div><div><h3>Quốc tế</h3><ul class="yc-logos"><li><img src="images/hang/qr.svg" alt="Qatar Airways" loading="lazy"></li><li><img src="images/hang/tk.svg" alt="Turkish Airlines" loading="lazy"></li><li><img src="images/hang/ek.svg" alt="Emirates" loading="lazy"></li></ul></div></div>
+      <h3 class="yc-hk">Các hãng khác Dyego hỗ trợ đặt vé</h3>
+      <ul class="yc-logos sm"><li><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Vietravel_Airlines_Logo.png/330px-Vietravel_Airlines_Logo.png" alt="Vietravel Airlines" loading="lazy"></li><li><img src="https://upload.wikimedia.org/wikipedia/commons/f/f0/Pacific_Airlines_%28_BL_-_PIC_%29_Logo.svg" alt="Pacific Airlines" loading="lazy"></li><li><img src="images/hang/sq.svg" alt="Singapore Airlines" loading="lazy"></li><li><img src="https://upload.wikimedia.org/wikipedia/commons/6/63/Korean_Air_2025.svg" alt="Korean Air" loading="lazy"></li><li><img src="images/hang/jl.svg" alt="Japan Airlines" loading="lazy"></li><li><img src="https://upload.wikimedia.org/wikipedia/commons/8/8d/All_Nippon_Airways_Logo.svg" alt="ANA" loading="lazy"></li><li><img src="images/hang/tg.svg" alt="Thai Airways" loading="lazy"></li><li><img src="images/hang/ak.svg" alt="AirAsia" loading="lazy"></li><li><img src="images/hang/af.svg" alt="Air France" loading="lazy"></li></ul>
+    </div>
+    <div class="yc-dd" data-t="tour" hidden>
+      <h2>Gợi ý điểm đến</h2>
+      <p>Chạm vào một điểm đến để điền nhanh vào form.</p>
+      <div class="yc-col"><button type="button" class="yc-tile big" data-den="Hà Nội - Hạ Long - Sa Pa"><i style="background-image:url(images/tour/halong.jpg)"></i><span>Hạ Long</span></button><button type="button" class="yc-tile " data-den="Đà Nẵng - Hội An"><i style="background-image:url(images/tour/hoian.jpg)"></i><span>Hội An</span></button><button type="button" class="yc-tile " data-den="Đà Nẵng - Hội An"><i style="background-image:url(images/tour/cauvang.jpg)"></i><span>Cầu Vàng, Đà Nẵng</span></button><button type="button" class="yc-tile tall" data-den="Hà Nội - Hạ Long - Sa Pa"><i style="background-image:url(images/tour/sapa.jpg)"></i><span>Sa Pa</span></button><button type="button" class="yc-tile " data-den="Hà Nội - Ninh Bình"><i style="background-image:url(images/tour/trangan.jpg)"></i><span>Tràng An, Ninh Bình</span></button><button type="button" class="yc-tile " data-den="Đà Lạt"><i style="background-image:url(https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Xuan_Huong_Lake_in_Da_Lat_%2828219543381%29.jpg/1280px-Xuan_Huong_Lake_in_Da_Lat_%2828219543381%29.jpg)"></i><span>Đà Lạt</span></button><button type="button" class="yc-tile wide" data-den="Phú Quốc"><i style="background-image:url(images/tour/phuquoc.jpg)"></i><span>Phú Quốc</span></button><button type="button" class="yc-tile " data-den="Nha Trang"><i style="background-image:url(https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/H%C3%B2n_N%E1%BB%99i%2C_Nha_Trang_Bay%2C_Vietnam.jpg/1280px-H%C3%B2n_N%E1%BB%99i%2C_Nha_Trang_Bay%2C_Vietnam.jpg)"></i><span>Nha Trang</span></button><button type="button" class="yc-tile " data-den="Phan Thiết - Mũi Né"><i style="background-image:url(https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Vietnam%2C_Mui_Ne_sand_dunes.jpg/1280px-Vietnam%2C_Mui_Ne_sand_dunes.jpg)"></i><span>Mũi Né</span></button><button type="button" class="yc-tile wide" data-den="Thái Lan"><i style="background-image:url(images/tour/bangkok.jpg)"></i><span>Bangkok</span></button><button type="button" class="yc-tile wide" data-den="Singapore - Malaysia"><i style="background-image:url(images/tour/singapore.jpg)"></i><span>Singapore</span></button><button type="button" class="yc-tile wide" data-den="Hàn Quốc"><i style="background-image:url(images/tour/seoul.jpg)"></i><span>Seoul</span></button></div>
+    </div>
+    <details class="yc-src"><summary>Nguồn ảnh và giấy phép</summary><p>Ảnh từ Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:%28VNM-Ho_Chi_Minh_City%29_Vietnam_Airlines_Boeing_787-10_VN-A873_%40_VVTS_2025-10-08.jpg" rel="noopener" target="_blank">Vietnam Airlines 787-10</a>: S5A-0043, CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:VietJet_Air_Airbus_A321neo_VN-A529_Denpasar_2025_%2801%29.jpg" rel="noopener" target="_blank">Vietjet A321neo</a>: Bahnfrend, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Bamboo_Airways_Boeing_787-9_Dreamliner_reg._VN-A829.jpg" rel="noopener" target="_blank">Bamboo Airways 787-9</a>: Mitchul Hope, CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:%28VNM-Ho_Chi_Minh_City%29_Vietravel_Airlines_Airbus_A321-211_VN-A289_%40_VVTS_2025-10-08.jpg" rel="noopener" target="_blank">Vietravel Airlines A321</a>: S5A-0043, CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Vietnam_Airlines_Boeing_787-9_%28VN-A871%29_at_Frankfurt_Airport.jpg" rel="noopener" target="_blank">Vietnam Airlines 787-9</a>: tjdarmstadt, CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Ha_Long_Bay%2C_Tower_karsts.jpg" rel="noopener" target="_blank">Hạ Long</a>: Vyacheslav Argenberg, CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An%2C_Ancient_Town%2C_2020-01_CN-05.jpg" rel="noopener" target="_blank">Hội An</a>: Steffen Schmitz, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Golden_Bridge_at_Ba_Na_Hills_20250718.jpg" rel="noopener" target="_blank">Cầu Vàng</a>: DvTor8303, CC0 · <a href="https://commons.wikimedia.org/wiki/File:Rice_terraces_in_Sa_Pa_02.jpg" rel="noopener" target="_blank">Sa Pa</a>: Christophe95, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex%2C_Ninh_Binh_Province%2C_Vietnam%2C_20240202_1456_5313.jpg" rel="noopener" target="_blank">Tràng An</a>: Jakub Hałun, CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Xuan_Huong_Lake_in_Da_Lat_%2828219543381%29.jpg" rel="noopener" target="_blank">Đà Lạt</a>: Le Anh Tuan, Public domain · <a href="https://commons.wikimedia.org/wiki/File:1_Phu_Quoc_beach_Saigon_Phu_Quoc_Resort_and_Spa.jpg" rel="noopener" target="_blank">Phú Quốc</a>: Elmschrat, CC0 · <a href="https://commons.wikimedia.org/wiki/File:H%C3%B2n_N%E1%BB%99i%2C_Nha_Trang_Bay%2C_Vietnam.jpg" rel="noopener" target="_blank">Nha Trang</a>: Minh Duc Ly, Public domain · <a href="https://commons.wikimedia.org/wiki/File:Vietnam%2C_Mui_Ne_sand_dunes.jpg" rel="noopener" target="_blank">Mũi Né</a>: Vyacheslav Argenberg, CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Temple_of_the_Emerald_Buddha.jpg" rel="noopener" target="_blank">Bangkok</a>: Nawit science, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Singapore_Marina_Bay_Dusk_2018-02-27.jpg" rel="noopener" target="_blank">Singapore</a>: Benh LIEU SONG, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gyeonghoeru_%28Royal_Banquet_Hall%29_at_Gyeongbokgung_Palace%2C_Seoul.jpg" rel="noopener" target="_blank">Seoul</a>: Frank Schulenburg, CC BY-SA 4.0. Logo hãng bay là nhãn hiệu của từng hãng, dùng để giới thiệu các hãng Dyego Travel hỗ trợ đặt vé.</p></details>
     <datalist id="sanbay"><option>TP. Hồ Chí Minh (SGN)</option><option>Hà Nội (HAN)</option><option>Đà Nẵng (DAD)</option><option>Nha Trang - Cam Ranh (CXR)</option><option>Phú Quốc (PQC)</option><option>Đà Lạt (DLI)</option><option>Quy Nhơn (UIH)</option><option>Huế (HUI)</option><option>Hải Phòng (HPH)</option><option>Vinh (VII)</option><option>Côn Đảo (VCS)</option><option>Buôn Ma Thuột (BMV)</option><option>Pleiku (PXU)</option><option>Tuy Hòa (TBB)</option><option>Cần Thơ (VCA)</option><option>Thanh Hóa (THD)</option><option>Đồng Hới (VDH)</option><option>Chu Lai (VCL)</option><option>Bangkok (BKK)</option><option>Singapore (SIN)</option><option>Seoul (ICN)</option><option>Tokyo (NRT)</option><option>Đài Bắc (TPE)</option></datalist>
     <datalist id="diemden"><option>Phan Thiết - Mũi Né</option><option>Đà Lạt</option><option>Nha Trang</option><option>Phú Quốc</option><option>Đà Nẵng - Hội An</option><option>Hà Nội - Hạ Long - Sa Pa</option><option>Quy Nhơn - Phú Yên</option><option>Côn Đảo</option><option>Miền Tây</option><option>Thái Lan</option><option>Singapore - Malaysia</option><option>Hàn Quốc</option><option>Nhật Bản</option><option>Trung Quốc</option></datalist>
   </div>
@@ -139,8 +156,8 @@
   <a href="#" class="f-call" data-link="tel" aria-label="Gọi điện"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></a>
 </div>
 
-<script src="site.js?v=20261227s"></script>
-<script src="yeucau.js?v=20261227s"></script>
-<script src="i18n.js?v=20261227s"></script>
+<script src="site.js?v=20261227r"></script>
+<script src="yeucau.js?v=20261227r"></script>
+<script src="i18n.js?v=20261227r"></script>
 </body>
 </html>
