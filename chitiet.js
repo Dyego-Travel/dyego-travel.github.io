@@ -88,7 +88,8 @@
     const end = el("div", "ct-end"); gal.after(end);
     const startGallery = groups => {
       const seen = new Set(), all = [], albums = [];
-      const add = (arr, id) => { if (!seen.has(id)) { seen.add(id); arr.push(id); all.push(id); } };
+      const key = id => id.startsWith("bk:") ? id.split(":")[1] : (id.match(/bstatic\.com\/.*\/(\d+)\.jpg/) || [])[1] || id;
+      const add = (arr, id) => { const k = key(id); if (!seen.has(k)) { seen.add(k); arr.push(id); all.push(id); } };
       const first = []; photos.forEach(id => add(first, id));
       let other = first;
       groups.forEach(([name, ...ids]) => {
