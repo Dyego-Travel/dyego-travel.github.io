@@ -45,7 +45,7 @@ const DP = (() => {
     let est = false;
     for (let k = 0; k < st.n; k++) {
       const t = addDays(t0, k), i = season(g, t), day = g.ngay && g.ngay[iso(t)];
-      if ((g.ngay && !day) || (g.den && iso(t) > g.den)) est = true;
+      if ((g.ngay && !day) || (g.tu && iso(t) < g.tu) || (g.den && iso(t) > g.den)) est = true;
       nights.push({ t, i, p: day || pick(g, prices[i], i, st.n) });
     }
     // Số đêm tối thiểu: lấy mức cao nhất của các đêm trong kỳ
