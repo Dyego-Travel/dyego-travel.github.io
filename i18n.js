@@ -224,7 +224,7 @@
     "Villa riêng tư bên vịnh Ninh Vân, Khánh Hòa.": "Private villas on Ninh Van Bay, Khanh Hoa.",
     "Villa hồ bơi riêng bên bãi biển hoang sơ Phú Yên.": "Private pool villas by an unspoilt beach in Phu Yen.",
     "Resort ven biển Quy Nhơn, yên tĩnh và riêng tư.": "A quiet, private seaside resort in Quy Nhon.",
-    "Giá từ 3/1/2027 tạm tính theo bảng giá tháng 12/2026, Dyego xác nhận lại qua Zalo.": "Prices from 3 Jan 2027 are estimated from the December 2026 price list. Dyego will confirm on Zalo.",
+    "Giá từ 1/2/2027 tạm tính theo bảng giá tháng 1/2027, dịp Tết có thể khác. Dyego xác nhận lại qua Zalo.": "Prices from 1 Feb 2027 are estimated from the January 2027 price list and may differ over Tet. Dyego will confirm on Zalo.",
     "Vé vui chơi": "Theme park tickets",
     "Vé vui chơi theo tỉnh": "Theme park tickets by area",
     "Vé các công viên NovaDreams ở Phan Thiết, Hồ Tràm và Đà Lạt, bán đúng giá công bố. Dyego Travel giữ vé qua Zalo.": "NovaDreams park tickets in Phan Thiet, Ho Tram and Da Lat at the official published price. Dyego Travel holds your tickets via Zalo.",
