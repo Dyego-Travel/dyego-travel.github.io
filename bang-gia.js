@@ -108,7 +108,7 @@
   const src = d.album || (d.anh ? MUC.album + d.id : "");
   if (d.anh) slides([pic(d.anh, 1920)]);
   if (!src) { $("bgGalH").hidden = true; $("bgKhongAnh").hidden = false; return; }
-  fetch("data/anh/" + src + ".json?v=20261231e").then(r => r.ok ? r.json() : []).catch(() => []).then(g => {
+  fetch("data/anh/" + src + ".json?v=20261231f").then(r => r.ok ? r.json() : []).catch(() => []).then(g => {
     g = (g || []).filter(a => a.length > 1);
     const all = [...new Set([d.anh, ...g.flatMap(a => a.slice(1))].filter(Boolean))];
     if (!all.length) { $("bgGalH").hidden = true; $("bgKhongAnh").hidden = false; return; }

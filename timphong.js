@@ -44,19 +44,22 @@
     location.href = page + ".html?q=" + encodeURIComponent(s.value.trim()) + DP.qs() + "#danh-sach";
   });
   DP.on(show);
-  Promise.all(["resort", "hotel", "villa"].map(k => fetch(k + ".js?v=20261231e").then(r => r.text()).then(t => (new Function(t + ";return DEALS;"))().map(d => ({ ...d, loai: k }))).catch(() => [])))
+  Promise.all(["resort", "hotel", "villa"].map(k => fetch(k + ".js?v=20261231f").then(r => r.text()).then(t => (new Function(t + ";return DEALS;"))().map(d => ({ ...d, loai: k }))).catch(() => [])))
     .then(l => { all = l.flat().filter(d => d && d.id); show(); featured(); });
-  // Những nơi đẹp nhất Dyego đang bán, bấm vào là mở trang riêng
+  // Resort nổi bật ở trang chủ, bấm vào là mở trang riêng
   const FEAT = [
-    ["anantara-mui-ne", "Villa hồ bơi riêng, spa và bãi biển yên tĩnh ở Hàm Tiến."],
-    ["the-anam-mui-ne", "Resort sát biển Mũi Né, giá đã gồm ăn sáng cho 2 người."],
-    ["ke-ga-bay-resort-spa", ""],
-    ["movenpick-resort-phan-thiet", ""],
     ["centara-mui-ne", ""],
-    ["alma-resort-cam-ranh", "Resort sát biển Bãi Dài, Cam Ranh, nhiều hồ bơi cho cả gia đình."],
-    ["lalya-ninh-van-bay", "Villa riêng tư bên vịnh Ninh Vân, Khánh Hòa."],
-    ["zannier-bai-san-ho", "Villa hồ bơi riêng bên bãi biển hoang sơ Phú Yên."],
-    ["avani-quy-nhon-resort", "Resort ven biển Quy Nhơn, yên tĩnh và riêng tư."]
+    ["radisson-blu-cam-ranh", "Phòng nhìn ra biển Cam Ranh, có biệt thự 1 và 2 phòng ngủ kèm hồ bơi."],
+    ["marriott-nha-trang", "Nằm trên đảo Hòn Tre, có phòng hướng vườn, hướng biển và villa 2 đến 4 phòng ngủ."],
+    ["wyndham-grand-phu-quoc", "Phòng hướng vườn, hồ bơi hoặc biển, có villa 2 và 3 phòng ngủ cho gia đình."],
+    ["melia-ho-tram", "Phòng hướng biển và villa hồ bơi riêng từ 1 đến 4 phòng ngủ ở Hồ Tràm."],
+    ["movenpick-resort-phan-thiet", ""],
+    ["novotel-phu-quoc", "Phòng hướng hồ bơi hoặc hướng biển, có bungalow riêng ở Phú Quốc."],
+    ["holiday-inn-ho-tram", "Phòng hướng rừng hoặc hướng biển, có suite gia đình giường tầng cho bé."],
+    ["movenpick-resort-cam-ranh", "Tất cả phòng hướng biển, có villa hồ bơi riêng từ 1 đến 3 phòng ngủ."],
+    ["the-anam-mui-ne", "Resort sát biển Mũi Né, giá đã gồm ăn sáng cho 2 người."],
+    ["anantara-mui-ne", "Villa hồ bơi riêng, spa và bãi biển yên tĩnh ở Hàm Tiến."],
+    ["ke-ga-bay-resort-spa", ""]
   ];
   const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
   function featured() {
