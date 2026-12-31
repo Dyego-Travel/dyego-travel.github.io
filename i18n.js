@@ -300,6 +300,53 @@
     "Phòng hướng hồ bơi hoặc hướng biển, có bungalow riêng ở Phú Quốc.": "Pool or ocean-view rooms and private bungalows in Phu Quoc.",
     "Phòng hướng rừng hoặc hướng biển, có suite gia đình giường tầng cho bé.": "Forest or ocean-view rooms, plus family suites with bunk beds.",
     "Tất cả phòng hướng biển, có villa hồ bơi riêng từ 1 đến 3 phòng ngủ.": "All rooms face the sea, plus private pool villas with 1 to 3 bedrooms.",
+    "Ngày này chưa có trong bảng giá, đây là giá tạm tính. Dyego xác nhận lại qua Zalo.": "This date is not in the rate sheet yet, so this is an estimate. Dyego will confirm on Zalo.",
+    "Hạng phòng này chưa có giá cho ngày bạn chọn. Dyego báo giá qua Zalo.": "This room type has no rate for your dates yet. Dyego will quote you on Zalo.",
+    "Resort chưa có giá sau 31/3/2027, giá đang tạm tính theo bảng hiện tại. Dyego xác nhận lại qua Zalo.": "The resort has no rates after 31/3/2027 yet, so this is an estimate from the current sheet. Dyego will confirm on Zalo.",
+    "Thời gian áp dụng": "Validity",
+    "Ăn sáng, thuế và phí phục vụ.": "Breakfast, taxes and service charge.",
+    "Tiệc gala bắt buộc": "Compulsory gala dinner",
+    "Tiệc gala": "Gala dinner",
+    "Bữa tối bắt buộc": "Compulsory dinner",
+    "Tiệc tối dịp lễ": "Holiday dinners",
+    "Bữa ăn": "Meals",
+    "Giá chưa gồm ăn sáng.": "Breakfast is not included.",
+    "Đêm có gala": "Gala nights",
+    "Lễ Tết 2027": "2027 holidays",
+    "Nhận phòng sớm": "Early check-in",
+    "Ở từ 2 đêm": "Stays of 2 nights or more",
+    "Miễn phí cho khách lưu trú": "Free for staying guests",
+    "Xe đưa đón miễn phí": "Free shuttle",
+    "Đêm 31/12/2026: 1.900.000đ/khách, trẻ từ 6 đến 11 tuổi 950.000đ. Đêm 8/2/2027: 1.680.000đ/khách, trẻ từ 6 đến 11 tuổi 840.000đ.": "Night of 31/12/2026: 1,900,000 VND per guest, children 6 to 11 950,000 VND. Night of 8/2/2027: 1,680,000 VND per guest, children 6 to 11 840,000 VND.",
+    "Trẻ 5 đến dưới 11 tuổi: phụ thu ăn sáng (mỗi bữa)": "Children 5 to under 11: breakfast surcharge (per meal)",
+    "Khách từ 11 tuổi: giường phụ (mỗi đêm)": "Guests 11 and over: extra bed (per night)",
+    "Ở tối thiểu 3 đêm. Từ 29/12/2026 đến 7/1/2027 ở tối thiểu 5 đêm.": "Minimum 3 nights. Minimum 5 nights from 29/12/2026 to 7/1/2027.",
+    "Giá các đêm 31/12/2026, 8/2/2027 và 12/2/2027 đã gồm tiệc gala cho 2 người lớn mỗi phòng.": "Rates for the nights of 31/12/2026, 8/2/2027 and 12/2/2027 include the gala dinner for 2 adults per room.",
+    "Phụ thu gala cho trẻ em và khách thêm": "Gala surcharge for children and extra guests",
+    "Trẻ dưới 5 tuổi được miễn phí. Trẻ 5 đến dưới 11 tuổi phụ thu ăn sáng. Khách từ 11 tuổi cần giường phụ.": "Children under 5 stay free. Children 5 to under 11 pay for breakfast. Guests 11 and over need an extra bed.",
+    "Ăn sáng tại nhà hàng Sen, xe chung đón tiễn từ sân bay Cam Ranh hoặc trung tâm Nha Trang, nước uống và trái cây chào đón, phòng gym, chèo kayak, dịch vụ quản gia.": "Breakfast at Sen restaurant, shared transfers from Cam Ranh airport or central Nha Trang, welcome drink and fruit, gym, kayaking and butler service.",
+    "Đêm 8/2/2027: 890.000đ/khách, trẻ em 450.000đ.": "Night of 8/2/2027: 890,000 VND per guest, children 450,000 VND.",
+    "900.000đ/khách, trẻ em 450.000đ vào đêm 8/2, 24/12 và 31/12/2027.": "900,000 VND per guest, children 450,000 VND, on the nights of 8/2, 24/12 and 31/12/2027.",
+    "Ăn sáng hằng ngày, phí phục vụ và thuế. Giá phòng cho 1 đến 2 khách, villa theo số khách tiêu chuẩn.": "Daily breakfast, service charge and taxes. Room rates are for 1 to 2 guests, villas for their standard number of guests.",
+    "Nước hoặc trái cây chào mừng, 2 chai nước suối mỗi ngày, wifi, trượt phao khô và đường trượt ở hồ bơi nước mặn, bắn cung, sân pickleball, hồ bơi vô cực, phòng gym, hồ bơi và khu vui chơi trẻ em theo giờ của resort.": "Welcome drink or fruit, 2 bottles of water a day, wifi, dry tube slide and saltwater pool slides, archery, pickleball court, infinity pool, gym, children's pool and play area during resort hours.",
+    "2 chuyến mỗi ngày, đặt trước 4 tiếng: ra bến tàu đi Hải đăng Kê Gà (chưa gồm vé cano và vé lên hải đăng) và đến Bikini Beach (chưa gồm vé vào cổng).": "2 trips a day, book 4 hours ahead: to the pier for Ke Ga Lighthouse (boat and lighthouse tickets not included) and to Bikini Beach (entrance not included).",
+    "Phụ thu 850.000đ/phòng/đêm, đã tính vào giá các ngày 1/1, 5/2 đến 10/2, 16/4, 30/4, 1/5, 1/9 đến 3/9, 24/11, 24/12 và 31/12. Dịp 2/9 resort áp dụng 1 và 2/9 hoặc 2 và 3/9 tùy lịch nghỉ, Dyego xác nhận khi đặt. Resort có thể áp dụng bữa tối bắt buộc vào một số dịp.": "Surcharge of 850,000 VND per room per night, already included in the rates for 1/1, 5/2 to 10/2, 16/4, 30/4, 1/5, 1/9 to 3/9, 24/11, 24/12 and 31/12. For the 2 September holiday the resort applies it on 1 and 2/9 or 2 and 3/9 depending on the official calendar, Dyego confirms when you book. The resort may require a compulsory dinner on some dates.",
+    "Tùy phòng trống. Trước 6:00 tính 100% giá phòng, 6:00 đến 10:00 tính 50%, 10:00 đến trước 14:00 tính 30%.": "Subject to availability. Before 6:00: 100% of the room rate, 6:00 to 10:00: 50%, 10:00 to before 14:00: 30%.",
+    "Tùy phòng trống. 12:00 đến 15:00 tính 30% giá phòng, 15:00 đến 18:00 tính 50%, sau 18:00 tính 100%.": "Subject to availability. 12:00 to 15:00: 30% of the room rate, 15:00 to 18:00: 50%, after 18:00: 100%.",
+    "1 trẻ dưới 6 tuổi ngủ chung giường với bố mẹ được miễn phí. Trẻ 6 đến 11 tuổi ngủ chung giường phụ thu ăn sáng 250.000đ/bữa. Giường phụ cho trẻ dưới 12 tuổi 450.000đ/đêm. Từ 12 tuổi tính như người lớn, cần giường phụ 550.000đ/đêm.": "One child under 6 sharing the parents' bed stays free. Children 6 to 11 sharing a bed pay 250,000 VND per breakfast. Extra bed for children under 12: 450,000 VND per night. Guests 12 and over count as adults and need an extra bed at 550,000 VND per night.",
+    "Dưới 10 phòng: hủy trước 15 ngày miễn phí, từ 14 đến 7 ngày tính 50%, trong vòng 7 ngày tính 100%. Từ 10 phòng: trước 45 ngày miễn phí, 44 đến 21 ngày tính 50%, 20 đến 14 ngày tính 75%, trong vòng 13 ngày tính 100%. Không đến hoặc trả phòng sớm tính đủ tiền. Đặt dịp lễ Tết không hủy, không đổi.": "Under 10 rooms: free cancellation up to 15 days before, 50% from 14 to 7 days, 100% within 7 days. 10 rooms or more: free up to 45 days before, 50% from 44 to 21 days, 75% from 20 to 14 days, 100% within 13 days. No-shows and early departures are charged in full. Holiday bookings cannot be cancelled or changed.",
+    "800.000đ/khách vào đêm 8/2, 9/2, 30/4, 1/5, 2/9, 3/9 và 4/9. 350.000đ/khách vào đêm 31/12/2027.": "800,000 VND per guest on the nights of 8/2, 9/2, 30/4, 1/5, 2/9, 3/9 and 4/9. 350,000 VND per guest on 31/12/2027.",
+    "Ăn sáng từ 6:30 đến 11:00, thuế và phí phục vụ.": "Breakfast from 6:30 to 11:00, taxes and service charge.",
+    "Miễn phụ thu trẻ dưới 12 tuổi ngủ chung giường theo tiêu chuẩn phòng.": "No surcharge for children under 12 sharing a bed within the room's standard occupancy.",
+    "Ở từ 2 đêm trở lên được giá thấp hơn, mỗi hạng phòng ghi giá 1 đêm trước, giá từ 2 đêm sau.": "Stays of 2 nights or more get a lower rate. Each room shows the 1-night rate first, then the rate from 2 nights.",
+    "Ăn sáng cho 2 khách và thuế VAT.": "Breakfast for 2 guests and VAT.",
+    "Lễ hội pháo hoa Đà Nẵng": "Da Nang fireworks festival",
+    "Phụ thu 350.000đ/phòng/đêm vào các đêm có pháo hoa, khách sạn sẽ báo ngày cụ thể.": "Surcharge of 350,000 VND per room per night on fireworks nights, the hotel will announce the dates.",
+    "Đêm 8/2/2027: 880.000đ/khách, trẻ em 440.000đ. Đêm 24/12 và 31/12/2027: 380.000đ/khách, trẻ em 190.000đ.": "Night of 8/2/2027: 880,000 VND per guest, children 440,000 VND. Nights of 24/12 and 31/12/2027: 380,000 VND per guest, children 190,000 VND.",
+    "600.000đ/khách vào đêm mùng 3, mùng 4 Tết, 1/5 và 1/9. 800.000đ/khách vào đêm 31/12/2027. Trẻ từ 6 đến 11 tuổi tính 50%.": "600,000 VND per guest on the third and fourth nights of Lunar New Year, 1/5 and 1/9. 800,000 VND per guest on 31/12/2027. Children 6 to 11 pay 50%.",
+    "Đêm 31/12: trẻ 5 đến dưới 11 tuổi 1.150.000đ, khách từ 11 tuổi 2.300.000đ. Đêm 8/2: 700.000đ và 1.400.000đ. Đêm 12/2: 295.000đ và 590.000đ.": "Night of 31/12: children 5 to under 11 1,150,000 VND, guests 11 and over 2,300,000 VND. Night of 8/2: 700,000 and 1,400,000 VND. Night of 12/2: 295,000 and 590,000 VND.",
+    "Ăn sáng cho 2 người mỗi phòng ngủ, trà và cà phê trong phòng, wifi, phòng gym, câu lạc bộ trẻ em, hồ bơi, thuế và phí phục vụ.": "Breakfast for 2 people per bedroom, in-room tea and coffee, wifi, gym, kids club, swimming pool, taxes and service charge.",
+    "Liên hệ báo giá": "Contact for a quote",
     "Lưu trú tối thiểu": "Minimum stay",
     "Ở tối thiểu 2 đêm vào các dịp 1–4/1, 5–14/2, 30/4–2/5, 1–3/9 và 23–31/12/2027.": "A minimum stay of 2 nights on 1–4 Jan, 5–14 Feb, 30 Apr–2 May, 1–3 Sep and 23–31 Dec 2027.",
     "Tiệc tối bắt buộc": "Compulsory dinners",
@@ -518,13 +565,32 @@
     "Phòng Karaoke": "Karaoke room", "Khu vực chung": "Public areas", "Sân pickleball": "Pickleball court", "Hành lang phòng": "Corridor"
   };
   if (window.EN_THEM) Object.assign(EN, window.EN_THEM);
+  // Nhãn mùa giá và phụ thu: dịch theo cụm từ
+  const CUM = [
+    ["Đêm có tiệc gala, giá đã gồm gala", "Gala dinner night, gala included"], ["Đêm có tiệc BBQ, giá đã gồm BBQ", "BBQ night, BBQ included"], ["Đêm giao thừa, giá đã gồm gala", "New Year's Eve, gala included"], ["Đêm giao thừa, giá đã gồm BBQ", "New Year's Eve, BBQ included"], ["Đêm giao thừa, gồm buffet tối", "New Year's Eve, dinner buffet included"], ["Đêm giao thừa", "New Year's Eve"],
+    ["Tết Nguyên đán, tặng 1 bữa trưa hoặc tối", "Lunar New Year, one lunch or dinner included"], ["Tết Dương lịch và cuối Tết Nguyên đán", "New Year and end of Lunar New Year"], ["Cận Tết và cuối Tết Nguyên đán", "Days around Lunar New Year"], ["Cuối Tết Nguyên đán", "End of Lunar New Year"], ["Cuối Tết Dương lịch", "End of New Year"], ["Tết Nguyên đán", "Lunar New Year"], ["Tết Dương lịch", "New Year"],
+    ["Mùa cao điểm và lễ Tết", "High season and holidays"], ["mùa cao điểm và lễ Tết", "high season and holidays"], ["mùa cao điểm và Tết", "high season and Lunar New Year"], ["Tính như cuối tuần mùa cao điểm", "Charged as high season weekend"], ["Lễ rơi vào thứ 7 mùa cao điểm", "Holiday on a high season Saturday"], ["Lễ, tính như cuối tuần", "Holidays charged as weekend"], ["Mùng 3 Tết", "Third day of Lunar New Year"], ["mùng 3 Tết", "third day of Lunar New Year"], ["mùng 7 Tết", "seventh day of Lunar New Year"],
+    ["Cận lễ Tết", "Days around holidays"], ["Cận lễ", "Days around holidays"], ["Cận Tết", "Days before Lunar New Year"], ["Cuối lễ", "End of holiday"], ["Lễ 30/4 và 2/9", "30 April and 2 September holidays"], ["Lễ Tết", "Holidays"], ["Lễ 30/4", "30 April holiday"], ["Lễ 1/5", "1 May holiday"], ["trúng cuối tuần", "on a weekend"], ["Lễ", "Holidays"], ["dịp lễ Tết", "holidays"], ["dịp lễ", "holidays"], ["ngày lễ", "holidays"], ["dịp Tết", "Lunar New Year"], ["Tết", "Lunar New Year"],
+    ["Ưu đãi mùa đông", "Winter offer"], ["Ưu đãi đầu xuân (đến 31/3/2027)", "Early spring offer (until 31/3/2027)"], ["Ưu đãi đầu xuân", "Early spring offer"], ["Mùa cao điểm", "High season"], ["Mùa thấp điểm", "Low season"], ["Mùa thường", "Regular season"], ["Mùa đông", "Winter season"], ["Mùa hè", "Summer season"], ["mùa cao điểm", "high season"], ["mùa thấp điểm", "low season"], ["Cao điểm", "High season"], ["Ngày thường", "Regular days"], ["ngày thường", "regular days"], ["Đầu năm", "Start of the year"], ["Đầu tháng 12", "Early December"], ["đến hết", "đến"], ["(đã gồm gala)", "(gala included)"],
+    ["Chủ nhật đến thứ 5", "Sunday to Thursday"], ["Chủ nhật đến thứ 6", "Sunday to Friday"], ["Chủ Nhật đến thứ 5", "Sunday to Thursday"], ["thứ 6 và thứ 7", "Friday and Saturday"], ["thứ 6", "Friday"], ["thứ 7", "Saturday"], ["cuối tuần", "weekend"],
+    ["(kèm ăn sáng và giường phụ)", "(with breakfast and extra bed)"], ["(kèm ăn sáng)", "(with breakfast)"], ["(kèm giường phụ)", "(with extra bed)"], ["(kèm giường sofa)", "(with sofa bed)"], ["(chỉ kê ở villa)", "(villas only)"], ["(không kê ở phòng Superior)", "(not available in Superior rooms)"], ["(từ hạng Executive Deluxe trở lên)", "(from Executive Deluxe up)"], ["Giường phụ", "Extra bed"], ["Nệm phụ", "Extra mattress"], ["không kê giường phụ", "no extra bed"], ["kê giường phụ", "with extra bed"], ["dùng giường có sẵn", "using existing beds"], ["ngủ chung giường", "sharing a bed"], ["Ăn sáng for", "Breakfast for"], ["ở khu Building", "in the Building wing"], ["ở Bungalow", "in Bungalows"], ["ở phòng Premium", "in Premium rooms"], ["ở phòng khách sạn", "in hotel rooms"], ["ở hạng Suite", "in Suites"], ["ở Executive Suite và Presidential Suite", "in Executive and Presidential Suites"],
+    ["Khách thứ ba", "Third guest"], ["Trẻ thứ hai", "Second child"], ["Khách thêm", "Extra guest"]
+  ];
+  const THANG = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const cum = s => {
+    s = s.replace(/^Đêm (\d+\/\d+)/, "Night of $1").replace(/(?:tháng|Tháng) (\d+(?:, \d+)+)/g, (x, l) => l.split(", ").map(k => THANG[k]).join(", "));
+    s = s.replace(/^(?:khách|Khách) từ (\d+) tuổi/i, "Guests $1 and over").replace(/^trẻ (?:từ )?(\d+) đến dưới (\d+) tuổi/i, "Children $1 to under $2").replace(/^trẻ (?:từ )?(\d+) đến (\d+) tuổi/i, "Children $1 to $2")
+      .replace(/cho khách từ (\d+) tuổi/, "for guests $1 and over").replace(/trẻ (?:từ )?(\d+) đến dưới (\d+) tuổi/, "children $1 to under $2").replace(/trẻ (?:từ )?(\d+) đến (\d+) tuổi/, "children $1 to $2").replace(/trẻ dưới (\d+) tuổi/, "children under $1").replace(/dưới (\d+) tuổi/, "under $1").replace("cho children", "for children");
+    CUM.forEach(([a, b]) => { s = s.split(a).join(b); });
+    return s.replace(/(?:tháng|Tháng) (\d+)/g, (x, k) => THANG[k] || x).replace(/ từ /g, " from ").replace(/ đến /g, " to ").replace(/ và /g, " and ").replace(/(\d),(?=\d)/g, "$1, ");
+  };
   const RULES = [
     [/^(\d+) cabin$/, "$1 cabins"], [/^Tối đa (\d+) khách$/, "Up to $1 guests"], [/^(\d+) du thuyền$/, "$1 cruises"],
     [/^(\d+) ảnh$/, "$1 photos"],
     [/^(\d) sao · (.+)$/, "$1-star · $2"], [/^(\d) sao$/, "$1-star"],
     [/^Giá tham khảo từ (.+)\/đêm$/, "Reference price from $1/night"],
     [/^Từ (.+)\/đêm$/, "From $1/night"], [/^Giá tham khảo từ$/, "Reference price from"], [/^Từ (.+)$/, "From $1"],
-    [/^Tham khảo từ$/, "Reference from"],
+    [/^Tham khảo từ$/, "Reference from"], [/^Tham khảo từ (.+)$/, "Reference from $1"],
     [/^← Tất cả (.+)$/, "← All $1s"],
     [/^Còn (\d+) ngày$/, "$1 days left"], [/^Áp dụng đến (.+)$/, "Valid until $1"],
     [/^Xem ảnh (\d+)$/, "View photo $1"],
@@ -552,7 +618,8 @@
     [/^Nhận phòng (\S+) (\S+) · trả phòng (\S+) (\S+) · (\d+) đêm$/, null, null, m => { const w = x => ({ CN: "Sun", T2: "Mon", T3: "Tue", T4: "Wed", T5: "Thu", T6: "Fri", T7: "Sat" })[x] || x; return "Check-in " + w(m[1]) + " " + m[2] + " · check-out " + w(m[3]) + " " + m[4] + " · " + m[5] + " night(s)"; }],
     [/^(Đã chọn|Chưa chọn phòng) · (.+)$/, null, null, m => (m[1] === "Đã chọn" ? "Selected" : "No room selected") + " · " + m[2].replace(/^Nhận phòng (\S+), (\d+) đêm, /, "Check-in $1, $2 night(s), ").replace(/(\d+) người lớn/, "$1 adult(s)").replace(/(\d+) trẻ em/, "$1 child(ren)").replace(/(\d+) phòng$/, "$1 room(s)")],
     [/^(.+) · từ (.+)\/đêm$/, "$1 · from $2/night"], [/^Nguyên căn (\d+) phòng ngủ$/, "Whole villa, $1 bedrooms"],
-    [/^(\d+) phòng ngủ(?:, (\d+) phòng tắm)?, (\d+) giường, view (nội khu, sân vườn|hồ bơi|nội khu)\. Tiêu chuẩn (\d+) người lớn và (\d+) trẻ em\.$/, null, null, (m) => `${m[1]} bedrooms${m[2] ? ", " + m[2] + " bathrooms" : ""}, ${m[3]} beds, ${({"nội khu, sân vườn": "internal and garden view", "hồ bơi": "pool view", "nội khu": "internal view"})[m[4]]}. For ${m[5]} adults and ${m[6]} children.`], [/^(.+): (.+)\/người\/đêm$/, null, "$2/person/night"], [/^(.+): miễn phí$/, null, "free"], [/^Giường phụ cho khách từ 12 tuổi \(kèm ăn sáng\): (.+)\/người\/đêm$/, "Extra bed, guests 12 and over (with breakfast): $1/person/night"], [/^Giường phụ cho trẻ 6 đến dưới 12 tuổi \(kèm ăn sáng\): (.+)\/người\/đêm$/, "Extra bed, children 6 to under 12 (with breakfast): $1/person/night"], [/^(.+) \| Dyego Travel$/, null]
+    [/^(\d+) phòng ngủ(?:, (\d+) phòng tắm)?, (\d+) giường, view (nội khu, sân vườn|hồ bơi|nội khu)\. Tiêu chuẩn (\d+) người lớn và (\d+) trẻ em\.$/, null, null, (m) => `${m[1]} bedrooms${m[2] ? ", " + m[2] + " bathrooms" : ""}, ${m[3]} beds, ${({"nội khu, sân vườn": "internal and garden view", "hồ bơi": "pool view", "nội khu": "internal view"})[m[4]]}. For ${m[5]} adults and ${m[6]} children.`], [/^(.+): (.+)\/người\/đêm$/, null, null, m => (EN[m[1]] || cum(m[1])) + ": " + m[2] + "/person/night"], [/^Bảng giá áp dụng đến (.+)\.$/, "Rates valid until $1."], [/^Bảng giá từ (.+) đến (.+)\.$/, "Rates valid from $1 to $2."], [/^(.+): miễn phí$/, null, "free"], [/^Giường phụ cho khách từ 12 tuổi \(kèm ăn sáng\): (.+)\/người\/đêm$/, "Extra bed, guests 12 and over (with breakfast): $1/person/night"], [/^Giường phụ cho trẻ 6 đến dưới 12 tuổi \(kèm ăn sáng\): (.+)\/người\/đêm$/, "Extra bed, children 6 to under 12 (with breakfast): $1/person/night"], [/^(.+) \| Dyego Travel$/, null],
+    [/^(Ưu đãi|Ngày thường|Mùa|Cao điểm|Lễ|Tết|Cận|Cuối (?:lễ|Tết)|Đêm (?:giao thừa|có tiệc|\d+\/)|Đầu (?:năm|tháng)|Tháng \d|Mùng|Tính như|Giường phụ|Nệm phụ|Khách (?:từ|thêm|thứ)|Trẻ (?:từ|thứ)|Ăn sáng cho)[^.:]{0,130}$/, null, null, m => cum(m[0])]
   ];
   const tr = s => {
     const k = s.trim(); if (!k) return s;

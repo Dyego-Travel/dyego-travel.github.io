@@ -69,7 +69,7 @@ function card(d) {
   if (d.ghiChu) b.append(el("p", "note", d.ghiChu));
   else if (d.moTa) b.append(el("p", "note mota", d.moTa));
   const gm = typeof GM !== "undefined" && GM[LOAI + "/" + d.id];
-  const sy = gm && typeof DP !== "undefined" && DP.st.d ? gm.phong.map(r => DP.stay(gm, r[1])).sort((x, y) => x.total - y.total)[0] : null;
+  const sy = gm && typeof DP !== "undefined" && DP.st.d ? gm.phong.map(r => DP.stay(gm, r[1])).filter(x => x && !x.ask).sort((x, y) => x.total - y.total)[0] : null;
   const pr = el("div", d.off ? "price" : "price from");
   if (sy) {
     pr.append(el("small", "", DP.st.n > 1 || DP.st.r > 1 ? "Tạm tính " + DP.st.n + " đêm × " + DP.st.r + " phòng" : "Giá đêm " + DP.dm(sy.nights[0].t)));
@@ -80,7 +80,7 @@ function card(d) {
   } else {
   if (d.off) pr.append(el("s", "", vnd(d.giaGoc)));
   if (d.giaUuDai) { if (!d.off) pr.append(el("small", "", d.thamKhao ? "Giá tham khảo từ" : "Từ")); pr.append(el("b", "", vnd(d.giaUuDai))); pr.append(el("small", "", d.donVi || "")); }
-  else pr.append(el("span", "ask", "Liên hệ để nhận giá tốt nhất"));
+  else pr.append(el("span", "ask", "Liên hệ báo giá"));
   b.append(pr);
   if (typeof DP !== "undefined" && DP.st.d && d.giaUuDai) b.append(el("p", "dp-note", "Giá đúng ngày bạn chọn: nhắn Zalo để Dyego báo"));
   }

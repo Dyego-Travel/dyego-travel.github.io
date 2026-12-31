@@ -7,7 +7,7 @@
   const SANG_RESORT = ["lcv-mui-ne", "de-tuva-mui-ne", "vinpearl-melia-cam-ranh", "terracotta-da-lat", "worldhotels-long-beach-phu-quoc", "sai-gon-ninh-chu-hotel-resort", "shilla-monogram-da-nang", "seaside-quy-nhon", "casa-quy-nhon", "maia-quy-nhon", "marriott-nha-trang", "legacy-mekong-can-tho"];
   const loai = SANG_HOTEL.includes(q.get("p")) ? "hotel" : SANG_RESORT.includes(q.get("p")) ? "resort" : ["resort", "hotel", "villa"].includes(q.get("l")) ? q.get("l") : "resort";
   // Đường dẫn cũ của nơi đã gộp vào mục khác
-  const GOP = { "azerai-ke-ga-bay": "ke-ga-bay-resort-spa", "premier-vung-tau": "premier-pearl-hotel-vung-tau", "terracotta-da-lat": "terracotta-resort-da-lat", "emerald-bay-hotel-nha-trang": "emerald-bay-nha-trang", "fusion-vung-tau": "fusion-suites-vung-tau", "malibu-vung-tau": "the-malibu-hotel-vung-tau" };
+  const GOP = { "cesar-mui-ne": "3b-maison", "hon-rom-1": "hon-rom-central-beach-resort", "azerai-ke-ga-bay": "ke-ga-bay-resort-spa", "premier-vung-tau": "premier-pearl-hotel-vung-tau", "terracotta-da-lat": "terracotta-resort-da-lat", "emerald-bay-hotel-nha-trang": "emerald-bay-nha-trang", "fusion-vung-tau": "fusion-suites-vung-tau", "malibu-vung-tau": "the-malibu-hotel-vung-tau" };
   const slug = GOP[q.get("p")] || q.get("p") || "";
   const TEN = { resort: "Resort", hotel: "Hotel", villa: "Villa" };
   const $ = id => document.getElementById(id);
@@ -22,7 +22,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261231f"), load("data/" + loai + "-ct.js?v=20261231f")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261231g"), load("data/" + loai + "-ct.js?v=20261231g")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -61,7 +61,10 @@
         const sy = has && gm && o.mua ? DP.stay(gm, o.mua) : null;
         o.sum.hidden = !sy; o.sum.replaceChildren();
         if (o.ul) o.ul.querySelectorAll("li").forEach((li, i) => li.classList.toggle("now", !!sy && sy.nights.some(n => n.i === i)));
-        if (sy) {
+        if (sy && sy.ask) {
+          o.sum.append(el("small", "dp-est", "Hạng phòng này chưa có giá cho ngày bạn chọn. Dyego báo giá qua Zalo."));
+          o.total = 0;
+        } else if (sy) {
           o.sum.append(el("span", "", "Tạm tính " + DP.st.n + " đêm × " + DP.st.r + " phòng"), el("b", "", vnd(sy.total)));
           // Giá từng đêm
           const ul = el("ul", "dp-nights");
@@ -98,7 +101,7 @@
         if (x.mota && x.mota[name]) rn.append(el("small", "rd", x.mota[name]));
         // Giá theo mùa (khi có bảng giá đối tác theo mùa)
         let ul = null;
-        if (mua && x.mua) { ul = el("ul", "ct-mua"); mua.forEach((v, i) => { const li = el("li"); li.append(el("span", "", x.mua[i]), el("b", "", [].concat(v).map(vnd).join(" · "))); ul.append(li); }); }
+        if (mua && x.mua) { ul = el("ul", "ct-mua"); mua.forEach((v, i) => { const li = el("li"); li.append(el("span", "", x.mua[i]), el("b", "", v ? [].concat(v).map(vnd).join(" · ") : "Liên hệ")); ul.append(li); }); }
         r.append(rn);
         const p = el("span", "rp");
         if (price) { p.append(el("small", "", d.thamKhao ? "Tham khảo từ " : "Từ ")); p.append(el("b", "", vnd(price))); p.append(el("small", "", d.donVi || "/đêm")); }
@@ -192,7 +195,7 @@
       render(all);
     };
     // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
-    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261231f")
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261231g")
       .then(r => r.ok ? r.json() : [])
       .then(g => startGallery(Array.isArray(g) ? g : []))
       .catch(() => startGallery([]));

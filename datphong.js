@@ -45,13 +45,13 @@ const DP = (() => {
     let est = false;
     for (let k = 0; k < st.n; k++) {
       const t = addDays(t0, k), i = season(g, t), day = g.ngay && g.ngay[iso(t)];
-      if ((g.ngay && !day) || (g.tu && iso(t) < g.tu) || (g.den && iso(t) > g.den)) est = true;
+      if ((g.ngay && !day) || (g.tu && iso(t) < g.tu) || (g.den && iso(t) > g.den) || (g.tam || []).some(([a, b]) => iso(t) >= a && iso(t) <= b)) est = true;
       nights.push({ t, i, p: day || pick(g, prices[i], i, st.n) });
     }
     // Số đêm tối thiểu: lấy mức cao nhất của các đêm trong kỳ
     let need = 0;
     if (g.minDem) nights.forEach(x => { const d = iso(x.t); let m = g.minDem.mac || 0; if ((g.minDem.w || []).includes(x.t.getDay())) m = Math.max(m, g.minDem.wn || 2); (g.minDem.ky || []).forEach(([a, b, n]) => { if (d >= a && d <= b) m = Math.max(m, n); }); need = Math.max(need, m); });
-    return { nights, est, need: need > st.n ? need : 0, total: nights.reduce((s, x) => s + x.p, 0) * st.r };
+    return { nights, est, ask: nights.some(x => !x.p), need: need > st.n ? need : 0, total: nights.reduce((s, x) => s + x.p, 0) * st.r };
   };
 
   // Thanh tìm kiếm
