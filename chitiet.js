@@ -22,7 +22,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261231k"), load("data/" + loai + "-ct.js?v=20261231k")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261231l"), load("data/" + loai + "-ct.js?v=20261231l")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -119,6 +119,22 @@
       const p = el("span", "rp"); p.append(el("b", "ask", "Liên hệ")); r.append(p); box.append(r);
     }
     paint();
+    // Giá tham khảo, cho nơi chưa có bảng giá của những ngày này
+    const gw = typeof GW !== "undefined" ? GW[loai + "/" + slug] : null;
+    if (gw) {
+      const w = $("ctWeb"); w.hidden = false;
+      w.append(el("h3", "ct-h3", "Giá tham khảo theo ngày"));
+      const sc = el("div", "ct-web-s"), t = el("table"), h = el("tr"); h.append(el("th", "", "Hạng phòng"));
+      gw.ng.forEach(n => h.append(el("th", "", n))); const th = el("thead"); th.append(h); t.append(th);
+      const tb = el("tbody");
+      gw.r.forEach(([name, bua, ...ps]) => {
+        const tr = el("tr"), n = el("th", "", name); if (bua) n.append(el("small", "", bua)); tr.append(n);
+        ps.forEach(p => tr.append(el("td", p ? "" : "no", p ? vnd(p) : "Không thấy giá"))); tb.append(tr);
+      });
+      t.append(tb); sc.append(t); w.append(sc);
+      w.append(el("p", "ct-note", "Giá 1 phòng 1 đêm cho 2 người lớn, đã gồm thuế phí, cập nhật ngày " + gw.xem + "."));
+      w.append(el("p", "ct-note", gw.ghi || "Giá có thể đổi, Dyego báo lại giá chính xác qua Zalo."));
+    }
     // Tiện ích, dịch vụ khách được dùng và lưu ý của nơi lưu trú
     if (x.ti) {
       const w = $("ctTi"); w.hidden = false;
@@ -195,7 +211,7 @@
       render(all);
     };
     // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
-    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261231k")
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261231l")
       .then(r => r.ok ? r.json() : [])
       .then(g => startGallery(Array.isArray(g) ? g : []))
       .catch(() => startGallery([]));
