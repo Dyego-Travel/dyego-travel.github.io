@@ -220,6 +220,7 @@
     "1 trẻ dưới 12 tuổi ngủ chung giường với bố mẹ. Cũi cho bé dưới 2 tuổi miễn phí, tùy tình trạng. Từ 12 tuổi cần giường phụ.": "1 child under 12 can share the parents' bed. Cots for babies under 2 are free, subject to availability. Guests 12 and over need an extra bed.",
     "Tùy tình trạng phòng. Nhận phòng trước 14:00 hoặc trả phòng đến 18:00 tính 50% giá phòng, trả phòng sau 18:00 tính 100%.": "Subject to availability. Check-in before 14:00 or check-out until 18:00 costs 50% of the room price, check-out after 18:00 costs 100%.",
     "Miễn phí trước ngày đến 7 ngày. Trong vòng 6 ngày, không đến, trả phòng sớm hoặc giảm số đêm tính 100%.": "Free up to 7 days before arrival. Within 6 days, no-shows, early departures or fewer nights cost 100%.",
+    "Du thuyền": "Cruises", "Ngủ đêm trên vịnh Hạ Long, ăn tối trên sông Sài Gòn, thưởng trà sông Hương.": "Overnight on Ha Long Bay, dinner on the Saigon River, tea on the Perfume River.",
     "Lưu trú tối thiểu": "Minimum stay",
     "Ở tối thiểu 2 đêm vào các dịp 1–4/1, 5–14/2, 30/4–2/5, 1–3/9 và 23–31/12/2027.": "A minimum stay of 2 nights on 1–4 Jan, 5–14 Feb, 30 Apr–2 May, 1–3 Sep and 23–31 Dec 2027.",
     "Tiệc tối bắt buộc": "Compulsory dinners",
@@ -437,7 +438,9 @@
     "Hình Lễ Tân": "Reception", "Bãi biển": "Beach", "Khu vui chơi trẻ em": "Kids' play area", "Trà Chiều": "Afternoon tea",
     "Phòng Karaoke": "Karaoke room", "Khu vực chung": "Public areas", "Sân pickleball": "Pickleball court", "Hành lang phòng": "Corridor"
   };
+  if (window.EN_THEM) Object.assign(EN, window.EN_THEM);
   const RULES = [
+    [/^(\d+) cabin$/, "$1 cabins"], [/^Tối đa (\d+) khách$/, "Up to $1 guests"], [/^(\d+) du thuyền$/, "$1 cruises"],
     [/^(\d+) ảnh$/, "$1 photos"],
     [/^(\d) sao · (.+)$/, "$1-star · $2"], [/^(\d) sao$/, "$1-star"],
     [/^Giá tham khảo từ (.+)\/đêm$/, "Reference price from $1/night"],

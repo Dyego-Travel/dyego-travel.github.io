@@ -2,7 +2,9 @@
    Dữ liệu: danh sách ở resort.js / hotel.js / villa.js, hạng phòng và ảnh ở data/<loại>-ct.js */
 (() => {
   const q = new URLSearchParams(location.search);
-  const loai = ["resort", "hotel", "villa"].includes(q.get("l")) ? q.get("l") : "resort";
+  // Nơi đã chuyển từ mục Resort sang mục Hotel: đường dẫn cũ vẫn mở đúng trang
+  const SANG_HOTEL = ["mandala-cham-bay-mui-ne", "star-city-bayfront-nha-trang", "citadines-bayfront-nha-trang", "mandala-tuy-hoa", "sandals-everyday-phu-yen", "malibu-vung-tau", "the-malibu-hotel-vung-tau", "vipol-mui-ne"];
+  const loai = SANG_HOTEL.includes(q.get("p")) ? "hotel" : ["resort", "hotel", "villa"].includes(q.get("l")) ? q.get("l") : "resort";
   // Đường dẫn cũ của nơi đã gộp vào mục khác
   const GOP = { "azerai-ke-ga-bay": "ke-ga-bay-resort-spa", "premier-vung-tau": "premier-pearl-hotel-vung-tau" };
   const slug = GOP[q.get("p")] || q.get("p") || "";
@@ -19,7 +21,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261231b"), load("data/" + loai + "-ct.js?v=20261231b")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261231c"), load("data/" + loai + "-ct.js?v=20261231c")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -189,7 +191,7 @@
       render(all);
     };
     // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
-    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261231b")
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261231c")
       .then(r => r.ok ? r.json() : [])
       .then(g => startGallery(Array.isArray(g) ? g : []))
       .catch(() => startGallery([]));
