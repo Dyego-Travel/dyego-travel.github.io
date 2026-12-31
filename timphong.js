@@ -44,7 +44,7 @@
     location.href = page + ".html?q=" + encodeURIComponent(s.value.trim()) + DP.qs() + "#danh-sach";
   });
   DP.on(show);
-  Promise.all(["resort", "hotel", "villa"].map(k => fetch(k + ".js?v=20261231l").then(r => r.text()).then(t => (new Function(t + ";return DEALS;"))().map(d => ({ ...d, loai: k }))).catch(() => [])))
+  Promise.all(["resort", "hotel", "villa"].map(k => fetch(k + ".js?v=20261231m").then(r => r.text()).then(t => (new Function(t + ";return DEALS;"))().map(d => ({ ...d, loai: k }))).catch(() => [])))
     .then(l => { all = l.flat().filter(d => d && d.id); show(); featured(); });
   // Resort nổi bật ở trang chủ, bấm vào là mở trang riêng
   const FEAT = [

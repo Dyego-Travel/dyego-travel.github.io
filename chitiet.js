@@ -22,7 +22,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261231l"), load("data/" + loai + "-ct.js?v=20261231l")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261231m"), load("data/" + loai + "-ct.js?v=20261231m")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -211,7 +211,7 @@
       render(all);
     };
     // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
-    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261231l")
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261231m")
       .then(r => r.ok ? r.json() : [])
       .then(g => startGallery(Array.isArray(g) ? g : []))
       .catch(() => startGallery([]));
