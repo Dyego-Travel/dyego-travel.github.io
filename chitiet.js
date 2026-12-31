@@ -7,7 +7,7 @@
   const SANG_RESORT = ["lcv-mui-ne", "de-tuva-mui-ne", "vinpearl-melia-cam-ranh", "terracotta-da-lat", "worldhotels-long-beach-phu-quoc", "sai-gon-ninh-chu-hotel-resort", "shilla-monogram-da-nang", "seaside-quy-nhon", "casa-quy-nhon", "maia-quy-nhon", "marriott-nha-trang", "legacy-mekong-can-tho"];
   const loai = SANG_HOTEL.includes(q.get("p")) ? "hotel" : SANG_RESORT.includes(q.get("p")) ? "resort" : ["resort", "hotel", "villa"].includes(q.get("l")) ? q.get("l") : "resort";
   // Đường dẫn cũ của nơi đã gộp vào mục khác
-  const GOP = { "azerai-ke-ga-bay": "ke-ga-bay-resort-spa", "premier-vung-tau": "premier-pearl-hotel-vung-tau" };
+  const GOP = { "azerai-ke-ga-bay": "ke-ga-bay-resort-spa", "premier-vung-tau": "premier-pearl-hotel-vung-tau", "terracotta-da-lat": "terracotta-resort-da-lat", "emerald-bay-hotel-nha-trang": "emerald-bay-nha-trang", "fusion-vung-tau": "fusion-suites-vung-tau", "malibu-vung-tau": "the-malibu-hotel-vung-tau" };
   const slug = GOP[q.get("p")] || q.get("p") || "";
   const TEN = { resort: "Resort", hotel: "Hotel", villa: "Villa" };
   const $ = id => document.getElementById(id);
@@ -22,7 +22,7 @@
   $("ctBack").href = loai + ".html";
   $("ctBack").textContent = "← Tất cả " + TEN[loai];
 
-  Promise.all([load(loai + ".js?v=20261231d"), load("data/" + loai + "-ct.js?v=20261231d")]).then(() => {
+  Promise.all([load(loai + ".js?v=20261231e"), load("data/" + loai + "-ct.js?v=20261231e")]).then(() => {
     const list = typeof DEALS === "undefined" ? [] : DEALS;
     const ct = typeof CT === "undefined" ? {} : CT;
     const d = list.find(x => x.id === slug);
@@ -192,7 +192,7 @@
       render(all);
     };
     // Toàn bộ album ảnh của nơi này (đã lược ảnh trùng)
-    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261231d")
+    fetch("data/anh/" + loai + "-" + encodeURIComponent(slug) + ".json?v=20261231e")
       .then(r => r.ok ? r.json() : [])
       .then(g => startGallery(Array.isArray(g) ? g : []))
       .catch(() => startGallery([]));
