@@ -50,7 +50,7 @@ const DP = (() => {
     }
     // Số đêm tối thiểu: lấy mức cao nhất của các đêm trong kỳ
     let need = 0;
-    if (g.minDem) nights.forEach(x => { const d = iso(x.t); let m = g.minDem.mac || 0; (g.minDem.ky || []).forEach(([a, b, n]) => { if (d >= a && d <= b) m = Math.max(m, n); }); need = Math.max(need, m); });
+    if (g.minDem) nights.forEach(x => { const d = iso(x.t); let m = g.minDem.mac || 0; if ((g.minDem.w || []).includes(x.t.getDay())) m = Math.max(m, g.minDem.wn || 2); (g.minDem.ky || []).forEach(([a, b, n]) => { if (d >= a && d <= b) m = Math.max(m, n); }); need = Math.max(need, m); });
     return { nights, est, need: need > st.n ? need : 0, total: nights.reduce((s, x) => s + x.p, 0) * st.r };
   };
 
