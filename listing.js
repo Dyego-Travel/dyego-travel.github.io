@@ -1,7 +1,7 @@
 /* Hiển thị danh sách giảm giá cho các trang Resort, Hotel, Villa. Không cần sửa file này. */
 /* Nút lọc theo vùng: mỗi vùng gồm các khu vực (khuVuc) bên dưới. */
 const REGIONS = [
-  ["Phan Thiết - Mũi Né", ["Phan Thiết", "Mũi Né", "Hàm Tiến", "Tiến Thành", "Kê Gà"]],
+  ["Phan Thiết - Mũi Né", ["Phan Thiết", "Mũi Né", "Hàm Tiến", "Tiến Thành", "Kê Gà", "Hàm Thạnh"]],
   ["Nha Trang - Cam Ranh", ["Nha Trang", "Cam Ranh", "Ninh Vân", "Vân Phong"]],
   ["Đà Lạt", ["Đà Lạt"]],
   ["Hồ Tràm - Vũng Tàu", ["Hồ Tràm", "Vũng Tàu", "Long Hải"]],
