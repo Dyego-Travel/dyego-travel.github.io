@@ -299,6 +299,7 @@ header>*:not(.bgs){position:relative;z-index:1}
 .ct-room .rp small{color:var(--mute);font-size:.85rem}
 .ct-room .ask{color:var(--ocean)}
 .ct-note{color:var(--mute);font-size:.92rem;margin-top:12px}
+.ct-grid>*{min-width:0}
 .ct-side{position:sticky;top:116px}
 .ct-box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);display:grid;gap:12px}
 .ct-from{font-size:1.25rem;font-weight:800;color:var(--ocean-dark);text-align:center;margin-bottom:4px}
@@ -358,7 +359,7 @@ html,body{overflow-x:hidden}
 .ct-tab:hover{border-color:#0b7fb5}
 .ct-tab.on{background:#0b7fb5;border-color:#0b7fb5;color:#fff}
 .ct-tab.on small{color:#d8eef8}
-@media(max-width:640px){.ct-galbar{flex-direction:column;align-items:stretch}.ct-tabs{flex:none;flex-wrap:nowrap;overflow-x:auto}}
+@media(max-width:640px){.ct-galbar{flex-direction:column;flex-wrap:nowrap;align-items:stretch}.ct-tabs{flex:none;flex-wrap:nowrap;overflow-x:auto}}
 
 /* Nút chuyển ngôn ngữ */
 .lang-sw{display:flex;gap:2px;margin-left:14px;padding:3px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);flex:none}
